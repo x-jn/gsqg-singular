@@ -1,0 +1,563 @@
+% Jianuo Xu. CC BY 4.0.
+\section{A late wave packet with compact support}\label{pk:sec}
+
+We localize the perturbation of the slow graph. Its equation uses the
+actual potential of the younger strips on the transition bands.
+Only finitely many horizontal frequencies require a moving linear
+selection. The nonlinear products retain the full Fourier lattice.
+We keep the high frequencies omitted by the selection in a separate
+physical error estimate. In particular no spatial decay of the
+selected inverse is required.
+
+Use Lemma~\ref{ev:clock}, the exterior data of
+Section~\ref{ep:data} and $0<c_0\le c_1/16$. With $q=\alpha-1$ and $C_M\ge1$ fixed put
+\begin{equation}\label{pk:scales}
+\begin{gathered}
+ M=14,\quad M_a=Q^{C_M},\quad D=e^{(\alpha/100)\sqrt l},\quad
+ d=D^{1-q/20},\quad \Delta=D^{1-q/30},\\
+ R_-=D^{1-q/25},\qquad R_+=D^{1-q/40},\qquad
+ N=\lceil10^5 M_a\rceil,\qquad K=M_a^2,\\
+ B_x=\lceil e^{(4C_H+20)l}\rceil,\qquad
+ \mathcal L=B_x^{-1}\mathbb Z,\qquad
+ \rho_0=\lambda_f/16,\qquad m_K(k)=\min(|k|,K).
+\end{gathered}
+\end{equation}
+Each successive ratio among $d,R_-,\Delta,R_+,B_x$ dominates every
+fixed power of $Q$. The circle of length $2\pi B_x$ is in the
+variable $x=\lambda X$. Use counting measure on $\mathcal L$.
+The integer frequencies belong to this lattice. All Fourier
+multipliers of \eqref{nl:linear} use the full horizontal kernel
+acting on periodic inputs.
+
+Write $\epsilon=\varepsilon_*=e^{-L^{1/15}}$,
+$\widehat B=b_*/\nu$, $E_0(t,x,Y)=\Psi_0^\sharp(t,x/\lambda,Y)$.
+Use the slow graph $f_b$ of Corollary~\ref{ep:slow}, with the
+uncapped \eqref{nl:bslow} through order $M+1$. On the plane let
+$\Psi_1=G_d*\vartheta$ on the transition bands. For the calculation
+on the circle let $E_1$ be the periodization of
+$\Psi_1(t,x/\lambda,Y)$ in $x$. We use
+\begin{equation}\label{pk:field}
+\begin{aligned}
+ \sum_{k\in\mathcal L} P(k)^{M+1}e^{\rho_0m_K(k)}
+ \sup_{\substack{s_0\le s\le0\\Y\in D_+\cup D_-}}
+       \nu^{-1}|\widehat E_1(s,k,Y)|&\le e^{-c_1L/2},\\
+ \operatorname{supp}_x E_1(s,\cdot,Y)&\subset
+             \{|x|\le\Delta/8\}\quad\text{in the central cell}.
+\end{aligned}
+\end{equation}
+Here $D_\pm$ are the discs of radius $1/4$ about $\pm1$.
+The coefficient bound is \eqref{ep:field1} with $m=M+1$.
+The support assertion follows from
+$\lambda(d+Q^{C_p})\le\Delta/8$ on this clock.
+
+\begin{theorem}[Compact late packet]\label{pk:late}
+For sufficiently large $l$ there is a real odd graph $Z(s,x,y)$
+on the plane for $s_0\le s\le0$. In the norm of \eqref{nl:order},
+\begin{equation}\label{pk:graph}
+\begin{aligned}
+ |Z|_{M,*}&\le\epsilon^2 &&(s\in I),\\
+ |Z|_{M,*}&\le C(r+\epsilon^2),\qquad
+ |\partial_s Z|_{M-1,*}\le C r_0 &&(s\in J),\\
+ |Z-rZ_1|_{M,*;\,|x|\le\lambda R_-}
+       &\le L^{-75}r+\epsilon^2 &&(s\in J).
+\end{aligned}
+\end{equation}
+The profiles $W_\ell,W_b$ of $Z,f_b$ by \eqref{nl:profile} are
+even, in $[0,1]$, one for $|Y|\le3/4$ and zero for $|Y|\ge5/4$.
+Their spatial derivatives through order twelve and their time
+derivatives through spatial order ten are continuous. Their
+spatial $C_b^{12}$ norms have a bound independent of $C_M$,
+allowing the threshold for $l$ to depend on $C_M$. Uniformly,
+\begin{align}
+ \|W_\ell-W_b\|_{C_b^{12}(|X|\ge R_+)}
+ +\|\partial_t(W_\ell-W_b)\|_{C_b^{10}(|X|\ge R_+)}
+                  &=0,\label{pk:tail}\\
+ \big\|\mathcal A W_\ell+
+  (\nu K_dW_\ell+J\nabla(\Psi_0^\sharp+\Psi_1))\cdot\nabla W_\ell
+     \big\|_{C_b^{10}(\mathbb R^2)}&\le e^{-2000M_a} .
+                              \label{pk:error}
+\end{align}
+Exterior products are used only on the bands. The initial graph
+difference $Z(s_0)-f_b(s_0)$ is smooth with bounds $Q^{C_m}r_e$
+in every $C_b^m(x,y)$. The initial profile difference has the
+same bound in $C_b^m(X,Y)$ whenever \eqref{nl:bslow} holds through
+order $m+1$. At fixed scales the assignment is continuous in the
+uniform spatial $C_b^{12}$ graph norm with clock $s$ and constant
+left extension, and in every $C_b^m$ norm of the initial graph
+difference. In physical $(t,X,Y)$ use local convergence after
+affine rescaling of the time interval.
+\end{theorem}
+
+\subsection{Cutoffs on the moving circle}
+In \eqref{nl:mass}, \eqref{ev:norm} and \eqref{ev:source} use
+$e^{\rho(s)m_K(k)}$ on this clock. It is submultiplicative under
+addition of frequencies and nonincreasing in $s$. Thus the
+product estimates of Section~\ref{nl:sec} and the composition
+estimates of Section~\ref{nl:construction} apply on the full lattice.
+The linear estimate \eqref{ev:absorb} will only be used through
+$|k|\le K$, where the original weight is unchanged.
+
+Let $\eta_i$, $0\le i\le N$, be the periodic convolution of the
+indicator of $[-(i+2)\Delta,(i+2)\Delta]$ with a fixed even
+nonnegative Gevrey-two bump scaled to $[-\Delta/8,\Delta/8]$
+and normalized to integral one in $dx$. Thus $0\le\eta_i\le1$.
+With $|g|_a=\sum_k e^{\rho_0m_K(k)}P(k)^a|\widehat g(k)|$,
+for every fixed $a\ge0$,
+\begin{equation}\label{pk:cut}
+\begin{aligned}
+ |\eta_i|_a&\le C_a(1+\log(i+2)),\qquad
+ |\eta_i'|_a\le C_a/\Delta,\\
+ \sum_{|k|\ge1/4} e^{\rho_0m_K(k)}P(k)^a|\widehat\eta_i(k)|
+         &\le C_a e^{-c\sqrt\Delta}.
+\end{aligned}
+\end{equation}
+Indeed the transform of the indicator and integration by parts
+on the bump at order $\lfloor c'\sqrt{\Delta|k|}\rfloor$, with
+$c'$ small, give
+\[
+ |\widehat\eta_i(k)|
+ \le C B_x^{-1}\min((i+2)\Delta,|k|^{-1})e^{-c\sqrt{\Delta|k|}}
+\]
+with the first branch at zero. Since $K/\Delta\to0$, at least
+half the decay remains after the exponential weight. Up to
+$((i+2)\Delta)^{-1}$ the first branch sums to $O(1)$, including
+zero. From there to $\Delta^{-1}$ use the harmonic sum. Beyond
+that point put $u=\Delta|k|$ and compare to the integral of
+$u^{-1}(1+u)^a e^{-c\sqrt u/2}$. For $\eta_i'$ the factor $|k|$
+cancels $|k|^{-1}$, leaving $O_a(\Delta^{-1})$ by the same change
+of variables. Keeping a fraction of the decay for $|k|\ge1/4$
+proves the tail bound. The physical cutoffs satisfy the exact
+separation
+\begin{equation}\label{pk:separation}
+ \operatorname{supp}\eta_i\subset\{|x|\le(i+2+1/8)\Delta\},
+ \qquad \eta_{i+1}=1\quad\text{on } |x|\le(i+2+1/4)\Delta
+ \quad (i<N).
+\end{equation}
+
+Use $\mathcal Z_*$ for \eqref{ev:norm} with the above weight
+and with $\varpi$ replaced by $\varpi_*$, equal to $L^{-5}$ on
+$\mathfrak T$, one for $||k|-1|\ge2\mu$, and affine between.
+For $F$ use the source norm $\mathcal Y$ on the right of
+\eqref{ev:linn} without its leading constant, taking the smallest
+controls in \eqref{ev:source} at \emph{all} frequencies, including
+zero. Set
+\[
+ \|F\|_{\mathcal W}=[F]_{M,1,I}(r_e)+[F]_{M,1,J}(r).
+\]
+On the actual interval $[s_0,0]$ these three norms are comparable
+up to factors $Q^C$ by \eqref{ev:weights} and
+$\tau(f)\le\sqrt2\|f\|_\infty$. Indeed the time weights are
+comparable to $r_e$ on $I$ and to $r$ on $J$ up to such factors.
+Put $A_d=D_{1,\lambda,d}-By$ and $A_\infty=D_{1,\lambda,\infty}-By$.
+Their $\mathcal W$ bounds are $Q^C$ by Lemma~\ref{nl:one}
+and \eqref{ev:lambda}.
+
+\begin{lemma}[Finite horizontal selection]\label{pk:inverse}
+Let $\Pi_K=\mathcal P_{\le K}$ as in \eqref{ev:cutoff}. For each
+source $F$ with continuous coefficient paths and finite $\mathcal Y$
+norm one can choose $V=\Pi_K V$ satisfying
+\begin{equation}\label{pk:primitive}
+\begin{aligned}
+ V_s&=\lambda(A_\infty V_x+\Pi_K F),\\
+ \|V_x\|_{\mathcal Z_*}&\le C\|F\|_{\mathcal Y},\qquad
+ \|V\|_{\mathcal W}+\|V_s\|_{\mathcal W}\le Q^C\|F\|_{\mathcal Y}.
+\end{aligned}
+\end{equation}
+For a real even $F$, $V$ is real even under simultaneous reflection.
+The initial traces of $V,V_x$ are supported in $|k|\le7/2$ and
+bounded in every $C_b^m(x,y)$ by $Q^{C_m}r_e\|F\|_{\mathcal Y}$.
+Uniformly for $0\le i\le N$,
+\begin{align}
+ \|\partial_x(\eta_i V)\|_{\mathcal Z_*}
+ &\le C(1+\log(N+2))\|F\|_{\mathcal Y},\label{pk:invnorm}\\
+ \|A_d\partial_x(\eta_i V)-\eta_i A_\infty V_x\|_{\mathcal Y}
+ &\le Q^C(d/\Delta+d^{-q})\|F\|_{\mathcal Y}.\label{pk:comm}
+\end{align}
+\end{lemma}
+\begin{proof}
+Use Theorem~\ref{ev:linear} for $V_x$ and divide by $ik$ at
+$0<|k|\le K$. The graph bound follows because
+$\varpi_*\le\varpi$. At zero put
+\[
+ \widehat V(s,0)=\int_{s_0}^s\lambda(u)\widehat F(u,0)\,du .
+\]
+This gives the equation in \eqref{pk:primitive} at every frequency.
+The mean does not affect $V_x$, but it contributes
+$\eta_i'\widehat V(s,0)$ to $\partial_x(\eta_i V)$.
+Omitting it would leave the additional term $\eta_{i+1}\widehat F_i(s,0)$
+in the residual update. Division of the selected odd graph, together
+with the formula at zero, gives the stated symmetry for real even
+sources.
+
+The division at the initial trace costs at most $Q$ when
+$|k|\ge Q^{-1}$, with at most $L^5$ further loss on undoing the
+energy weight. For $0<|k|\le Q^{-1}$ the factor $|k|$ in
+\eqref{ev:tiny} exactly pays for the division. Thus the trace
+estimates follow on summing, independently of $B_x$. The
+$\mathcal W$ bound on $V_s$ follows directly from the equation.
+Integrating gives the bound on $V$, since the clock interval has
+length at most $Q^2$, the radius decreases and the weight equal
+to $r_e$ on $I$ and $r$ on $J$ is nondecreasing.
+
+For multiplication of $V_x$ by $\eta_i$ use
+\[
+ \varpi_*(k)\le\varpi_*(k-\xi)(1+L^5\mu^{-1}|\xi|).
+\]
+The first moment in \eqref{pk:cut} absorbs the additional term.
+The product $\eta_i' V$ costs $Q^C\Delta^{-1}\|F\|_{\mathcal Y}$
+in $\mathcal W$, proving \eqref{pk:invnorm}. For \eqref{pk:comm}
+separate this derivative term, then use Lemma~\ref{nl:one}
+on $\eta_i(A_d-A_\infty)V_x$, gaining $d^{-q}$. In the remaining
+commutator with $A_d$ the translated input in \eqref{nl:multi}
+carries the difference $\eta_i(x-\lambda r')-\eta_i(x)$, where
+$r'$ is the kernel variable. The multiplier
+$|e^{-i\lambda r'\xi}-1|\le Q^C d|\xi|$ and \eqref{pk:cut}
+give $Q^C d/\Delta$ by the same order-one kernel estimate,
+since vertical derivatives pass through the cutoff.
+\end{proof}
+
+\subsection{The polynomial carrier and the nonlinear estimates}
+
+Write $E_i[G]=E_i(t,x,y+G)$ and $\mathcal Q=\mathcal Q_{\lambda,d}$.
+For $Z=f_b+U_x$ define the potential residual by
+\begin{equation}\label{pk:potential}
+\begin{aligned}
+ \mathfrak R(U)&=A_d U_x+\mathcal N(U_x)-\lambda^{-1}U_s,\\
+ \mathcal N(v)&=(B-\widehat B)yv-\widehat B(f_bv+v^2/2)
+          +\mathcal Q(f_b+v)-\mathcal Q(f_b)\\
+ &\qquad+\nu^{-1}\big(E_0[f_b+v]-E_0[f_b]+E_1[f_b+v]\big).
+\end{aligned}
+\end{equation}
+In fact subtracting the slow equation shows that the error on
+the right of \eqref{nl:graph}, in physical time at fixed $x$, is
+$-\nu\lambda\partial_x\mathfrak R(U)$.
+
+Let $\ell$ have the graph coefficient of Proposition~\ref{ev:wave}
+at $1$, its conjugate at $-1$ and zero elsewhere. Its zero-mean
+primitive $P_\ell$ satisfies $(P_\ell)_s=\lambda A_\infty\ell$.
+Use $A_*,B_*,p_*$ in \eqref{nl:degree} at $M=14$.
+For the coefficients $B_j=D_1^f Z_j+Q_j$ and
+$P_j=\lambda_f B_j/(jh)$ in \eqref{nl:primitive} put
+\begin{equation}\label{pk:mean}
+ U^{(0)}=\eta_0 P_\ell+\sum_{j=2}^{p_*}(r\eta_0)^j P_j,\qquad
+ v_0=\partial_x U^{(0)} .
+\end{equation}
+The identity $(P_j)_x=Z_j$ is unaffected by the mean of $B_j$.
+We retain that mean because the potential identity is
+\begin{equation}\label{pk:cancel}
+ \lambda^{-1}U^{(0)}_s
+    =\eta_0 A_\infty\ell+
+             (\lambda_f/\lambda)\sum_{j=2}^{p_*}(r\eta_0)^j B_j .
+\end{equation}
+
+\begin{lemma}\label{pk:initial}
+One has $\|\mathfrak R(U^{(0)})\|_{\mathcal Y}\le L^{-2B_*}$.
+For $\|z_i\|_{\mathcal Z_*}\le L^{-B_*}$ one has
+\begin{equation}\label{pk:lip}
+ \|\mathcal N(v_0+z_1)-\mathcal N(v_0+z_2)\|_{\mathcal Y}
+        \le C L^{-1}\|z_1-z_2\|_{\mathcal Z_*}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+On either interval, size $w$ will mean a bound by a constant in
+\eqref{nl:mass} with $\omega=1$, order $M$, cap $K$, weight $w$.
+Strong size replaces $A_{M,1}$ by \eqref{nl:strong}. By
+\eqref{nl:bslow}, \eqref{ev:wavebounds}, \eqref{nl:wavebound} and
+\eqref{pk:cut} we have the following strong sizes, with
+$Z_{\rm tail}=\sum_{j=2}^{p_*}(r\eta_0)^j Z_j$.
+\[
+\begin{array}{c|cc}
+ & I & J\\ \hline
+ f_b &\epsilon^3&\epsilon^3\\
+ \eta_0\ell &Q^C r_e&r\\
+ \eta_0(\ell-r Z_1)&Q^C r_e&Q^{-1/4}r\\
+ Z_{\rm tail}&Q^C r_e^2&L^2 r^2\\
+ v_0-\eta_0\ell-Z_{\rm tail}
+       &Q^C\Delta^{-1}r_e& Q^C\Delta^{-1}r .
+\end{array}
+\]
+For the last two rows, any fixed cost $C_\circ^j$ in the
+finite sum is allowed by \eqref{nl:tail} and \eqref{nl:primitive}.
+The $Z_j$ terms give $C(r^2+\mu^{-2}r^3)$ since $r/\mu\le L^{-38}$
+and the fundamental has no quadratic correction. The $P_j$ terms
+give $C\mu^{-1}r^2\le CL^{-38}r$ before the gain from the cutoff
+derivative. The corresponding $B_j$ sum costs only $Cr^2$. The time supremum is inside each sum,
+using $r^{j-2}\le r_0^{j-2}$ on $J$ and $\le r_e^{j-2}$ on $I$.
+On $I$ changing to the norm at scale $\lambda$ costs at most
+$Q^C$ per input, absorbed by the smallness of each graph there.
+The scales are comparable on $J$. By \eqref{ep:field0} and
+\eqref{pk:field} the composition constants of
+$\nu^{-1}\partial_Y E_0$ and $\nu^{-1}E_1$ cost at most
+$C\epsilon^3$ and $C e^{-c_1L/2}$ respectively. Here
+$\nu^{-1}\le Q^{A_1}$, and the $E_0$ support has
+$\lambda|k|\le 2\Xi$. We also use
+$|B-\widehat B|\le\epsilon^3$ and
+$|\widehat B|\le Q^C$ on $I$, $\le C Q^{-1}$ on $J$.
+
+\paragraph{Residual.}
+In $D_{m',\lambda,d}$ with inputs $\eta_0^{j_i}a_i$, extracting
+$\eta_0^{\sum j_i}$ at the output costs an error bounded by
+\eqref{nl:total} on the $a_i$ with the additional factor
+\begin{equation}\label{pk:commseries}
+ Q^C(d/\Delta)\,C_\circ^{\sum j_i}.
+\end{equation}
+Indeed in each input difference take out the cutoff at $x$.
+The extra term has a translated input times
+$\eta_0^{j_i}(x)-\eta_0^{j_i}(x-\lambda r')$. By
+\eqref{pk:cut} its cutoff majorant, summed with all required
+horizontal weights, is at most $C_\circ^{j_i}\lambda|r'|/\Delta$.
+When this input is free use $|r'|\le d$. Otherwise keep
+$|r'|\le |(r',y-y')|$ for the required first difference.
+All other nonfree inputs still supply a first difference.
+The resulting kernel majorant is the integrable one in
+Lemma~\ref{nl:one}. This proves \eqref{pk:commseries} by
+telescoping at finite $d$, with the polynomial derivative counts
+absorbed in the constants. More explicitly, set
+$\Omega=\max(1,\sup\lambda)$ on the interval under consideration.
+For each unmarked cutoff of power $j$, retaining the factor
+$1+\lambda|\xi|$ on its frequency shift gives a cost at most
+$C^j(1+j\Omega/\Delta)\le(2C)^j$. Here $\Omega\le\Delta$.
+The marked shift uses the extra moment in \eqref{pk:cut} and
+the sum over the choices of mark costs at most $\sum j_i$.
+The remaining fixed number of derivatives costs a fixed power
+of $\Omega$. In the formal summation one can also pay a factor
+$\Omega$ on each input. This is bounded on $J$, and on $I$
+it is absorbed before summation by the small graph factors.
+
+Subtract \eqref{pk:cancel} in \eqref{pk:potential}. On $I$ the
+linear term on $\eta_0\ell$ costs $Q^C(d/\Delta+d^{-q})r_e$
+by \eqref{pk:commseries} and Lemma~\ref{nl:one}. Each nonlinear
+difference with $f_b$ contains one factor $v_0$ and at least
+one further graph. The remaining terms are bounded directly by
+the table and the exterior bounds. Thus the size on $I$ is
+\[
+ Q^C\big((\epsilon^3+r_e+d/\Delta+d^{-q})r_e+e^{-c_1L/2}\big).
+\]
+On $J$ terms involving $f_b$ cost $C\epsilon^3 r$, and removing
+the cutoff derivatives from $v_0$ costs $Q^C\Delta^{-1}r$.
+In the nonlinear term replace $\eta_0\ell$ by $\eta_0 rZ_1$,
+at cost $C Q^{-1/4}r^2$ by \eqref{nl:quad}.
+Extract all cutoff powers from the finite-range operators by
+\eqref{pk:commseries}, with total cost $Q^C(d/\Delta)r$.
+For this summation the absolute polynomial at $C_\circ r$ has
+size $Cr$ by \eqref{nl:tail}, and \eqref{nl:total} then sums
+over the multilinear degree. The principal linear term uses
+$A_d-A_\infty$ as on $I$. In the other extracted terms pass to
+$\lambda_f,\infty$ with prefactor $\lambda_f/\lambda$, using
+Lemma~\ref{nl:one} and \eqref{ev:lambda}. These terms cost
+$C Q^{-1/2} L^2 r^2$ for the change, including the shear on
+the tail. Through degree $p_*$ the frozen terms now give exactly
+the sum in \eqref{pk:cancel}. At higher degrees
+\eqref{nl:defect} bounds the remaining terms, including the
+costs of $\eta_0^j$. The total size on $J$ is at most
+\[
+ C\Big((\epsilon^3+Q^C(d/\Delta+d^{-q}))r+e^{-c_1L/2}
+    +(Q^{-1/4}+L^2Q^{-1/2}+L^{-38(p_*-1)})r^2\Big).
+\]
+Divide these bounds by $\omega_e$ on $I$ and by $r_0r$ on $J$
+since $w_j\ge r$. With the weights in \eqref{ev:linn} we get
+$\|\mathfrak R(U^{(0)})\|_{\mathcal Y}
+\le Q^{-1/6}+C L^{-38(p_*-1)}\le L^{-2B_*}$, using
+$c_0\le c_1/16$ and the degree choice.
+
+\paragraph{Differences.}
+Let $\zeta=z_1-z_2$ and divide the estimates by
+$\|\zeta\|_{\mathcal Z_*}$, with the zero case immediate.
+On $I$, $\zeta$ costs $Q^C r_e$ after this division and all
+coefficients of the difference cost at most $Q^C\epsilon^3$.
+Hence $\sum a_I\le\epsilon$ for large $l$.
+
+On $J$ an input $z$ has size $w_M\|z\|_{\mathcal Z_*}$, with
+$w_M\le L^{A_*}r+Q^C r_e$ and $w_M^2\le4L^{2A_*}r_0r$.
+Separate $\mathcal Q'(f_b+v_0)\zeta$. By \eqref{nl:quad} the
+remaining nonlinear difference after division has size at most
+$C L^{-B_*} w_M^2$. The shear and exterior terms have size at most
+$C(\epsilon^3w_M+Q^{-1}w_M^2)$. Their combined contribution to
+the sum of all late controls, including the nonlinear remainder, is
+\[
+ C\big(L^{2A_*-B_*}+Q^C\epsilon^3/r_0+Q^{-1}L^{2A_*}\big)
+       =o(L^{-70}).
+\]
+For the separated linearization keep $\zeta$ free, using
+\eqref{nl:strong} on the background of strong size
+$C(r+\epsilon^3)$. In a vertical derivative of order $j$ the
+free input uses $w_i\le w_j$ for $i\le j$. Thus the sum of the
+jet controls is bounded by $C\sup_J (r+\epsilon^3)/r_0\le C$.
+For the energy control remove the term $2D_2(\eta_0\ell,\zeta)$.
+The other terms have an extra factor $O(r+\epsilon^3)$ or a
+background of strong size $C(\epsilon^3+L^2r^2)$.
+Since $\sum_k\zeta^v(k)\le L^5\|\zeta\|_{\mathcal Z_*}$,
+their contribution to $\sum a$ is at most
+\[
+ C L^5\sup_J\frac{(\epsilon^3+L^2r^2)w_v}{r_0 r}
+       \le C L^5(Q^C\epsilon^3/r_0+L^2 r_0)=o(L^{-70}).
+\]
+
+For the leading quadratic term the energy majorant before
+division is, using $w_v/r_0\le2$,
+\[
+ C\sum_{\pm}\sum_{\xi\in\mathcal L}
+ e^{\rho_0m_K(\xi)}P(\xi)^{M+1}|\widehat\eta_0(\xi)|
+                  \,\zeta^v(k\pm1-\xi).
+\]
+If $k\in\mathfrak T$ and $|\xi|\le1/4$, the shifted input has
+$\varpi_*=1$. The sum on $\mathfrak T$ after division is at most
+$C(1+L^5 e^{-c\sqrt\Delta})$ by \eqref{pk:cut}. On the complement,
+including zero, it is at most $CL^5$. These translations preserve
+counting measure on the full lattice. The two energy weights
+$L^{-1},L^{-17}$ in \eqref{ev:linn}, the jet weight $L^{-37}$
+and $Q^{C_8}\epsilon$ on $I$ give \eqref{pk:lip}.
+\end{proof}
+
+\subsection{Finite iteration and passage to the plane}
+
+\begin{proof}[Proof of Theorem~\ref{pk:late}]
+Set $F_0=\mathfrak R(U^{(0)})$. For $0\le i<N$ solve
+\eqref{pk:primitive} for $F_i$, obtaining $V_i$. Write
+$v_i=\partial_x U^{(i)}$ and define
+\begin{equation}\label{pk:recur}
+\begin{aligned}
+ U^{(i+1)}&=U^{(i)}+\eta_{i+1}V_i,\\
+ F_{i+1}&=A_d\partial_x(\eta_{i+1}V_i)-\eta_{i+1}A_\infty(V_i)_x
+            +\mathcal N(v_{i+1})-\mathcal N(v_i),\\
+ D_i^{\rm err}&=\eta_{i+1}(1-\Pi_K)F_i .
+\end{aligned}
+\end{equation}
+Only $F_{i+1}$ enters the next selection. By Lemma~\ref{pk:initial}
+and induction,
+\begin{equation}\label{pk:iteration}
+ \|F_i\|_{\mathcal Y}\le 2^{-i}L^{-2B_*},\qquad
+ \|v_i-v_0\|_{\mathcal Z_*}\le L^{-B_*}
+          \qquad(0\le i\le N).
+\end{equation}
+Indeed, given the first estimate through $i$, sum
+\eqref{pk:invnorm} to get the second through $i+1$ since
+$C(1+\log(N+2))L^{-2B_*}=o(L^{-B_*})$. By \eqref{pk:comm}
+and \eqref{pk:lip} the factor for the next source is at most
+\[
+ Q^C(d/\Delta+d^{-q})+C L^{-1}(1+\log(N+2))\le1/2
+\]
+because $\log(N+2)=O_{C_M}((\log L)^2)$. The initial primitive
+is real even. The potential of an odd graph is even by
+\eqref{nl:D}, and the exterior potentials are even as well.
+The cutoffs, the projection and Lemma~\ref{pk:inverse} therefore
+give real even $F_i,U^{(i)}$ and real odd $v_i$ throughout.
+
+The supports of $U^{(i)},U^{(i)}_s$ are inside
+$|x|\le(i+2+1/8)\Delta$ by \eqref{pk:separation}.
+In \eqref{pk:potential} the differences with $f_b$ enlarge
+support by at most $\lambda d\le\Delta/8$, and the independent
+forcing satisfies \eqref{pk:field}.
+In \eqref{pk:recur} every full-range term is multiplied by
+$\eta_{i+1}$. Thus
+$\operatorname{supp} F_i\subset\{|x|\le(i+2+1/4)\Delta\}$ and
+$\eta_{i+1}F_i=F_i$ for $i<N$. There is no wraparound since
+$(N+4)\Delta\ll B_x$. Substituting \eqref{pk:primitive} in
+\eqref{pk:recur} now gives the exact identity
+\begin{equation}\label{pk:discard}
+ \mathfrak R(U^{(i)})=F_i+\sum_{j<i}D_j^{\rm err}.
+\end{equation}
+In fact the update subtracts $\eta_{i+1}\Pi_K F_i$, leaving
+$D_i^{\rm err}$ from the old source. This identity includes any
+low frequencies created by multiplying the discarded part by
+the spatial cutoff.
+
+By \eqref{ev:discard} and the uniform physical $C^M$ bounds on
+the cutoffs,
+\[
+ \sup_s\|D_i^{\rm err}\|_{C^M(x,y)}
+     \le Q^C e^{-\rho_0 K/2}\|F_i\|_{\mathcal Y}.
+\]
+This uses decay in the ordinary spatial norm. The exponential
+weight in the source norm itself is constant above $K$.
+Consequently \eqref{pk:iteration} and \eqref{pk:discard} yield
+\[
+ \sup_s\|\mathfrak R(U^{(N)})\|_{C^M(x,y)}
+       \le Q^C\big(2^{-N}+e^{-\rho_0K/2}\big)
+       \le e^{-60000M_a}.
+\]
+Here $10^5\log 2>60000$ and $K=M_a^2$.
+
+On the plane take one copy of $U^{(N)}$ from the central cell
+extended by zero and put $Z=f_b+\partial_x U^{(N)}$, using the
+periodic slow graph. The circle and plane equations agree on
+$|x|\le(N+3)\Delta$ and the kernel there samples only the
+central cell. Beyond this interval the single young potential
+and the entire perturbation seen by the kernel vanish. The slow
+equation holds there. Since $(N+4)\Delta\ll\lambda_f R_+$,
+the perturbation vanishes on a neighborhood of $|X|\ge R_+$
+at every time. This proves \eqref{pk:tail}, including the time
+derivative.
+
+On $J$ the correction $v_N-v_0$ has size at most
+$L^{-B_*} w_M\le L^{A_*-B_*}r+Q^C r_e$.
+On $I$ its size is at most $Q^C r_e$. Using the table in
+Lemma~\ref{pk:initial} and \eqref{nl:bslow}, and
+$\eta_0=1$ for $|x|\le\lambda R_-$, gives the spatial bounds
+of \eqref{pk:graph}, since $L^2r^2\le L^{-76}r$.
+Converting to scale $\lambda$ on $I$ costs at most $Q^C$ on
+the perturbation. The graph equation in $s$ gives the
+time derivative estimate on $J$ by the identity
+\[
+ \partial_s Z=\partial_s f_b+
+ \lambda\partial_x(A_d v_N+\mathcal N(v_N)-\mathfrak R(U^{(N)})).
+\]
+The potential terms in parentheses have $C^M$ norms $O(r_0)$
+on $J$ by Lemma~\ref{nl:one}, the composition estimates and
+the preceding bounds. In the slow equation $E_0[0]$ is used after horizontal
+differentiation by \eqref{ep:field0}. The difference
+$E_0[f_b]-E_0[0]$ is bounded using $\partial_Y E_0$.
+
+The coefficient paths and the differentiated equations are
+continuous through the required orders. Indeed the selected
+increments in \eqref{pk:primitive} have finite horizontal spectra,
+the cutoffs are smooth, and the slow equation uses the uncapped
+radius. The graph error in physical time has $C_b^{M-1}(X,y)$ norm at
+most $e^{-55000M_a}$ after applying $-\nu\lambda\partial_x$,
+since $\nu+\lambda\le Q^C$.
+By Lemma~\ref{nl:level} the scalar error is the negative of
+the graph error at the inverse label times $(W_\ell)_Y$.
+The inverse and all its required derivatives are bounded by
+implicit differentiation, since $1+Z_y\ge1/2$. Flatness of
+$b$ gives matching across the edges. This proves \eqref{pk:error}
+and the stated regularity, support and range bounds.
+
+At $s_0$ the initial packet is a finite combination of smooth
+coefficients. Use Lemma~\ref{ev:trace} and the early energy estimate
+for $\ell$, and \eqref{nl:carriertrace} with $r(s_0)\le r_e$, to
+bound its differentiated trace in every $C_b^m$ by $Q^{C_m}r_e$.
+For the remaining terms use the initial trace estimate in
+Lemma~\ref{pk:inverse}, the uniform physical cutoff bounds at
+each fixed order and the geometric sum in \eqref{pk:iteration}.
+This gives the asserted bounds without any higher derivatives
+of the slow graph. For the profile trace use
+\eqref{nl:profilediff} after conversion to $(X,y)$, with the
+slow estimates through order $m+1$.
+
+For continuity, fix the scales and extend all coefficient paths
+by their left endpoint values, extending $s$ derivatives by their
+own endpoint values. The finite cap bounds the exponential factor
+by a scale-dependent constant. On actual intervals all the graph
+products are absolutely convergent in the stated total-order
+norms. After extension this remains true by bounding the added
+portion by $e^{\rho_0 K}$ times the unweighted endpoint norms.
+The estimates of Lemma~\ref{nl:one} and the composition estimates
+give uniform summable degree tails, also at those endpoints.
+Thus convergence of the input paths gives convergence of
+$U^{(0)},v_0,F_0$ in the sum of the uniform coefficient
+$A_{M,1}$ norms by \eqref{pk:mean}, \eqref{pk:cancel},
+Lemmas~\ref{ep:field} and \ref{ev:cont}, and
+Corollary~\ref{ep:slow}.
+At every step the finitely many selected modes converge by
+Lemma~\ref{ev:cont}, using the varying interval indicator for
+the source. The zero coefficient converges by integration.
+Multiplication by the fixed cutoffs and the same product estimates
+give convergence through \eqref{pk:recur} by induction. In
+particular $Z$ converges uniformly with its required derivatives
+in $(x,y)$, also after restriction to one copy. At the moving
+initial time interpolate convergence of the difference in order
+zero with its uniform bounds one order above each desired order.
+Finally the time changes and $x=\lambda X$ converge on compact
+sets after affine rescaling of time. This gives the stated
+physical convergence.
+\end{proof}

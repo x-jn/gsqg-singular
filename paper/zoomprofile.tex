@@ -1,0 +1,343 @@
+% Jianuo Xu. CC BY 4.0.
+\subsection{Profiles at a terminal width}\label{zp:sec}
+
+Let $\varrho_i=\delta_i^*$ be the limiting terminal widths in the
+proof of Theorem~\ref{lm:pass}, and put $\mathfrak h_i=S/(TH_i)$. Use the
+direction $e_T$ of Theorem~\ref{tf:direction}, set
+$Y(y)=(Je_T)\cdot y$, and recall the flat strip $b$ and its
+horizontal velocity $U=G_0*p$ from Section~\ref{fs:sec}.
+
+\begin{proposition}\label{zp:window}
+For $t_i(s)=S-s\mathfrak h_i$ and every fixed $K>0$, uniformly in $0\le s\le K$,
+\begin{equation}\label{zp:pair}
+\begin{aligned}
+ \frac{\mathfrak h_i}{\varrho_i^\alpha}
+ \big(\theta(t_i(s),\varrho_i y)-\theta(t_i(s),0)\big)
+     &\longrightarrow b(Y(y))-1,\\
+ \frac{\mathfrak h_i}{\varrho_i}\,u(t_i(s),\varrho_i y)
+     &\longrightarrow e_T U(Y(y)).
+\end{aligned}
+\end{equation}
+The convergence on each fixed ball is in $C^{1,\beta}$ for the
+scalar and $C^{1-\epsilon}$ for the velocity, whenever
+$0<\beta,\epsilon<\alpha-1$. The $s$ derivative of the first
+expression tends to zero locally uniformly, including its right
+derivative at zero.
+\end{proposition}
+
+\begin{proof}
+We work at $S=T$. Under the change to a prescribed $S$ both
+fields are multiplied by $T/S$, and $\mathfrak h_i$ is multiplied by $S/T$.
+Write $d_{i,N}^*=\delta_{i,N}(T)$, displaying the truncation
+index when needed. We first obtain two estimates valid at all
+times, uniformly for $N\ge i$ as $i\to\infty$.
+
+In the coordinates $z=\delta_i(t)O_i(t)Z$, $Z=(X,Y)$, one has
+\begin{equation}\label{zp:one}
+\begin{aligned}
+ \bar q_i(t,Z)&\longrightarrow b(Y) \quad\text{in }C^2_{\rm loc},\\
+ \frac{\delta_i(t)^{\alpha-1}}{a_i}O_i(t)^{\mathsf t}
+ U_i(t,\delta_i(t)O_i(t)Z)&\longrightarrow e_1 U(Y)
+                  \quad\text{in }C^1_{\rm loc},
+\end{aligned}
+\end{equation}
+where $U_i=a_i\mathcal U q_i$.
+Indeed $W_i\to b$ uniformly on the early interval by
+\eqref{ep:sloweq}, \eqref{ep:small} and Sobolev embedding, and on
+the late interval by \eqref{pk:graph} and inversion of the graphs,
+since $r_0=L_i^{-78}$. The uniform derivative bounds in (S1)
+give convergence through order two by interpolation.
+On any fixed ball the $C^2$ difference of $\bar q_i$ and $W_i$ is
+bounded by
+\[
+ C\big(\sigma Q_i^{C_*}+\sigma^{-3}e^{-M_{a,i}}\big),
+ \qquad \sigma=e^{-M_{a,i}/8}.
+\]
+To see this, mollify their difference at radius $\sigma$. Use the
+third derivative bound in \eqref{gc:recover} and (S1) for the
+error, and \eqref{gc:local} on the ball enlarged by one for the
+mollified term. The enlarged ball lies in the comparison box
+for all large $i$.
+
+By homogeneity and rotation covariance the second expression in
+\eqref{zp:one} is \eqref{lt:pv} applied to the periodic lift of
+$\bar q_i$ in the scaled coordinates. On a fixed integration ball,
+use the first convergence in \eqref{zp:one} with the subtraction
+in \eqref{lt:pv}, also after one derivative. The part outside
+radius $A>1$, with a smooth radial cutoff, is bounded in value
+by $C A^{1-\alpha}$ and in first derivative by $C A^{-\alpha}$.
+Indeed the subtracted constant integrates to zero there, and the
+derivative can be put on the cutoff kernel, using $|\bar q_i|\le1$.
+This avoids any derivative bound on distant copies. For the limit
+profile integrate by parts and use $b'=-p$ to get $e_1 U(Y)$.
+
+For the strips of index $j>i$, at every time the sum of the
+$C^{1,\beta}$ norms of the scalar terms and the $C^{1-\epsilon}$
+norms of the velocity terms is bounded by
+\begin{equation}\label{zp:tail}
+ C_\eta\sum_{j>i} Q_j^C H_j(d_{j,N}^*)^\eta
+      \le C_\eta e^{-c_\eta L_i},\qquad
+ \eta=\min(\alpha-1-\beta,\epsilon)>0 .
+\end{equation}
+Here and below finite sums stop at $N$. We used \eqref{lm:one},
+$a_j=H_j(d_{j,N}^*)^\alpha$ and
+$\delta_j(t)\ge d_{j,N}^*/2$.
+This bound is $o(a_i)$, since $a_i\ge e^{-C L_{i-1}}$.
+For $j<i$ the scalar is constant on every fixed multiple of the
+current $i$-th width for all large $i$, by \eqref{ot:stretch}
+and the inner plateaux. In this ball $U_j(t,0)=0$ and
+$|D U_j|\le C\nu_j$, by differentiating the kernel against
+$q_j-1$ outside a ball of radius comparable to $\delta_j$.
+The sum of these derivative bounds is at most $C H_{i-1}$.
+
+Now $0\le T-t\le K/H_i$ lies in the last interval of
+\eqref{lm:scale} for the parent, since
+$K/H_i\le \tau_0 L_{i-1}^{40}/H_{i-1}$ for large $i$. In particular
+\begin{equation}\label{zp:width}
+ 0\le\log\frac{\delta_i(t)}{d_{i,N}^*}
+ =\log\frac{g_{i-1}(T)}{g_{i-1}(t)}
+ \le\frac{C K}{Q_i L_{i-1}^{39}} .
+\end{equation}
+By \eqref{tf:angle} the first column of $O_{i,N}$ differs from
+$e_N$ by at most $C L_i^{-39}$, and $e_N\to e$ uniformly through
+$T$ in the proof of Theorem~\ref{tf:direction}.
+For fixed $i$, $d_{i,N}^*/\varrho_i\to1$ along the chosen subsequence.
+Thus \eqref{zp:width} and continuity of $e$ give
+\[
+ \lim_{i\to\infty}\limsup_{N\to\infty}
+ \sup_{0\le T-t\le K/H_i}
+ \left(\left|\frac{\varrho_i}{\delta_i(t)}-1\right|
+    +\|O_{i,N}(t)-(e_T,Je_T)\|\right)=0.
+\]
+The two coefficients multiplying the single-strip limits
+\eqref{zp:one} are respectively
+\[
+ (d_{i,N}^*/\varrho_i)^\alpha,\qquad
+ (d_{i,N}^*/\varrho_i)^\alpha(\varrho_i/\delta_i(t))^{\alpha-1}.
+\]
+The earlier strips contribute at most $C_K/Q_i$ to the rescaled
+velocity in $C^1$ on each fixed ball, with the constant also
+depending on the ball. The later strips vanish in both norms
+by \eqref{zp:tail}. These limits use the closed-interval convergence
+in the proof of \eqref{lm:holder}, with constants in the scalar
+cancelled by subtraction. This proves \eqref{zp:pair}.
+The rescaled scalar has $s$ derivative equal to the rescaled
+velocity dotted with its spatial gradient, since $u(t,0)=0$.
+This also holds at $s=0$ by Corollary~\ref{lm:kinetic}.
+The limiting dot product vanishes.
+\end{proof}
+
+\subsection{The two critical scales}\label{zp:scales}
+
+For $\tau=S-t>0$ and small $r>0$ set
+\[
+ F_{t,r}(y)=\frac{\tau}{r^\alpha}\big(\theta(t,ry)-\theta(t,0)\big),
+ \qquad V_{t,r}(y)=\frac{\tau}{r}u(t,ry).
+\]
+Write $\xi(t,r)=\ell(r)/\sqrt{\log(1/\tau)}$ for $\tau<1$.
+
+\begin{theorem}\label{zp:class}
+As $t\uparrow S$, $r\downarrow0$, if $\liminf\xi(t,r)>3/5$
+along the chosen scales then $D(t,r)\to0$. For every
+$\xi_0\in[12/25,3/5]$ there are sequences with
+$\xi(t,r)\to\xi_0$ and $\tau D(t,r)\to\infty$.
+
+Suppose along a sequence that $F_{t,r}$ has a finite, nonzero
+locally uniform limit. It has the form
+\begin{equation}\label{zp:forms}
+       A\big(b(\kappa Y(y))-1\big),\qquad A,\kappa>0 .
+\end{equation}
+Along this sequence the distance of $\xi(t,r)$ from
+$\{12/25,3/5\}$ tends to zero. Every profile in \eqref{zp:forms}
+occurs at each of these two values. On a subsequence with $\xi\to12/25$,
+$V_{t,r}\to A\kappa^{\alpha-1}e_T U(\kappa Y(y))$ locally uniformly.
+On a subsequence with $\xi\to3/5$, one has
+$e_1\cdot V_{t,r}(e_2)\to+\infty$ and, locally in $C^1$,
+\begin{equation}\label{zp:affine}
+\begin{aligned}
+ \frac{V_{t,r}(y)}{\tau Z(t)} &\longrightarrow P(e_T)y ,\\
+ V_{t,r}(y)-\tau Du(t,0)y &\longrightarrow
+ A\kappa^{\alpha-1}e_T\big[U(\kappa Y(y))-\beta_0\kappa Y(y)\big].
+\end{aligned}
+\end{equation}
+Here $P(e_T)=e_T(Je_T)^{\mathsf t}$ and $\beta_0=U'(0)$.
+The locally uniform convergence of the velocity at $12/25$
+cannot hold in $C^1$ around zero, since the negative curl there
+equals $\tau Z(t)\to\infty$.
+\end{theorem}
+
+\begin{proof}
+Again take $S=T$. The change of lifespan leaves $F,V$ unchanged
+at corresponding times, multiplies $D$ by a fixed positive constant
+and adds a constant to $\log(1/\tau)$. Write $x_i=\log L_{i-1}$.
+For a finite sum, bound the maximum of the sum of the deficits
+by the sum of their maxima. The $i$-th maximum divided by
+$r^\alpha$ vanishes unless $r\ge c_0\delta_i(t)$ and is bounded by
+$C\nu_i(t)$ in that case. The width lower bound implies
+$x_i\ge\ell(r)-O(1)$ for each contributing index, and the first
+such index tends to infinity. Since
+\[
+ \log(1/c_{i-1})=(25/9)x_i^2-40x_i+O(1),
+\]
+the condition $\liminf\xi>3/5$ implies $\tau\ge c_{i-1}$ for
+every contributing index. The summable tail in \eqref{lm:windows}
+therefore proves $D(t,r)\to0$ after passage to the limit.
+For $12/25<\xi_0\le3/5$ take $r=C_1\varrho_i$ as in the proof of
+Corollary~\ref{co:zoom}, $\tau=\exp(-x_i^2/\xi_0^2)$.
+Then $\tau\le b_{i-1}$ for large $i$, so $D(t,r)\ge cH_i$,
+and $\tau H_i\to\infty$. For the left endpoint use $\tau=b_i$.
+
+For the classification take a sequence as in the theorem. Fix
+$R$ so the limiting scalar profile is nonzero somewhere on $B_R$.
+At the $k$-th member take $N\ge k+2$ along the convergent
+subsequence so large that $2c_0 w_{N-1}\le Rr$, and the finite
+versions of $F,V$ differ from the true ones by at most $1/k$ in
+$C^2(B_k)$ and $C^1(B_k)$, respectively. This is possible by
+smooth convergence at each fixed time before $T$.
+Let $i$ be the first strip with $c_0\delta_i(t)\le Rr$.
+It exists with $i<N$ since $\delta_{N-1}\le2w_{N-1}$ for large
+$N$, and $i\to\infty$ by the width lower bounds. Set
+\[
+    p_k=r/\delta_i(t),\qquad A_k=\tau a_i/r^\alpha .
+\]
+Earlier strips give zero scalar difference on that ball. Since
+$\sum_{j>i}a_j=o(a_i)$, nonvanishing gives $A_k\ge c>0$.
+By the deficit in Theorem~\ref{lm:pass} there is a point at
+distance at most $C/p_k$ from zero in the $y$ coordinates where
+the absolute value of the finite scalar expression is at least
+$A_k/2$. As $p_k\ge c_0/R$, these points remain bounded, giving
+$A_k\le C$. They cannot approach zero by local uniform convergence
+to a continuous function vanishing there. Thus $p_k$ is bounded
+above as well.
+
+Consequently on every fixed ball the earlier strips eventually
+give zero scalar difference. The later ones give $o(1)$ by
+\eqref{zp:tail}. By \eqref{zp:one} and \eqref{tf:angle} every limit
+of $(A_k,p_k)$ gives \eqref{zp:forms}. The constant value outside
+the band and the width of the central plateau determine $A$ and
+$\kappa$ uniquely, hence $(A_k,p_k)\to(A,\kappa)$.
+In particular $\tau\nu_i(t)=A_k p_k^\alpha\asymp1$.
+The contribution of strip $i$ to $V$ tends to the velocity stated
+in the theorem by \eqref{zp:one}, with factor $A_k p_k^{\alpha-1}$.
+The later contributions vanish since $\tau/r=A_k r^{\alpha-1}/a_i$.
+
+By \eqref{lm:windows} one must have $\tau<c_{i-1}$. Put
+$z=\tau/b_{i-1}$ and $\Delta_i=\log(\delta_i(t)/d_{i,N}^*)$.
+By \eqref{lm:scale},
+\[
+ cz\le \Delta_i\le Cz,\qquad
+ \log(\tau\nu_i(t))=\log(zL_{i-1}^{39}Q_i)-\alpha \Delta_i .
+\]
+If $z\le1$, then $\tau H_i\asymp1$, hence $z\to0$ and
+$\log(1/\tau)\sim(25/12)^2 x_i^2$. Earlier velocities contribute
+at most $C_R\tau H_{i-1}=o(1)$ on each fixed ball.
+If $z>1$, the identity gives
+$\alpha \Delta_i=\log Q_i+39x_i+\log z+O(1)$.
+Thus $z\to\infty$ and $z\asymp\log Q_i\asymp x_i^2$,
+since $z<\tau_0 e^{x_i}$ and hence $\log z\le x_i+O(1)$.
+Then $\log(1/\tau)\sim(25/9)x_i^2$.
+Here $\tau<c_{i-1}<b_{i-2}$, so $\nu_{i-1}(t)\asymp H_{i-1}$.
+Integrate Corollary~\ref{gc:direction} on the segment from zero
+to $r e_2$, which lies inside the indicated balls for all $j<i$.
+The first component of the earlier terms of $V(e_2)$ is at least
+$c\tau H_{i-1}=czL_{i-1}^{39}\to\infty$.
+In both cases $\ell(r)=x_i+O(1)$ by the width bounds and
+$z=O(x_i^2)$. This proves the dichotomy.
+
+To verify \eqref{zp:affine} on the second branch use the same
+truncations. As $\tau>b_{i-1}\gg c_i$, the later
+terms satisfy
+\[
+ \sum_{j>i}\|DU_j(t)\|_\infty
+ \le C\sum_{j>i}Q_j^C H_j e^{-c L_{j-1}}=o(1)
+\]
+by \eqref{lm:windows} and the scaled derivative bounds in the
+proof of Theorem~\ref{lm:pass}. In the inner balls of the earlier
+strips another kernel derivative gives $|D^2U_j|\le C\nu_j/\delta_j$.
+The sum of the local $C^1$ errors after subtracting the
+linearizations of those terms in $V$ is at most
+\[
+ C_R\tau H_{i-1}r/\delta_{i-1}
+ \le C_R L_{i-1}^{40}\delta_i/\delta_{i-1}=o(1).
+\]
+The single-strip convergence in \eqref{zp:one} now gives the
+second line of \eqref{zp:affine}. Divide by $\tau Z(t)\to\infty$
+and apply \eqref{tf:limit} to obtain the first.
+
+For realization at $12/25$ take $r=\kappa\varrho_i$ and
+$\tau=A\kappa^\alpha/H_i$ in Proposition~\ref{zp:window}.
+At $3/5$, for each large $i$ and $N\ge i$ choose
+$b_{i-1}\le\tau\le c_{i-1}$ such that
+$\tau\nu_i(T-\tau)=A\kappa^\alpha$, and put
+$r=\kappa\delta_i(T-\tau)$. The product is continuous and goes
+from a value tending to infinity to one tending to zero at the
+two endpoints, uniformly in $N$, by \eqref{lm:windows}.
+For each fixed $i$ take accumulation points of these pairs as
+$N\to\infty$ along the chosen subsequence. Their coordinates
+remain positive for fixed $i$. The finite fields converge at
+these varying pairs by uniform convergence and continuity.
+The estimates above apply directly with $p_k=\kappa$, $A_k=A$,
+since at any fixed multiple of $\delta_i$ the earlier strips
+are constant for large $i$. Thus letting $i\to\infty$ gives
+\eqref{zp:forms} and the second critical value.
+\end{proof}
+
+\begin{remark}
+The scalar also distinguishes the two branches through its
+regularity. On every sequence in Theorem~\ref{zp:class} with
+$\xi\to12/25$, the convergence of $F_{t,r}$ holds locally in
+$C^{1,\beta}$ for $0<\beta<\alpha-1$, while for every $R'>0$
+\[
+ [\nabla F_{t,r}]_{C^{\alpha-1}(B_{R'})}\longrightarrow\infty .
+\]
+On the branch $\xi\to3/5$ the scalar convergence holds locally
+in $C^2$.
+
+Use the same approximations as in the preceding proof.
+On each fixed ball the earlier scalar terms are eventually constant,
+the current term converges in $C^2$ by \eqref{zp:one}, and
+\eqref{zp:tail} makes the later terms negligible in $C^{1,\beta}$,
+since $\tau/r^\alpha=A_k/a_i$.
+
+If $\xi\to12/25$, then $\tau H_i\to A\kappa^\alpha$ and
+$\tau/b_i\to0$. The next strip has $\nu_{i+1}\asymp H_{i+1}$
+by \eqref{lm:windows}. For the finite rescaled scalar $F_N$ there
+is a gap point $y_k$ with
+\[
+ 0<|y_k|\le C\delta_{i+1}(t)/r=o(1),\qquad
+ \frac{|F_N(y_k)-F_N(0)|}{|y_k|^\alpha}
+       \ge c\tau H_{i+1}\longrightarrow\infty .
+\]
+This follows from the common sign of the deficits and
+$\delta_{i+1}/\delta_i\to0$. Both gradients vanish at zero, so
+replacing $F_N$ by $F_{t,r}$ changes the quotient by at most
+$C |y_k|^{2-\alpha}/k$. Taylor's formula proves the divergence.
+
+The velocity on this branch nevertheless converges locally in
+$C^{1-\epsilon}$ for $0<\epsilon<1$ and in $W^{1,p}$ for
+$1\le p<\infty$. Indeed, \eqref{zp:tail} and the estimate on the
+earlier strips give the first assertion (first take
+$\epsilon<\alpha-1$). In a fixed ball $B_R$ the rescaled gradients
+of the strips after $i$ cost at most
+\[
+ C_{p,R}\tau r^{-2/p} e^{-c_p L_i^{9/10}}
+\]
+in $L^p$, by summing \eqref{oc:split} and changing variables.
+This tends to zero since $r\ge e^{-C L_{i-1}}$ and
+$L_{i-1}=L_i^{4/5}$. For the earlier gradients use the bound
+$C_R\tau H_{i-1}=o(1)$ again. The gradient of the current strip
+converges uniformly by \eqref{zp:one}.
+
+If $\xi\to3/5$, then $\tau>b_{i-1}$ eventually. For all $j>i$
+this implies $\tau\ge C L_{j-1}^{41}/H_{j-1}$ for large $i$.
+As in the proof of Theorem~\ref{lm:pass} we obtain
+$\log\delta_j(t)^{-1}\le L_{j-1}^{9/10}+O(L_{j-2})$ uniformly.
+The later scalar Hessians in the rescaled variables are bounded
+in sum by
+\[
+ C\tau r^{2-\alpha}
+     \sum_{j>i} a_j Q_j^C \delta_j(t)^{-2}
+ \le C\tau r^{2-\alpha}\sum_{j>i} e^{-c L_{j-1}}=o(1).
+\]
+This gives the claimed $C^2$ convergence.
+\end{remark}

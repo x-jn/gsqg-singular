@@ -1,0 +1,252 @@
+% Jianuo Xu. CC BY 4.0.
+\subsection{Strain and the critical norm}\label{cr:sec}
+
+We can strengthen Corollary~\ref{cu:critical} by using arbitrarily
+high derivatives. Two facts matter here. Only the strain enters
+the leading term, and the scalar is bounded in the supremum norm.
+Use normalized area measure in spatial norms and put
+\[
+ a=1+\alpha,\quad V=Y_a,\quad
+ S=\tfrac12(Du+Du^{\mathsf t}),\quad
+ \Sigma=\sup_{x,\,|e|=1}|e^{\mathsf t}S(x)e|.
+\]
+Let $\theta_N$ denote a smooth dyadic projection at frequency $N$,
+where $N=1,2,4,\ldots$. Use the nonnegative symbols
+$\chi(k/N)-\chi(2k/N)$ for a smooth radial nonincreasing function
+$\chi$ which is one on the unit ball and zero outside the ball of
+radius two. Thus the sum of the symbols is one at each nonzero
+lattice point. Write
+\[
+ B_q=\sup_N N^q\|\theta_N\|_\infty,\qquad
+ U=\sum_N N^\alpha\|\theta_N\|_\infty.
+\]
+
+\begin{lemma}\label{cr:comm}
+For each integer $s\ge4$ set
+$N_s^2=\sum_k |k|^{2s}|\widehat\theta(k)|^2$. On a nonconstant
+smooth trajectory,
+\begin{equation}\label{cr:log}
+ |(\log N_s)'|\le s\Sigma+C_{\alpha,s}V,\qquad
+ |(\log N_s)'|\le C_{\alpha,s} U .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For a smooth homogeneous multiplier $P$ of order $d$, restricted
+by a smooth annular cutoff at $N$, the kernel has $L^1$ norm
+$O(N^d)$ and first absolute moment $O(N^{d-1})$, with the
+distance to zero taken on the torus. Indeed one can periodize
+$N^{2+d}K(Nx)$ where $K$ is the inverse Fourier transform of the
+unit-scale symbol in the Euclidean convention. Its Fourier
+integrals on a cell give the prescribed symbol, and the moment
+bounds follow by integration on the plane since $K$ is Schwartz.
+An auxiliary cutoff equal to one on the support of the projection
+can be used when acting on $\theta_N$. In particular
+$\Sigma\le C U$. By counting modes and using finite overlap,
+\begin{equation}\label{cr:bern}
+ \sum_N (N^\alpha\|\theta_N\|_\infty)^2
+ \le C\sum_N N^{2a}\|\theta_N\|_2^2\le C V^2 .
+\end{equation}
+
+Take all ordered derivatives of length $s$, summing their squared
+norms to obtain $N_s^2$. Transport by $u$ contributes zero to the
+energy identity. If exactly one derivative strikes the velocity,
+summing over the index of that derivative gives
+$\int (\nabla h)^{\mathsf t} S\nabla h$ for each ordered derivative
+$h$ of length $s-1$, with a common sign. There are $s$ choices of
+the distinguished slot. Thus the contribution to
+$|\tfrac12(N_s^2)'|$ is at most $s\Sigma N_s^2$.
+
+For $2\le j\le s-1$ derivatives on $u$, the orders of the two
+factors as multipliers on the scalar are
+$d_1=j+\alpha-1$ and $d_2=s-j+1$. Both lie in $(\alpha,s)$,
+and their sum is $s+\alpha$. For either such multiplier put
+\[
+ G_d(x)^2=\sum_N N^{2(s-d)}|P\theta_N(x)|^2,\qquad
+ \|G_d\|_2\le C_s N_s.
+\]
+At each point sum the smaller of the two bounds
+$C N^{d-\alpha}B_\alpha$ and $N^{d-s}G_d(x)$ over $N$.
+The two geometric sums, split at
+$(G_d(x)/B_\alpha)^{1/(s-\alpha)}$, give
+\[
+ |P\theta(x)|\le C_{\alpha,s}
+ B_\alpha^{1-\lambda}G_d(x)^\lambda,\qquad
+ \lambda=(d-\alpha)/(s-\alpha).
+\]
+The zero cases follow directly. Since $\lambda_1+\lambda_2=1$,
+H\"older bounds the product in $L^2$ by
+$C_{\alpha,s} B_\alpha N_s$. We have $B_\alpha\le U$ and
+$B_\alpha\le C V$ by \eqref{cr:bern}.
+
+Finally, when all $s$ derivatives strike $u$, put $g=\partial^I\theta$
+for the ordered derivative in question. By skew-adjointness the
+contribution is a sum of pairings of $g$ with
+$\tfrac12[\partial_i\theta,\mathcal U_i]g$, up to sign.
+Localize $\mathcal U_i$ at frequency $L$ and $\partial_i\theta$
+at frequency $N$. The operator commutator satisfies
+\begin{align*}
+ \|[\partial_i\theta_N,\mathcal U_{i,L}]\|_{2\to2}
+ &\le C N\|\theta_N\|_\infty
+       \min(L^{\alpha-1},N L^{\alpha-2}) \\
+ &= C b_N\min((L/N)^{\alpha-1},(N/L)^{2-\alpha}),
+ \qquad b_N=N^\alpha\|\theta_N\|_\infty .
+\end{align*}
+The first estimate uses the kernel norm, the second its first
+moment and the difference of the two values of $\partial_i\theta_N$.
+Summing over $L$ then $N$ gives $C_\alpha U$.
+
+For the bound by $V$, let $g_{[R]}$ be the orthogonal projection
+onto $R/8\le |k|\le 64R$. If $L\ge16N$, both copies of $g$ in
+the pairing can be replaced by $g_{[L]}$. Indeed one frequency
+has length in $[L/2,2L]$ and the two frequencies differ, up to
+sign, by at most $2N$. Summing first over $N$ costs at most
+$C_\alpha B_\alpha$ and $\sum_L\|g_{[L]}\|_2^2\le C\|g\|_2^2$.
+For $L<16N$ both frequencies have length at most $34N$ and one
+has length at least $N/4$, since the difference has length at
+least $N/2$. The pairing of two copies of $g-g_{[N]}$ therefore
+vanishes. After summing over $L<16N$, the remaining terms are
+bounded by $C_\alpha b_N\|g_{[N]}\|_2\|g\|_2$. Cauchy--Schwarz
+in $N$ and \eqref{cr:bern} complete the proof.
+\end{proof}
+
+\begin{theorem}[Critical growth with scalar control]\label{cr:main}
+Suppose $T_*$ is finite. Write $X(t)=\log(1/(T_*-t))$ and let
+$t_0<T_*$ be sufficiently close to $T_*$ that $X(t_0)>1$.
+If $0\le q<\alpha$ and $B_q$ is bounded in time, put
+$c_q=4/\sqrt{\pi(\alpha-q)}$. Then
+\begin{align}
+ \liminf_{t\uparrow T_*}
+  \frac{\int_0^t V(u)\,du}{\sqrt{X(t)}}&\ge c_q,\qquad
+ \limsup_{t\uparrow T_*}
+  \frac{\int_0^t V(u)\,du}{\sqrt{X(t)}}\ge 2c_q,\label{cr:lower}\\
+ \limsup_{t\uparrow T_*}(T_*-t)\sqrt{X(t)}\,V(t)&\ge c_q .\label{cr:peak}
+\end{align}
+For every real $p\ge1$,
+\begin{equation}\label{cr:moment}
+ \liminf_{t\uparrow T_*}\frac{1}{\log X(t)}
+ \int_{t_0}^t (T_*-u)^{p-1}X(u)^{p/2-1} V(u)^p\,du
+ \ge c_q^p .
+\end{equation}
+The case $q=0$ applies to every smooth trajectory. If the scalar
+stays bounded in $C^{1,q-1}$ for every $1<q<\alpha$, all these
+lower limits and upper limits are infinite.
+\end{theorem}
+
+\begin{proof}
+The uniform bound for $B_0$ follows from the kernel bound for
+the projections and conservation of $\|\theta\|_\infty$. For
+$1<q<\alpha$, use the Euclidean kernel on the lift and subtract
+the linear Taylor polynomial. The annular symbols vanish near
+zero, so both its constant and its linear term integrate to zero.
+The remainder is bounded by $C|z|^q$ under the stated hypothesis.
+
+Fix an integer $s\ge4$. Set $F=\log N_s$, $d=s-a$ and
+$r=(s-1-q)/(\alpha-q)$. The constants below may depend on this
+fixed order and the bound for $B_q$. We have $F\to\infty$ by
+\eqref{cu:lower} at order three and conservation of the mean.
+Splitting $U$ at $R\ge1$ and using
+$\|\theta_N\|_\infty\le C N^{1-s}N_s$ gives
+\[
+ U\le C(R^{\alpha-q}+R^{-d} N_s).
+\]
+Choose $R=N_s^{1/(s-1-q)}$ near $T_*$. The second estimate in
+\eqref{cr:log} implies $|(N_s^{-1/r})'|\le C$, whence
+$F\ge rX-C$.
+
+For $1\le R\le L$ split the strain into $N\le R$, $R<N\le L$
+and $N>L$. At every point, in the direction $e$, the symbol
+of the quadratic form on the middle range has absolute value
+bounded by $\tfrac12|k|^\alpha|\sin(2\angle(k,e))|$.
+The weight from the combined projections lies in $[0,1]$.
+By Cauchy--Schwarz, the middle contribution is bounded by
+\[
+ V\left(\frac{\pi}{4}\log\frac{L}{R}+C\right)^{1/2}.
+\]
+Indeed, for $R/2\le |k|\le 2L$, $k\ne0$, sum
+$\tfrac14|k|^{-2}\sin^2(2\angle(k,e))$. The replacement by
+the integral on the corresponding annulus costs $O(1)$ uniformly
+in $e$. Away from the origin the gradient is $O(|k|^{-3})$
+and the boundary squares contribute $O(1)$ at each circle.
+The angular integral is $\pi/4$.
+For the other two frequency ranges use the estimates for $U$.
+Thus, with $k_s=(s/2)\sqrt{\pi/d}$, \eqref{cr:log} gives
+\[
+ \frac{dF}{dt}\le
+ \left(k_s\sqrt{d\log(L/R)+C_0}+C_1\right)V
+ +C\big(R^{\alpha-q}+L^{-d}N_s\big).
+\]
+Take $R=1$, $L=\exp(F/d)$. For any $\eta>0$ the coefficient
+of $V$ is at most $(k_s+\eta)\sqrt{F+C_0}$ for all sufficiently
+late times. Divide by $\sqrt{F+C_0}$ and integrate, using $F\ge rX-C$.
+This proves the first bound of \eqref{cr:lower} with
+$2\sqrt r/(k_s+\eta)$ in place of $c_q$.
+
+For the other bounds regard $F$ as a function of $X$ and write
+$Q(X)=\int_0^{T_*-e^{-X}}V(t)\,dt$. Set
+\[
+ Z=X-2\log X,\qquad R=\exp(Z/(\alpha-q)),\qquad
+ L=\exp((F-Z)/d).
+\]
+We have $d\log(L/R)=F-rZ\ge 2r\log X-C$, so the split is
+admissible for large $X$. Put $G=(F-rZ+C_0)^{1/2}$. With
+primes now denoting $X$ derivatives, the estimate becomes
+\[
+ 2G'+\frac rG
+ \le (k_s+\eta)Q'+\frac{2r}{XG}+\frac C{X^2G}
+\]
+for sufficiently large $X$, since both end ranges cost $O(e^X/X^2)$
+before the time change and $G\to\infty$. Divide by $\sqrt X$ and use
+$G/X^{3/2}+r/(G\sqrt X)\ge 2\sqrt r/X$. Thus
+\[
+ 2(G/\sqrt X)' +\frac{2\sqrt r}X
+ \le (k_s+\eta)Q'/\sqrt X+O(X^{-3/2}).
+\]
+Integration, with $X_0=X(t_0)$, gives
+\begin{equation}\label{cr:weight}
+ \int_{X_0}^X\frac{Q'(x)}{\sqrt x}\,dx
+ \ge c\log X-C,\qquad c=\frac{2\sqrt r}{k_s+\eta}.
+\end{equation}
+If $Q(X)\le b\sqrt X$ eventually, integration by parts bounds the
+left side by $(b/2)\log X+O(1)$, forcing $b\ge2c$. If
+$\sqrt X Q'(X)\le b$ eventually, direct integration gives $b\ge c$.
+For the moment bound apply Jensen's inequality to
+$\sqrt x Q'(x)$ with normalized measure $dx/x$ on $[X_0,X]$,
+then change variables back to $t$. Finally let $\eta\downarrow0$
+and then let the integer $s$ tend to infinity. Since
+\[
+ \frac{2\sqrt r}{k_s}
+ =\frac4s\sqrt{\frac{(s-1-q)(s-1-\alpha)}{\pi(\alpha-q)}}\longrightarrow c_q ,
+\]
+this proves all three assertions. No uniformity of the error
+constants in $s$ is required. Taking $q\uparrow\alpha$ proves
+the last statement.
+\end{proof}
+
+\begin{corollary}\label{cr:lines}
+If a finite-lifespan solution is bounded in $C^3$ outside each
+neighbourhood of one point, then $A_3^\perp/A_\alpha\to1$ as
+$t\uparrow T_*$. In particular the trajectory in
+Theorem~\ref{oc:regularity} has $(T_*-t) A_3^\perp\to\infty$.
+\end{corollary}
+\begin{proof}
+For any line $\ell$ through the origin containing a nonzero integer
+point, the projection $P_\ell$ onto its Fourier modes averages
+translations by $sv$, $0\le s\le2\pi$, with $v$ any nonzero
+integer vector normal to $\ell$. This follows by integrating
+characters and using density in $L^2$. For a function $f$ supported
+in a ball of radius $\rho<\pi$, Cauchy--Schwarz gives
+$\|P_\ell f\|_2^2\le(\rho/\pi)\|f\|_2^2$. Indeed, along each
+orbit the fraction of time in the ball is at most $\rho/\pi$ by
+considering a coordinate in which $v$ is nonzero. Apply this
+estimate to the restriction to the ball of each derivative
+through order three. The remaining parts have bounded $L^2$ norms
+for fixed $\rho$, so expansion of $(1+|k|^2)^3$ gives
+\[
+ \sup_\ell E_3(P_\ell\theta)\le (2\rho/\pi)E_3(\theta)+C_\rho .
+\]
+Divide by $E_3$ and use \eqref{cu:lower}, then let $\rho$ tend to
+zero. This proves the first assertion since $D_3$ is bounded by
+$A_\alpha$ times the supremum on the left. The second follows
+from $Z\le A_\alpha$ and \eqref{lm:order}.
+\end{proof}

@@ -1,0 +1,11 @@
+.local/
+.lake/
+.codex/
+dist/
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+output/

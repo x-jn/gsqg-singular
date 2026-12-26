@@ -1,0 +1,32 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "GsqgSingular.quantitative_breakdown",
+    "GsqgSingular.classical_breakdown",
+    "GsqgSingular.classical_uniqueness",
+    "GsqgSingular.regular_breakdown",
+    "GsqgSingular.spatial_breakdown",
+    "GsqgSingular.point_breakdown",
+    "GsqgSingular.main",
+    "GsqgSingular.prescribed",
+    "GsqgSingular.witnesses",
+    "GsqgSingular.three_halves",
+    "GsqgSingular.first_exponent",
+    "GsqgSingular.localTheory",
+    "GsqgSingular.through_iff",
+    "GsqgSingular.finite_iff",
+    "GsqgSingular.smooth_dynamics",
+    "GsqgSingular.speed_gain",
+    "GsqgSingular.finite_cost",
+    "GsqgSingular.BlowupAt.rescale",
+    "GsqgSingular.prescribed_iff_main",
+    "GsqgSingular.no_blowup_two"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

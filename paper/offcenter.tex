@@ -1,0 +1,273 @@
+% Jianuo Xu. CC BY 4.0.
+\section{Spatial regularity away from the origin and the distribution of the velocity gradient}\label{oc:sec}
+
+We use the finite solutions of Theorem~\ref{lm:pass} obtained from
+Theorem~\ref{gc:finite} on physical intervals $[0,T]$. In particular
+each $q_i$ is transported by the common smooth velocity.
+At a fixed point the initial support bounds follow from
+Theorem~\ref{st:S1} and (S3), as recorded after \eqref{gc:fix}.
+We retain the
+subsequence and the traces from Theorem~\ref{lm:pass}. The initial
+profiles, amplitudes, widths and velocities $U_i=a_i\mathcal U q_i$
+may depend on $N$.
+
+\begin{theorem}\label{oc:regularity}
+For every compact set $K\subset\mathbb T^2\setminus\{0\}$, the
+scalar and velocity extend to $T$ in $C([0,T];C^\infty(K))$.
+Here this means uniform convergence of all spatial derivatives on
+$K$ as $t\uparrow T$, with smooth spatial traces off the origin.
+The origin is the unique spatial singular point of each terminal
+field. For every $1\le p<\infty$,
+\begin{equation}\label{oc:lp}
+ u\in C([0,T];W^{1,p}(\mathbb T^2)),\qquad
+ \Lambda^\alpha\theta=-\operatorname{curl}u
+           \in C([0,T];L^p(\mathbb T^2)).
+\end{equation}
+At $T$ the gradient and curl are weak derivatives, represented by
+the classical derivatives off the origin. Their values at the origin
+do not affect any spatial integral or distribution bound.
+With $|Du|$ the Euclidean matrix norm and
+$Z_*(x)=-\operatorname{curl}u(T,x)$, there are $c,C>0$ such that
+for every sufficiently large $\lambda$,
+\begin{equation}\label{oc:tails}
+ \begin{aligned}
+ e^{-\exp(C\sqrt{\log\lambda})}
+ &\le \big|\{x:Z_*(x)>2\lambda\}\big|\\
+ &\le \sup_{0\le t\le T}\big|\{x:|Du(t,x)|>\lambda\}\big|
+ \le e^{-\exp(c\sqrt{\log\lambda})}.
+ \end{aligned}
+\end{equation}
+In particular, for all sufficiently large $p$,
+\begin{equation}\label{oc:moments}
+ e^{c(\log p)^2}
+ \le \|Z_*\|_{L^p}
+ \le 2\sup_{0\le t\le T}\|Du(t)\|_{L^p}
+ \le e^{C(\log p)^2},
+\end{equation}
+with constants adjusted if needed. All spatial measures here are
+Lebesgue measures.
+\end{theorem}
+
+\begin{proof}
+\textbf{Separation of the derivative supports.}
+For $i\ge2$ put $d_i=D_i^{1-(\alpha-1)/20}$, with
+$D_i=\exp((\alpha/100)\sqrt{L_{i-1}})$. By the lower threshold
+on $L_1$ we may use $Q_i+1\le\sqrt{d_i}$ for all $i\ge2$,
+and $L_i^{-30}\le1/8$ for all $i$. The plateau in
+\eqref{gc:local} contains the closed $\delta_i/4$-neighbourhood
+of the support box in \eqref{gc:supp} in its interior. Indeed the
+vertical margin is at least $1/2-1/8$, and the horizontal margin
+is at least one in the $i$ coordinates. At $i=1$ the entire
+horizontal circle is used. For the other strips these enlarged
+boxes fit inside the central cell, since
+$\delta_i\sqrt{d_i}\le 2 w_i\sqrt{d_i}=o(1)$.
+All amplitudes are positive and all profiles nonnegative, so for
+$k>i$,
+\begin{equation}\label{oc:distance}
+ \operatorname{dist}\big(\operatorname{supp}q_k,
+                     \operatorname{supp}(1-q_i)\big)
+          \ge\delta_i/4 .
+\end{equation}
+The support of every positive-order derivative of $q_i$ lies in
+$\operatorname{supp}q_i\cap\operatorname{supp}(1-q_i)$. In particular
+the derivative supports of different strips are disjoint.
+
+For every fixed $i$, the width and amplitude are bounded below by
+positive constants independent of $N\ge i$ and $t\in[0,T]$.
+For $i\ge2$ one can use
+\[
+ \delta_i\ge \tfrac12 w_i e^{-C L_{i-1}},\qquad
+ a_i\ge H_i (w_i e^{-C L_{i-1}})^\alpha
+\]
+by \eqref{lm:scale}. For $i=1$ the parameters are fixed. Also
+$\sum_{k\le N}a_k$ is uniformly bounded by the amplitude estimates.
+Here we use the finite sums $\theta_N$ before subtraction of
+the mean. For a fixed $i$ write $g=\sum_{j\le i} a_jq_j$ and
+$h=\theta_N-g$. By \eqref{oc:distance} there is $r_i>0$
+independent of $N,t$ such that $h$ vanishes within distance $2r_i$
+of $\operatorname{supp}\nabla g$. Delete the kernel of
+$\mathcal U$ smoothly at distances below $r_i$, restoring it
+by $2r_i$, and apply the resulting operator to $h$ to give $V$.
+The derivatives of $V$ through every fixed order are bounded
+by constants depending on $i$ and the order, since $\sum a_j$
+is uniformly bounded. On $\operatorname{supp}\nabla g$ one has
+$V=\mathcal U h$. Since $g$ is transported by the same velocity as each of its summands,
+\[
+ \partial_t g+(\mathcal U g+V)\cdot\nabla g=0 .
+\]
+The bound \eqref{gc:recover} gives a uniform $H^4$ bound on $g$.
+Initially all fixed Sobolev norms are bounded by the smooth
+bounds on $\theta_N(0)$ and the disjointness of the derivative
+supports.
+
+\par\smallskip\noindent\textbf{Higher energies of a fixed prefix.}
+Set $\rho_p=1+|p_1|+|p_2|$, $W_k=(1+|k|^2)^m$ and
+$E_m(g)=\sum_k W_k|\widehat g(k)|^2$.
+The absolute contribution of $V$ to the derivative of $E_m(g)$
+is at most
+\[
+ (2m+1)2^m
+ \left(\sum_{p\in\mathbb Z^2}\rho_p^{m+1}
+       (|\widehat V_1(p)|+|\widehat V_2(p)|)\right)E_m(g).
+\]
+Indeed, exchange the two scalar frequencies $q,r$ in each
+component of the Fourier sum, keeping $p+q+r=0$. For
+$|q|\le |r|$, the paired coefficient satisfies
+\[
+ |W_r q_j+W_q r_j|
+ \le |q|(W_r-W_q)+|p|W_q
+ \le (2m+1)|p|W_r
+ \le (2m+1)2^m\rho_p^{m+1}\sqrt{W_q W_r}.
+\]
+The middle estimate follows from $|r|^2-|q|^2\le 2|p||r|$
+and the difference of $m$th powers. The last uses
+$1+|r|^2\le 4\rho_p^2(1+|q|^2)$. Apply Cauchy--Schwarz
+in $q$ for fixed $p$. This also accounts for a possible
+nonzero divergence of $V$. The displayed series is uniformly
+bounded by the derivative bounds on $V$ through order $m+5$.
+
+The estimate \eqref{lt:energy} applies to the self-interaction of $g$,
+by absolute convergence of the differentiated Fourier sums.
+Together with the external-field estimate and $A_\alpha(g)\lesssim\|g\|_{H^4}$,
+this gives $E_m'(g)\le C_{i,m}E_m(g)$. Gronwall's inequality
+therefore yields for every fixed prefix and every integer $m\ge0$
+\begin{equation}\label{oc:fixed}
+ \sup_{N\ge i}\sup_{0\le t\le T}
+ \left\|\sum_{j\le i}a_j q_j(t)\right\|_{H^m}\le C_{i,m}.
+\end{equation}
+
+For $j\ge2$, the support of $\theta_{>j}$ is contained in the ball
+of radius $2\delta_j Q_j\le4w_j Q_j$ about zero by \eqref{gc:supp}.
+Given a compact set $K$ off zero, choose a larger compact
+neighbourhood $K'$ still off zero and then a fixed $j$ for which
+this ball is separated from $K'$ by a fixed positive distance.
+On $K'$ all spatial derivatives of the sum through $j$ and
+its velocity are bounded uniformly in $N\ge j,t$ by
+\eqref{oc:fixed}, Sobolev embedding and \eqref{gc:operator}.
+The younger scalar vanishes there, and all spatial derivatives
+of its velocity are bounded by integrating the differentiated
+kernel against a uniformly bounded mass. The full scalar and
+velocity converge uniformly on the closed slab by
+Theorem~\ref{lm:pass}, with the scalar mean subtracted. Applying
+spatial interpolation to their differences after multiplication by
+a smooth cutoff supported in $K'$ and equal to one near $K$ gives
+uniform convergence of every spatial derivative on $[0,T]\times K$.
+For instance one can interpolate the $L^2$ difference with its
+uniform $H^{2m+4}$ bound and use $H^{m+2}\subset C^m$.
+The failures of endpoint regularity at zero in
+Theorem~\ref{lm:pass} now give the asserted uniqueness of the
+spatial singular point.
+
+\par\smallskip\noindent\textbf{Uniform integrability of the gradients.}
+Put $x_i=\log L_i$ and $\beta=18/25$. For $i\ge2$ the physical
+area $\mathfrak a_i$ of $\operatorname{supp} q_i(t)$ satisfies
+\begin{equation}\label{oc:mass}
+ \mathfrak a_i\le 5R_{b,i}w_i^2
+       \le \exp(-L_{i-1}^{9/10})=\exp(-e^{\beta x_i}).
+\end{equation}
+Transport preserves area, and the first inequality follows from the
+initial rectangle. The second follows from
+$\log R_{b,i}=(\alpha/100)\sqrt{L_{i-1}}+1000x_i^2
+=o(L_{i-1}^{9/10})$. At $i=1$ use the area of the whole torus.
+
+For $1\le p\le\infty$ the argument of \eqref{lm:one} gives
+\begin{equation}\label{oc:strip}
+ \|DU_i(t)\|_p\le C Q_i^C \nu_i\,\mathfrak a_i^{1/p}.
+\end{equation}
+Indeed the difference of two translates of $\nabla q_i$ at
+separation $r$ has $L^p$ norm at most
+\[
+ C Q_i^C \mathfrak a_i^{1/p}
+          \min(\delta_i^{-1},r\delta_i^{-2}).
+\]
+Use the triangle inequality for the first bound, and integrate
+the second derivatives along the translating segment for the
+second. Each derivative is supported on the original support
+before translation. The principal value therefore costs at most
+\[
+ C a_i Q_i^C \mathfrak a_i^{1/p}
+ \left(\delta_i^{-2}\int_0^{\delta_i}r^{1-\alpha}\,dr+
+       \delta_i^{-1}\int_{\delta_i}^\infty r^{-\alpha}\,dr\right)
+       \le C_\alpha Q_i^C\nu_i \mathfrak a_i^{1/p}.
+\]
+Here we used the periodic kernel bound on a centred cell.
+The constants are independent of $p$.
+
+For a sufficiently large constant $A$ this yields
+\begin{equation}\label{oc:split}
+ \|DU_i\|_p\le \exp(A x_i^2-p^{-1}e^{\beta x_i})\quad(i\ge2),
+ \qquad \|DU_1\|_\infty\le\exp(A x_1^2),
+\end{equation}
+since $\nu_i\le 4H_i\le 4Q_i^{25/9}$. Use $p^{-1}=0$ at infinity.
+For each fixed finite $p$ the right hand side is summable in $i$.
+This gives a uniform $L^p$ bound on $Du_N$, where
+$u_N=\mathcal U\theta_N$. The bound for $2p$ implies
+\[
+ \sup_{N,t}\|\mathbf 1_{B(0,r)} Du_N(t)\|_p\le C_p r^{1/p}.
+\]
+Together with the uniform convergence off zero just proved, this
+gives convergence in $C([0,T];L^p)$ of the gradients. Uniform
+convergence of the velocities identifies the limit as the weak
+gradient, including at $T$. The curl identity passes to the limit
+on each Fourier coefficient and proves \eqref{oc:lp}.
+
+\par\smallskip\noindent\textbf{Upper and lower distribution bounds.}
+For large $\lambda$ take the largest $j$ with
+$x_j\le(\log\lambda/(4A))^{1/2}$. Since $x_{i+1}=5x_i/4$,
+$j=O(\log\log\lambda)$. By \eqref{oc:split} at $p=\infty$ the
+first $j$ gradients together have supremum norm at most
+$j\lambda^{1/4}<\lambda/2$. For the rest use \eqref{oc:split} at
+$p=1$. Uniformly in $N$ and $t$,
+\[
+ \sum_{j<i\le N}\|DU_i(t)\|_1
+       \le 2\exp\big(-\tfrac12 e^{\beta x_{j+1}}\big).
+\]
+Indeed each term is at most $\exp(-e^{\beta x_i}/2)$ for large $i$,
+and this majorant decreases by at least a factor two at each step.
+Chebyshev's inequality gives the upper bound in \eqref{oc:tails}
+for $Du_N$, for any fixed sufficiently small $c>0$ and large
+$\lambda$. Pointwise convergence off the origin gives the same
+bound for $Du$ by Fatou's lemma.
+
+For the lower bound fix a large $i$ and use the terminal widths
+$\delta_{i,N}^*$ in the proof of Theorem~\ref{lm:pass}.
+Uniformly for $N\ge i$ these are smaller than all previous widths,
+and at least $\exp(-C L_{i-1})$. By \eqref{lm:curl}, on
+$B(0,c_0\delta_{i,N}^*)$ one has
+\[
+ -\operatorname{curl}\sum_{k\le i}U_k(T)\ge c' H_i ,
+\]
+using $\nu_i(T)=H_i$ and the common sign on that disk.
+The total $L^1$ norm of the younger curls is at most
+$4\exp(-e^{\beta x_{i+1}}/2)$ by the preceding estimate.
+Since $e^{\beta x_{i+1}}=L_i^{9/10}$ and
+$L_{i-1}=L_i^{4/5}$, this is $o(H_i(\delta_{i,N}^*)^2)$
+uniformly in $N\ge i$. Removing at most half the disk by
+Chebyshev's inequality therefore leaves a set of area at least
+$\exp(-C' L_{i-1})$ on which
+$-\operatorname{curl}u_N(T)\ge c'H_i/2$.
+The strong $L^1$ convergence at $T$ yields
+\[
+ \big|\{Z_*>c'H_i/4\}\big|\ge \exp(-C'L_{i-1}).
+\]
+To see this directly, the part of each of the preceding sets
+where $Z_*\le c'H_i/4$ has area bounded by
+$4\|Z_*+\operatorname{curl}u_N(T)\|_1/(c'H_i)$, which tends
+to zero at fixed $i$.
+
+Choose the least sufficiently large $i$ with $c'H_i/4\ge2\lambda$.
+For large $\lambda$ we have
+$e^{x_{i-1}^2}\le H_{i-1}<8\lambda/c'$. Thus
+$C'L_{i-1}\le\exp(C\sqrt{\log\lambda})$, giving the left inequality
+in \eqref{oc:tails}. The middle one uses
+$|\operatorname{curl}u|\le2|Du|$.
+
+Finally \eqref{oc:split} for $x_i\le2\beta^{-1}\log p$ sums to
+at most $\exp(C(\log p)^2)$ for large $p$. For larger $x_i$
+one has $p^{-1}e^{\beta x_i}\ge e^{\beta x_i/2}$, giving a
+uniformly summable remainder. For the reverse bound use
+$\lambda=\exp(a(\log p)^2)$ in \eqref{oc:tails} with
+$0<a<(2C)^{-2}$, where $C$ is the constant in its lower bound.
+The $p$-th root of the resulting lower bound on the area is at
+least $\exp(-p^{-1/2})$. This proves \eqref{oc:moments}.
+\end{proof}

@@ -1,0 +1,281 @@
+% Jianuo Xu. CC BY 4.0. The moving-frame formulation follows
+% Silvestre and Xu, Section 5, commit 5315524442723829cee65b04dccfa85617ac1f0a.
+\section{Exterior fields on a common horizontal lattice}\label{ep:sec}
+
+We use a circle in the graph coordinate $x=\lambda X$ to prepare
+the exterior fields and the slow profile. The localized perturbation
+will occupy only a small part of the central cell. On returning to
+the plane we use one copy of that perturbation and retain the periodic
+extension of the slow profile.
+
+\subsection{Data and length scales}\label{ep:data}
+Use (H1)--(H4), $L,l,Q,D,R_b,M_a,\varepsilon_*,t_0,\rho_0$ and
+$\lambda,\nu,\mathcal A$ of Section~\ref{st:data}. Take
+$q=\alpha-1$, $\beta=2-\alpha$, and use the Gevrey class two
+cutoff $\varrho$ in $G_d$. The kernel scale $d$ in (H3) and the
+radii for the packet are
+\begin{equation}\label{ep:scales}
+ \begin{gathered}
+ d=D^{1-q/20},\qquad R_-=D^{1-q/25},\qquad
+ \Delta=D^{1-q/30},\\
+ R_+=D^{1-q/40},\qquad R_{\rm out}=D^{1-q/60}.
+ \end{gathered}
+\end{equation}
+The ratios of successive radii in $d,R_-,\Delta,R_+,R_{\rm out},D$
+dominate every fixed power of $Q$. For the young scalar in (H4) put
+\[
+ \Psi_1=G_d*\vartheta,\qquad V_1=J\nabla\Psi_1=K_d\vartheta
+        \quad \text{on }\mathcal B=\{1/2\le |Y|\le3/2\}.
+\]
+Products of these fields with functions supported inside the bands
+are extended by zero. Fix an even smooth cutoff $0\le\zeta(Y)\le1$
+supported inside $\mathcal B$ and equal to one on
+$.7\le|Y|\le1.3$. Use $D_\pm=\{|Y\mp1|\le1/4\}$ in the complex
+plane and let $\mathcal D_{\rm ext}$ be their union with the two real
+intervals $1/2\le|Y|\le3/2$.
+
+Set
+\begin{equation}\label{ep:lattice}
+ B_x=\left\lceil e^{(4C_H+20)l}\right\rceil,\qquad
+ \mathcal L=B_x^{-1}\mathbb Z,\qquad
+ K=M_a^2,\qquad m_K(k)=\min(|k|,K).
+\end{equation}
+We use Fourier series $\sum_{k\in\mathcal L}\widehat F(k)e^{ikx}$
+on the circle of length $2\pi B_x$. For a plane function of compact
+horizontal support we first sum its translates of period
+$2\pi B_x/\lambda$ in $X$ and then express it in $x=\lambda X$.
+Its coefficients are
+\begin{equation}\label{ep:sample}
+ \mathfrak c_t(f;k)=\frac{\lambda(t)}{2\pi B_x}
+        \int_{\mathbb R}e^{-i\lambda(t)kX}f(t,X)\,dX .
+\end{equation}
+The notation suppresses any vertical argument. Let
+$E_1(t,x,Y)$ denote the periodization of $\Psi_1$ in this convention.
+By (H1) and $\lambda=\lambda_f R^2/g^2$,
+\[
+ \lambda_f/l^2\le\lambda\le e^{(2C_H+1)l},\qquad
+ B_x/\lambda\gg R_b .
+\]
+The statements below concerning physical norms use $(X,Y)$.
+All fixed-order estimates hold for $l$ above a threshold depending
+on the order, uniformly in the data at the indicated scales.
+
+\begin{lemma}[Prepared potentials]\label{ep:field}
+There is a real even stream function $\Psi_0^\sharp$, periodic
+in $X$ with period $2\pi B_x/\lambda$, polynomial in $Y$, such
+that $V_0^\sharp=J\nabla\Psi_0^\sharp$ satisfies
+\begin{equation}\label{ep:v0}
+ \|V_0^\sharp-V_0\|_{C^m(|X|\le R_b,\,|Y|\le3/2)}
+                         \le e^{-50000M_a}.
+\end{equation}
+Put $E_0(t,x,Y)=\Psi_0^\sharp(t,x/\lambda,Y)$.
+Its coefficients vanish for $|\lambda k|>2\Xi$,
+$\Xi=C_\Xi M_a^2/d$, and satisfy
+\begin{equation}\label{ep:field0}
+ \sum_{k\in\mathcal L}\sup_{0\le t\le T,\, |Y|\le2}
+    \left(|\lambda k\widehat E_0(t,k,Y)|
+               +|\partial_Y\widehat E_0(t,k,Y)|\right)
+                       \le Q^C D^{-2q/5}.
+\end{equation}
+The supremum in $Y$ is on the complex disc. The potential used
+for the young scalar on the plane is the exact one,
+\begin{align}
+ \Psi_1^\sharp=\Psi_1,\qquad V_1^\sharp=V_1
+                    &\quad\text{on }\mathcal B,\label{ep:v1}\\
+ \Psi_1=0,\qquad V_1=0
+                    &\quad\text{on }\mathcal B\cap\{|X|\ge R_-\}.
+                                                    \label{ep:v1tail}
+\end{align}
+The coefficients of $E_1$ are holomorphic near $\mathcal D_{\rm ext}$.
+For every fixed $m\ge0$ one has
+\begin{equation}\label{ep:field1}
+ \sum_{k\in\mathcal L}(1+|k|)^m e^{\rho_0 m_K(k)}
+ \sup_{\substack{t_0\le t\le T\\Y\in\mathcal D_{\rm ext}}}\nu^{-1}
+  \sum_{i=0}^m|\partial_Y^i\widehat E_1(t,k,Y)|
+                         \le e^{-c_1L/2}.
+\end{equation}
+For the physical fields at all times,
+\begin{equation}\label{ep:physical}
+ \|\zeta V_0^\sharp\|_{C_b^m}\le Q^C D^{-2q/5},\qquad
+ \|\zeta V_1\|_{C_b^m\cap H^m}\le C_m Q^{C_p} e^{-c_1L}.
+\end{equation}
+At fixed scales the coefficient paths depend continuously on the
+data in the indicated sums, also after changing to $s$ on the late
+interval and extending to the left by the values at $s_0$.
+The physical fields in \eqref{ep:physical} depend continuously on the
+data in local uniform convergence with their spatial derivatives.
+\end{lemma}
+
+\begin{proof}
+Form a primitive of $V_{0,2}\,dX-V_{0,1}\,dY$ by integration
+from zero on radii. It is even by oddness of $V_0$ and has the
+prescribed gradient by the divergence condition. Multiply by an
+even Gevrey class two cutoff in $X/R_b$ equal to one on
+$[-5/4,5/4]$ and zero outside $(-7/4,7/4)$.
+The resulting function $\widetilde\Psi$ satisfies
+\[
+ |\partial^\gamma\widetilde\Psi|
+       \le C^{n+1}(n!)^2 R_bD^{-q/2} d^{-n},
+ \qquad n=|\gamma|,\quad |Y|\le2,
+\]
+by (H3), $d\le R_b$ and the product rule.
+Take $N=\lceil10^5M_a\rceil$ and
+$g_j=\partial_Y^j\widetilde\Psi(\cdot,0)$. Let $P_\Xi$ be real,
+smooth, even, supported on $[-2\Xi,2\Xi]$, equal to one on
+$[-\Xi,\Xi]$ and between zero and one. Use
+\[
+ \widehat E_0(t,k,Y)=P_\Xi(\lambda k)
+       \sum_{j=0}^{N}\frac{Y^j}{j!}\mathfrak c_t(g_j;k).
+\]
+At real $Y$ this series represents a real even function of $(x,Y)$.
+The unfiltered series represents the periodization of the vertical
+Taylor polynomial, which in $|X|\le R_b$ agrees with that
+polynomial. Set $a=4CN^2/d$. Fix $C_\Xi$ so
+$a\le e^{-2}\Xi$ and take $l$ large so $\Xi\le1$.
+For derivatives of the Taylor remainder with $i$ horizontal and
+$j$ vertical derivatives and $i+j\le m+1$, the bound is
+\[
+ C R_bD^{-q/2}a^{N+1+i}(3/2)^{N+1-j}/(N+1-j)! ,
+\]
+since the highest derivative used is
+$\partial_X^i\partial_Y^{N+1}\widetilde\Psi$ of order at most $2N$.
+For $0\le j\le N$ and $\xi=\lambda k\ne0$, integration by parts
+$N$ times gives
+\[
+ |\mathfrak c_t(g_j;k)|\le
+       C\frac{\lambda}{B_x}R_b^2D^{-q/2}a^j(a/|\xi|)^N.
+\]
+The step of the frequency lattice in $\xi$ is $\lambda/B_x\ll\Xi$.
+For fixed $b\ge0$, $N>b+2$, the decreasing summand gives
+\[
+ \frac{\lambda}{B_x}\sum_{|\lambda k|\ge\Xi}
+  (1+|\lambda k|)^b(a/|\lambda k|)^N\le C_b e^{-2N}.
+\]
+Indeed the endpoint term is bounded by $C_b(\lambda/B_x)e^{-2N}$,
+and the integral after setting $|\xi|=\Xi v$ is at most
+$C_b\Xi e^{-2N}\int_1^\infty v^{b-N}\,dv$.
+Apply this estimate with $b=m+1$ and sum the differentiated
+Taylor weights, using $\sum_{h\ge j} a^h(3/2)^{h-j}/(h-j)!\le e^2$.
+The resulting error is bounded by $C_m R_b^2 e^{-2N}$.
+This and the Taylor bound prove \eqref{ep:v0} since
+$\log R_b=o(M_a)$.
+
+For \eqref{ep:field0} integrate by parts once on the horizontal
+derivative. Each gradient coefficient on $|Y|\le2$ is bounded by
+\[
+ C(\lambda/B_x) R_b^2 D^{-q/2} a
+                      \mathbf1_{\{|\lambda k|\le2\Xi\}},
+\]
+using $|\partial_X g_j|+|g_{j+1}|\le C R_bD^{-q/2} a^{j+1}$
+and summing the Taylor weights. Write $\lambda_{\min}$ and
+$\lambda_{\max}$ for the extreme values over time. Including
+the zero coefficient separately gives
+\[
+ \sum_{k\in\mathcal L}\sup_t\frac{\lambda}{B_x}
+                 \mathbf1_{\{|\lambda k|\le2\Xi\}}
+ \le\frac{\lambda_{\max}}{B_x}
+       +4\Xi\left(1+\log(2+2\Xi B_x/\lambda_{\min})\right)
+ \le C(1+l)\Xi .
+\]
+Here the nonzero coefficients use $\lambda\le2\Xi/|k|$.
+The combined bound is
+$Q^C(R_b/d)^2D^{-q/2}\le Q^{C'}D^{-2q/5}$. Higher fixed
+derivatives on the real bands follow by $2\Xi\le2$ and Cauchy's
+estimate, proving the first part of \eqref{ep:physical}.
+
+The support of $\Psi_1$ on the bands lies in
+$|X|\le d+Q^{C_p}<R_-$, proving \eqref{ep:v1tail}. Separation
+from the source gives the second estimate of \eqref{ep:physical}
+directly. Indeed all fixed derivatives of the kernel on
+$|Y-Y'|\ge1/3$ are bounded in $L^\infty\cap L^2$ uniformly for
+$d\ge8$ by the power law and the cutoff bounds. Use the $L^1$
+bound on $\vartheta$ and Young's inequality. This argument gives
+the same pointwise derivative bounds also for $|Y|\ge1/2$
+without the upper restriction on $|Y|$.
+
+To estimate $\widehat E_1$, use \eqref{ep:sample} with $f=\Psi_1$.
+For $|Y'|\le l^{-30}$ replace the vertical cutoff by its constant
+value one when continuing $Y$ to a fixed complex neighborhood of
+$\mathcal D_{\rm ext}$. There $\operatorname{Re}((Y-Y')^2)>1/10$ for large
+$l$. The horizontal Fourier integral of $G(\cdot,Y-Y')$ is
+bounded by $C_i e^{-|\xi|/8}$ also after $i$ vertical derivatives.
+Indeed shift the horizontal contour by
+$-i\operatorname{sgn}(\xi)/8$ and use the integrable majorant
+$C(1+|\operatorname{Re}X|)^{-\alpha}$ and Cauchy's estimate in $Y$.
+For the removed horizontal tail,
+\begin{equation}\label{ep:gev}
+ \left|\partial_Y^i
+ \int_{\mathbb R}e^{-i\xi r}
+       (1-\varrho(r/d))G(r,Y-Y')\,dr\right|
+       \le C_i d^{1-\alpha}e^{-c\sqrt{d|\xi|}} .
+\end{equation}
+To see this put $r=du$. Apart from $d^{-\alpha}$ the function
+of $u$ is $(1-\varrho(u))c_\alpha
+(u^2+((Y-Y')/d)^2)^{-\alpha/2}$.
+After $n$ derivatives in $u$ and $i$ in $Y$ its $L^1(du)$ norm
+is at most $C_i C^{n+1}(n!)^2$. Indeed use the cutoff bounds
+and Cauchy's estimate on discs of radius $c|u|$ in $u$ when
+$|u|\ge1/2$. At infinity the resulting majorant is
+$C_i C^{n+1}n!|u|^{-\alpha-n}$. Integration by parts with
+$n=\lfloor c'\sqrt{d|\xi|}\rfloor$ for small $c'$ proves
+\eqref{ep:gev}, including the trivial estimate for $n=0$.
+Consequently
+\[
+ |\partial_Y^i\widehat E_1(t,k,Y)|
+ \le C_i\frac{\lambda}{B_x}\|\vartheta(t)\|_1
+       \big(e^{-|\lambda k|/8}+e^{-c\sqrt{d|\lambda k|}}\big).
+\]
+For $t\ge t_0$, $\lambda\ge\lambda_f$ and
+\[
+ \rho_0m_K(k)\le|\lambda k|/16,\qquad
+ \rho_0m_K(k)\le(c/2)\sqrt{d|\lambda k|}.
+\]
+For the latter use $m_K(k)\le\sqrt{K|k|}$ and $K/d\to0$.
+The exponentials with halved rates and $\lambda_f$ in place
+of $\lambda$ have sums against $(1+|k|)^m$ bounded by
+$C_m B_x$, by counting the lattice points in each unit interval.
+Since $\lambda+\nu^{-1}\le Q^C$ on this interval this proves
+\eqref{ep:field1}, including the term $k=0$.
+
+At fixed scales each coefficient is continuous in time and data
+by its integral formula, using the $L^1$ topology for $\vartheta$
+and finitely many derivatives for $V_0$. For \eqref{ep:field0}
+only a common finite set of frequencies occurs. For
+\eqref{ep:field1} the preceding summable majorant is uniform.
+The clocks vary continuously by the fundamental matrix equation,
+strict crossing of $\lambda=Q^{A_1}$ and the positive lower bound
+on $\nu$ at each fixed scale. This proves the stated continuity,
+including at the moving left endpoint. Returning from $x$ to $X$
+gives local uniform convergence. For the one physical copy of
+$V_1$ one can also use the separated kernel estimate directly.
+\end{proof}
+
+\begin{corollary}[Slow profile]\label{ep:slow}
+The data of Lemma~\ref{ep:field} give the graph $f_b$ of
+Lemma~\ref{nl:slow} on $\mathcal L$, with \eqref{nl:bslow}
+at every fixed pair of orders for $l$ sufficiently large.
+Its profile $W_b$ on the plane is real, even, $W_b(0)=b$, and
+satisfies
+\begin{equation}\label{ep:sloweq}
+ \mathcal A W_b+(\nu K_dW_b+\zeta V_0^\sharp)\cdot\nabla W_b=0,
+ \qquad \|W_b-b\|_{C_b^m}\le\varepsilon_*^2 .
+\end{equation}
+It equals one on $|Y|\le.86$ and zero on $|Y|\ge1.14$.
+At fixed scales it depends continuously on the data locally in
+space, uniformly in time, with the indicated derivatives.
+\end{corollary}
+\begin{proof}
+In Lemma~\ref{nl:slow} use the full exponential weight at radius
+$(2-t/T)\rho_b(t)$, with $\rho_b=Q^{-2C_M-1}d\bar\lambda$,
+$\bar\lambda(t)=\min_{0\le s\le t}\lambda(s)$.
+On the frequencies of $E_0$ this radius times $|k|$ is at most
+$4C_\Xi/Q$. The integrated value at zero costs
+$Q^C D^{-2q/5}$ by \eqref{ep:field0}. The Lipschitz bound
+is $Q^C/d$ by \eqref{nl:duhamel}. Both are $o(\varepsilon_*^n)$
+for every fixed $n$. The slow construction therefore applies on
+the common lattice, with no projection of its frequencies.
+Use Lemma~\ref{nl:level} on the periodic extension. The graph
+displacement has size at most $1/32$ and $\varepsilon\le1/10$,
+so $\zeta=1$ on the support of the gradient. This proves
+\eqref{ep:sloweq} and the margins.
+\end{proof}

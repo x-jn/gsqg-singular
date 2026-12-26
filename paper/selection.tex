@@ -1,0 +1,566 @@
+% Jianuo Xu. CC BY 4.0. Graph construction after Silvestre and
+% Xu, Sections 3--5 (5315524442723829cee65b04dccfa85617ac1f0a).
+\section{Solving the graph equation on horizontal lattices}\label{nl:construction}
+
+We combine the graph estimates of Section~\ref{nl:sec} with
+Section~\ref{ev:sec}. The slowly varying graph has positive
+analytic radius throughout the physical interval. In the moving
+correction we cap the exponential weight and solve the
+selected linear equation on finitely many horizontal frequencies.
+On the first strip the exponential is uncapped and every lattice
+frequency enters the selected linear equation.
+
+Use the clock and scales in \eqref{ev:scales}, Lemma~\ref{ev:clock}
+and Section~\ref{st:data}, with
+\[
+ q=\alpha-1,\quad d=D^{1-q/20},\quad M_a=Q^{C_M},\quad
+ K=M_a^2,\qquad
+ B_x=\left\lceil e^{(4C_H+20)l}\right\rceil,\qquad
+ \mathcal L=B_x^{-1}\mathbb Z .
+\]
+Here $C_H$ is the fixed constant of (H1), $C_M\ge1$ is fixed,
+$\epsilon=\varepsilon_*=e^{-L^{1/15}}$ and
+$0<c_0\le c_1/16$. Use the exterior potentials of
+Lemma~\ref{ep:field}, written on the period $2\pi B_x$ in
+$x=\lambda(t)X$ as
+\[
+ E_0(t,x,Y)=\Psi_0^\sharp(t,x/\lambda,Y),\qquad
+ \widehat B=b_*/\nu,\qquad
+ \widehat E_1(t,k,Y)=\mathfrak c_t(\Psi_1;k)
+\]
+in the convention of \eqref{ep:sample}. Thus $E_1$ is the
+periodization of the actual compact potential on the separated
+bands. Only these bands are used when evaluating it. The Fourier
+series have counting measure on $\mathcal L$. The integer frequencies of a frozen profile
+belong to this lattice. We use the full-line vertical multipliers
+of \eqref{nl:linear} evaluated on the horizontal lattice.
+For fixed $a>0$,
+\begin{equation}\label{nl:scale}
+ Q^a(d^{-q}+D^{-2q/5}+e^{-l^{1/10}})=o(\epsilon^a),\qquad
+ Q^a\epsilon=o(1),\qquad Q^a e^{al}r_e=o(\epsilon^a).
+\end{equation}
+Indeed $\sqrt l=L^{2/5}$, $l^{1/10}=L^{2/25}$, and
+$r_e=L^{-78}e^{-c_0 L}$. We fix the total order $M\ge2$.
+We use $M=14$ for the moving packet and $M=5$ for the first strip.
+Write
+\begin{equation}\label{nl:order}
+ |f|_{M,*}
+   =\sum_{i+j\le M}\|(\lambda\partial_x)^i\partial_y^j f\|_\infty .
+\end{equation}
+
+\paragraph{Composition.}
+The following argument works also with $K=\infty$ and on the
+first-strip lattice. For the complex discs $D_\pm$ of radius $1/4$ about $\pm1$,
+let a coefficient family $E_*(s,k,Y)$ be holomorphic in their
+interiors and continuous up to the boundaries. If
+\[
+ \sum_{k\in\mathcal L}\sup_s e^{\rho(s)m_K(k)}P_{\omega(s)}(k)^m
+        \sup_{D_+\cup D_-}|E_*(s,k,Y)|\le A ,
+\]
+then the potential with these coefficients evaluated at
+$Y=y+F(s,x,y)$ has norm \eqref{nl:mass} with weight one at most
+$C_m A$, provided $[F]_{m,\omega,I'}(1)$ is sufficiently small.
+For a difference of evaluations the bound is $C_m A$ times
+the norm of the difference of the graphs, also with any common
+positive time weight on that difference and the output.
+Indeed for $y\in E$ the circle of radius $1/8$ is in the
+corresponding disc since $\varepsilon\le1/10$. The Taylor coefficient of degree $n$ has
+$C^m$ norm bounded by $C_m(n+1)^m8^n\sup|E_*|$ by Cauchy's
+formula. The product estimates and telescoping give a convergent
+power series after weighting at the same time as in
+\eqref{nl:mass}. The difference bound also follows with the
+displayed hypothesis imposed only on the vertical derivative
+of the potential by integration along the segment between the
+two arguments. A horizontal constant of the potential itself
+can thus be removed from the base evaluation after projection
+onto nonzero outputs. Its vertical derivative must still be
+included in all composition differences.
+
+\subsection{The slowly varying graph}
+
+Throughout this subsection use $m_\infty(k)=|k|$ in \eqref{nl:mass}.
+All modes of $\mathcal L$ enter the slow equation. The support
+restriction $|\lambda k|\le 2\Xi$, $\Xi=C_\Xi M_a^2/d$, applies
+only to the prescribed $E_0$.
+
+\begin{lemma}\label{nl:slow}
+With $\Psi=\Psi_0^\sharp$ there is a real odd graph $f_b$ solving
+\eqref{nl:graph} on $[0,T]$ with $f_b(0)=0$.
+For every fixed $m\ge1$, $a\ge0$ and $l$ sufficiently large
+depending on these orders,
+\begin{equation}\label{nl:bslow}
+ \sum_{k\in\mathcal L}\sup_{0\le t\le T}
+ e^{2\rho_0|k|}P_{\lambda(t)}(k)^a
+ \|\widehat f_b(t,k)\|_{C^m}\le C_{a,m}\epsilon^3 .
+\end{equation}
+In particular $W_b$ defined by \eqref{nl:profile} satisfies
+$\|W_b-b\|_{C_b^m}\le\epsilon^2$ at all times, for $l$ sufficiently
+large. The graph varies continuously with the input paths at fixed
+scales in the norms \eqref{nl:bslow} with the order restrictions above.
+\end{lemma}
+\begin{proof}
+Let $\bar\lambda(t)=\min_{0\le u\le t}\lambda(u)$.
+The hypotheses give $\bar\lambda\le\lambda\le l^2\bar\lambda$ and
+$\bar\lambda\ge\lambda_f/l^2$. Set
+\[
+ \rho_b(t)=Q^{-2C_M-1}d\bar\lambda(t),\qquad
+ \rho(t)=(2-t/T)\rho_b(t),\qquad
+ \|f\|_{b,m}=[f]_{m,\bar\lambda,[0,T]}(1)
+\]
+with this radius and lattice counting measure. For
+$\mathcal I g(t)=\int_0^t\lambda\partial_x g\,du$ one has
+\begin{equation}\label{nl:duhamel}
+ \|\mathcal I g\|_{b,m}\le Q^C d^{-1}\|g\|_{b,m}.
+\end{equation}
+Indeed $\rho(u)-\rho(t)\ge T^{-1}\int_u^t\rho_b(v)\,dv$
+when $u\le t$. The polynomial weight is nonincreasing,
+$\lambda\le l^2 Q^{2C_M+1}d^{-1}\rho_b$, and
+\[
+ \int_0^t \rho_b(u)|k|
+       \exp\left(-\frac{|k|}{T}\int_u^t\rho_b(v)\,dv\right)du\le T .
+\]
+Integration without differentiation costs at most $T$.
+
+Subtract from the bracket in \eqref{nl:graph} its terms
+$\nu\mathcal D_{\lambda,d}(0)-b_* y^2/2$, which give zero.
+On the ball $\|f\|_{b,m}\le\epsilon^3$ the remaining potential,
+apart from $E_0(t,x,y)$, vanishes at zero and has Lipschitz
+constant at most $Q^C$ in this norm. In fact
+$A_{m,\lambda}\le l^{2m} A_{m,\bar\lambda}$, so the series in
+\eqref{nl:total} converges with this extra factor on each input.
+We have $|\nu|+|b_*|\le Q^C$ by the data, and the composition
+difference uses \eqref{ep:field0}. On its frequency support
+$\lambda|k|\le 2\Xi$, both $P_{\bar\lambda}^m$ and $e^{\rho|k|}$
+are bounded uniformly since $\rho|k|\le4 C_\Xi/Q$.
+For the base term, by \eqref{ep:field0} and Cauchy's formula,
+$\|\lambda\partial_x E_0(t,x,y)\|_{b,m}\le Q^C D^{-2q/5}$.
+Thus the integrated map sends zero to a point of norm at most
+$Q^C D^{-2q/5}$ and has Lipschitz constant at most $Q^C/d$
+by \eqref{nl:duhamel}. Both are smaller than $\epsilon^3/4$
+for sufficiently large $l$. This gives a unique fixed point in
+the ball, preserving oddness and reality. The spaces are nested
+in $m$, so this fixed point agrees with the one at order one.
+The estimates at each fixed $m$ require no common lower threshold
+for $l$ across all orders.
+
+Since $\rho_b\ge Q^{-2C_M-1}d\lambda_f/l^2$ and
+$\lambda/\rho_b\le l^2 Q^{2C_M+1}/d$, the spare exponential
+weight gives \eqref{nl:bslow}, with any fixed larger radius in
+place of $2\rho_0$. Thus the integral equation can be differentiated
+in time and the Fourier series gives a classical graph.
+For the profile, the inverse label differs from $Y$ by
+$O_m(\epsilon^3)$ through order $m$ on the images of the graphs,
+by implicit differentiation. The corresponding bound for
+$W_b-b$ in the gaps follows from flatness at the endpoints.
+
+For continuity fix the scales and take converging data. Each
+Picard iterate converges in the sum of the uniform norms
+of $C^m$ coefficients. Indeed truncate the frequency sums
+at a fixed large frequency, truncating the degree of the series
+first. At bounded frequencies the form estimates, continuity
+of $\lambda$ in the data and the exterior potential estimates
+give convergence by telescoping. The input tails of a fixed
+degree are uniformly small by \eqref{nl:bslow} at larger fixed
+radius and higher horizontal moment, valid for all iterates.
+The contribution of degrees above the cutoff is uniformly small
+by the convergent majorants in the contraction estimate.
+The Picard error in the unweighted norm tends uniformly to zero
+because each varying norm dominates it. This proves convergence
+in that norm. The same uniform tail estimates upgrade it to
+\eqref{nl:bslow}, since $\lambda$ has a common finite upper
+bound at the fixed scales.
+\end{proof}
+
+\subsection{The projected moving correction}
+
+Here is the calculation before inserting a spatial cutoff. It
+identifies which potential must be estimated and the two frequency
+shifts that enter the first-strip contraction as well. The moving
+strip used later comes from Theorem~\ref{pk:late}, where the
+corrections are localized separately.
+
+On $[s_0,0]$ identify $t$ with $s=s(t)$ and return to the finite
+cap $K$. Use \eqref{ev:weights}--\eqref{ev:source} and
+\eqref{nl:degree}. Write $\ell$ for the real graph with coefficient
+at $1$ given by Proposition~\ref{ev:wave}, its conjugate at $-1$,
+and zero elsewhere. Put
+\[
+ \zeta_2=Z^\circ-rZ_1,\qquad
+ F=\ell+\zeta_2,\qquad Z_0=f_b+F,\qquad Z=Z_0+z .
+\]
+Write $D_1,\mathcal Q$ at $(\lambda,d)$, $D_1^\infty$ at
+$(\lambda,\infty)$, and $D_1^f,\mathcal Q^f$ at
+$(\lambda_f,\infty)$. Set $E_i[G]=E_i(t,x,y+G)$.
+
+\begin{theorem}[Moving equation with a projected source]\label{nl:late}
+For fixed $M\ge2$ and sufficiently large $l$ there is a real odd
+graph $Z$ on $[s_0,0]$ satisfying \eqref{nl:graph} for
+$\Psi_0^\sharp(t,X,Y)+E_1(t,\lambda X,Y)$ up to an additive term of size
+$Q^C e^{-\rho_0K/2}$ in $|\cdot|_{M-1,*}$ in physical time at
+fixed $x$. Its spatial derivatives through order $M$ and the time
+derivative are continuous. It satisfies
+\begin{equation}\label{nl:latebound}
+ \begin{aligned}
+ |Z|_{M,*}&\le\epsilon^2 &&(s\in I),\\
+ |Z-rZ_1|_{M,*}&\le L^{-75}r+\epsilon^2,\qquad
+       |\partial_s Z|_{M-1,*}\le C(M) r_0 &&(s\in J).
+ \end{aligned}
+\end{equation}
+The initial difference $Z(s_0)-f_b(s_0)$ is smooth with
+$C_b^m(x,y)$ norms at most $Q^{C_m}r_e$ for each $m$.
+At fixed scales the graph is continuous in the data in the
+uniform $C_b^M(x,y)$ norm in the clock $s$ with constant left
+extension. The initial difference is continuous in every
+$C_b^m(x,y)$ norm.
+\end{theorem}
+\begin{proof}
+Subtract the equations of $f_b,\ell,\zeta_2$, using
+\eqref{nl:truncated}. Solve
+\begin{equation}\label{nl:z}
+ z_s=\lambda\partial_x\big(
+       D_1^\infty z-Byz+\mathcal P_{\le K}N(z)\big)
+\end{equation}
+with the potential
+\begin{equation}\label{nl:source}
+\begin{aligned}
+ N(z)={}&(D_1-D_1^\infty)(\ell+z)+(B-\widehat B)y(\ell+z)
+       +(D_1-\tfrac{\lambda_f}{\lambda}D_1^f)\zeta_2\\
+ &-\widehat B\big(y\zeta_2+f_b(F+z)+\tfrac12(F+z)^2\big)\\
+ &+\mathcal Q(Z_0+z)-\mathcal Q(f_b)
+             -\tfrac{\lambda_f}{\lambda}\big(\mathcal Q^f(Z^\circ)
+                                                    -E^\circ\big)\\
+ &+\nu^{-1}\big(E_0[Z_0+z]-E_0[f_b]+E_1[Z_0+z]\big).
+\end{aligned}
+\end{equation}
+The sign of the defect follows from
+$\partial_s\zeta_2=\lambda_f\partial_x(
+ D_1^f\zeta_2+\mathcal Q^f(Z^\circ)-E^\circ)$.
+All products and controls are taken on the whole lattice.
+Projection in \eqref{nl:z} leaves precisely the additive term
+$-\nu\lambda\partial_x(1-\mathcal P_{\le K})N(z)$ in the graph
+equation in physical time.
+
+Let $\mathcal K(z)$ be the output of Theorem~\ref{ev:linear}
+for $N(z)$. Work in the ball $\|z\|_{\mathcal Z}\le L^{-B_*}$
+of real odd graphs supported at $0<|k|\le K$.
+By size $w$ on an interval we mean a bound by a constant in
+\eqref{nl:mass} with $\omega=1$, $m=M$ and this time weight.
+Strong size uses $H_M$ from \eqref{nl:strong} instead.
+By \eqref{nl:bslow}, \eqref{ev:wavebounds} and
+\eqref{nl:wavebound} the following are strong sizes,
+\begin{equation}\label{nl:background}
+\begin{array}{c|cc}
+ & I & J\\ \hline
+ f_b &\epsilon^3&\epsilon^3\\
+ \ell & Q^C r_e & r\\
+ \ell-rZ_1 & Q^C r_e &Q^{-1/4}r\\
+ \zeta_2 & Q^C r_e^2 & L^2r^2 .
+\end{array}
+\end{equation}
+Use the slow estimate through order $M+1$, since
+$\lambda\ge\lambda_f$ in this clock. The ordinary size of $z$
+is $w_M\|z\|_{\mathcal Z}$. This is bounded by $Q^Cr_e$ on $I$
+and by $C L^{A_*-B_*}r+Q^C r_e$ on $J$.
+On $I$ a change to scale $\lambda$ costs at most $Q^C$ per
+input, absorbed by smallness. On $J$ the change costs a constant.
+The composition bounds for $\nu^{-1}\partial_Y E_0$ are
+$o(\epsilon^a)$ for any fixed $a>0$ by \eqref{ep:field0},
+\eqref{nl:scale} and Lemma~\ref{ev:clock}. The bounds for
+$\nu^{-1}E_1$ are at most $e^{-c_1L/2}$ by \eqref{ep:field1}.
+We have $|\widehat B-B|+d^{-q}=o(\epsilon^a)$ and
+$|\widehat B|\le Q^C$ on $I$, $|\widehat B|\le C/Q$ on $J$.
+
+\paragraph{Residual at zero.}
+For $N(0)$ we have
+\begin{equation}\label{nl:zero}
+ \sum_k\left(a+\sum_{j=0}^M a^j\right)
+    \le Q^{-1/6}+C L^{-38(p_*-1)},\qquad
+ \sum_k a_I\le\epsilon .
+\end{equation}
+Indeed the ordinary size on $I$ is bounded by
+$Q^C((\epsilon^3+r_e)r_e+e^{-c_1L/2})$.
+For the linear terms use the $d^{-q}$ gain on $\ell$ and bound
+the two operators on $\zeta_2$ separately. The nonlinear
+difference leaves at least one $F$ and one further $F$ or $f_b$.
+Use $r\le r_e$ for the frozen terms. Division by $\omega_e$
+gives $o(\epsilon)$ since $c_0\le c_1/16$.
+
+On $J$ the linear and shear terms in \eqref{nl:source} at zero
+have size $C(\epsilon^3r+Q^{-1/2} L^2r^2)$ by
+Lemma~\ref{nl:one} and \eqref{ev:lambda}. For the nonlinear
+difference first separate the mixed terms with $f_b,F$,
+of size $C\epsilon^3r$. Changing $F$ to $Z^\circ$ costs
+$C Q^{-1/4}r^2$ by \eqref{nl:quad}, and changing $\lambda,d$
+and the prefactor costs $C Q^{-1/2}r^2$. The exterior terms have
+size $C(\epsilon^3r+e^{-c_1L/2})$. Finally \eqref{nl:defect}
+bounds the omitted potential by $C r^2 L^{-38(p_*-1)}$.
+These estimates hold with suprema before summation, using
+$r^{j-2}\le r_0^{j-2}$ for the amplitude coefficients of degree
+$j\ge2$. Divide by $r_0r$ to control all late source bounds
+because $w_j\ge r$. Apart from the defect this costs at most
+\[
+ C\big(\epsilon^3/r_0+L^2Q^{-1/2}+Q^{-1/4}
+                        +e^{-c_1L/2}/(r_0r_e)\big)=o(Q^{-1/6}).
+\]
+This proves \eqref{nl:zero}.
+
+\paragraph{Difference of two sources.}
+For $\zeta=z_1-z_2$ the controls of $N(z_1)-N(z_2)$ satisfy
+\begin{equation}\label{nl:diff}
+\begin{aligned}
+ a(k)&\le C\big(\zeta^v(k-1)+\zeta^v(k+1)\big)+a'(k),
+ &\sum_k a'&\le L^{-70}\|\zeta\|_{\mathcal Z},\\
+ \sum_k\sum_{j=0}^M a^j&\le C\|\zeta\|_{\mathcal Z},
+ &\sum_k a_I&\le\epsilon\|\zeta\|_{\mathcal Z}.
+\end{aligned}
+\end{equation}
+Here $\zeta^v$ includes $P^M$ and excludes $\varpi$.
+On $I$ the difference has a factor $\zeta$ of size
+$Q^C r_e\|\zeta\|_{\mathcal Z}$ and a coefficient of size
+$Q^C\epsilon^3$ by \eqref{nl:background} and the exterior
+bounds. Dividing by $\omega_e$ gives the early estimate.
+
+On $J$ separate $\mathcal T(Z_0)\zeta$ with
+$\mathcal T=\mathcal Q'$.
+By \eqref{nl:quad} the nonlinear remainder has size
+$C L^{-B_*}w_M^2\|\zeta\|_{\mathcal Z}$. All terms other than
+the nonlinear difference have size at most
+$C(\epsilon^3 w_M+Q^{-1}w_M^2)\|\zeta\|_{\mathcal Z}$.
+In the shear product we used that $F$ has size $Cr$ and $w_M\ge r$.
+Thus outside $\mathcal T(Z_0)\zeta$ each summed late control,
+after division by $\|\zeta\|_{\mathcal Z}$ for a nonzero difference,
+is at most
+\begin{equation}\label{nl:smallterms}
+ C\big(Q^C\epsilon^3/r_0+Q^{-1}L^{2A_*}+L^{2A_*-B_*}\big)
+           =o(L^{-70}),
+\end{equation}
+using $w_M/r\le Q^C$ and \eqref{ev:wratio}.
+
+For $\mathcal T(Z_0)\zeta$ keep $\zeta$ as the free input in
+\eqref{nl:strong}. The other factors have strong size
+$C(r+\epsilon^3)$. A vertical derivative of order $j$ requires
+orders $i\le j$ on $\zeta$ with $w_i\le w_j$, so the bounded
+ratio $(r+\epsilon^3)/r_0$ gives the estimate on $a^j$.
+In the energy control $2D_2(\ell,\zeta)$ gives the two shifts
+in \eqref{nl:diff} since $w_v/r_0\le2$. All other quadratic
+terms and all higher degrees give a sum bounded by
+\[
+ C\sup_J\frac{(\epsilon^3+L^2r^2)w_v}{r_0 r}
+        \sum_k\zeta^v(k)
+ \le C\big(Q^C\epsilon^3/r_0+L^2r_0\big)L^5\|\zeta\|_{\mathcal Z}.
+\]
+The factor $L^5$ accounts for the missing $\varpi$, and
+$L^7r_0=L^{-71}$. This proves \eqref{nl:diff}.
+
+\paragraph{Contraction and error.}
+The potential of a real odd graph is real and even by
+\eqref{nl:D}, with parity under simultaneous reflection.
+The same symmetry holds for the shear and exterior terms.
+The linear choice therefore preserves the graph symmetry.
+By \eqref{nl:degree}, \eqref{nl:zero} and \eqref{ev:linn},
+$\|\mathcal K(0)\|_{\mathcal Z}\le L^{-2B_*}$ for large $l$.
+If $k\in\mathfrak T$, then $k\pm1\notin\mathfrak T$.
+Translation by an integer preserves counting measure on
+$\mathcal L$, so \eqref{nl:diff} and \eqref{ev:linn} give
+the Lipschitz constant
+\[
+ C\big(L^{-1}+L^{-17}L^5+L^{-70}+L^{-37}+Q^{C_8}\epsilon\big)
+           \le 1/4
+\]
+for large $l$. There is a unique fixed point in the ball.
+The potential coefficient paths are continuous by the absolutely
+summable bounds above. The selected system \eqref{nl:z} has only
+finitely many horizontal equations and therefore holds classically.
+The same estimates give $\|N(z)\|_{\mathcal Y}\le 1$.
+Equation~\eqref{ev:discard} and $\nu+\lambda\le Q^C$ bound the
+additive term in the theorem, since one horizontal derivative
+reduces the total order by one.
+
+The ordinary size of the correction on $J$ is at most
+$C L^{A_*-B_*}r+Q^C r_e$. Here $A_*-B_*<-76$.
+Use $L^2 r^2\le L^{-76}r$ in \eqref{nl:background}.
+On $I$ changing the derivative scale to $\lambda$ costs $Q^C$
+on the corrections and the integer modes, and
+\eqref{nl:bslow} already uses the correct scale.
+This proves the spatial estimates in \eqref{nl:latebound}.
+For the time derivative on $J$ use the graph equation in $s$.
+The base term $\nu^{-1}E_0(t,x,y)$ is used only after one
+horizontal derivative, when \eqref{ep:field0} applies.
+Every other horizontally varying potential term costs at most
+$C(M)r_0$ in total order $M$ before differentiation, by
+\eqref{nl:total} and the composition bounds. This also gives
+continuity of the time derivative.
+
+The selected initial correction has support $|k|\le7/2$ and
+\[
+ \sum_k\|\widehat z(s_0,k)\|_{C^m}
+    \le Q^{C_m}\omega_e L^5\|z\|_{\mathcal Z}
+\]
+by Theorem~\ref{ev:linear}. For the initial principal wave,
+use \eqref{ev:wavebounds} only at order zero and then the
+initial line estimate of Lemma~\ref{ev:trace} in every order.
+Use \eqref{nl:carriertrace} for the remaining polynomial.
+Thus these initial estimates at all orders have a common lower
+threshold and use no additional derivatives of $f_b$.
+
+\paragraph{Continuity.}
+For converging data at fixed scales, the initial times $t_0,s_0$
+converge by the strict decrease of $\lambda$ at the crossing
+and convergence of its paths. The inverse clocks converge
+uniformly after constant left extension by the positive lower
+bound for $\nu$ on the moving interval. To compare contractions,
+identify the intervals $I$ by increasing affine maps fixing
+$s_e$ and use the identity on $J$. These maps tend uniformly
+to the identity with slopes tending to one. The norms of the
+correction spaces pulled back to the limiting interval differ
+from the limiting norm by factors tending uniformly to one,
+since the cap is fixed and the weights on $I$ agree under this
+identification. The limiting fixed point lies in the inner half
+of its ball, so it can serve as input to all nearby contractions.
+
+On this input the potentials converge in the sum of uniform
+$C^M(E)$ coefficient norms. Use \eqref{nl:bslow},
+Lemma~\ref{ep:field} and Lemma~\ref{ev:cont} on the prescribed
+data. The amplitude polynomial has fixed coefficients. For
+each finite multilinear expression use Lemma~\ref{nl:one}
+and telescope its arguments. The omitted degrees are uniformly
+small by the convergent majorants above. This convergence gives
+$L^1_s C^M(E)$ convergence of each source with zero left extension,
+as the omitted or added interval has length tending to zero.
+Lemma~\ref{ev:cont} now gives convergence of the selected outputs
+on the limiting input. Uniform contraction gives convergence of
+the fixed points, also with constant left extensions.
+For initial convergence in every $C_b^m$ interpolate uniform
+convergence with the initial bound one order higher on the two
+components of $E$. This proves the asserted continuity.
+\end{proof}
+
+\subsection{All horizontal frequencies of the first strip}
+
+Here take $\lambda_f$ from \eqref{fs:lambda}, $s=t-T$,
+$T=L^{40}$, $M\ge2$ fixed, and set
+\begin{equation}\label{nl:period}
+\begin{gathered}
+ A_*=40d_0(M+1),\qquad B_0=10(A_*+100),\\
+ N_1=\lceil L^{(3B_0+500)/q}\rceil,\qquad
+ \delta_1=\lambda_f/N_1,\qquad \mathsf L=2\pi/\delta_1 .
+\end{gathered}
+\end{equation}
+These are the first-strip parameters of \eqref{st:firstscales}
+when $M=5$. The use of the full line root here keeps the
+selected linear step unchanged. The periodic defect of the
+potential will be part of the source. All frequencies in
+$N_1^{-1}\mathbb Z$ have mass one. Here $K=\infty$.
+Only the polynomial of Theorem~\ref{nl:wave} uses the integer
+sublattice. Take its degree from \eqref{nl:degree} at the
+present order, so $B_*=B_0$.
+
+\begin{theorem}\label{nl:first}
+Let $\Psi_1$ be real and even with \eqref{st:perfield} and
+the continuity of Lemma~\ref{st:periodic} at the scales
+\eqref{nl:period}. Its Fourier coefficients are assumed continuous
+in time and holomorphic on neighborhoods of the discs $D_\pm$. In particular these hypotheses hold for the
+first-strip data when $M=5$. For sufficiently large $L$ there
+is a real odd graph $Z$,
+$2\pi N_1$-periodic in $x$, solving
+\begin{equation}\label{nl:pergraph}
+ Z_s=\lambda_f\partial_x\bigl(\mathcal D^{\rm per}(Z)
+          +\Psi_1(t,x/\lambda_f,y+Z)\bigr)\quad(-T\le s\le0).
+\end{equation}
+The graph is $C^1$ with continuous bounded spatial derivatives
+through order $M$, and
+\[
+ |Z-rZ_1|_{M,*}\le L^{-75}r_0,\qquad
+ |\partial_s Z|_{M-1,*}\le C(M)r_0 .
+\]
+The initial graph is smooth with all derivative bounds uniform
+over the data at fixed scales. The graph is continuous in the
+data in the uniform spatial $C^M$ norm and the initial graph
+is continuous in every $C^m$ norm.
+\end{theorem}
+\begin{proof}
+Write $Z=Z^\circ+z$ with the polynomial from Theorem~\ref{nl:wave}.
+Use the first-strip norm and selected solution of
+Theorem~\ref{ev:linear} on $[-T,0]$.
+With $\mathcal R=\mathcal D^{\rm per}-\mathcal D_{\lambda_f,\infty}$
+the equation for $z$ is \eqref{nl:z} at $B=0$, $\lambda=\lambda_f$,
+with source
+\[
+ \begin{aligned}
+ N(z)=P_{\ne0}\big[&\mathcal Q^f(Z^\circ+z)-\mathcal Q^f(Z^\circ)
+             +\mathcal R(Z^\circ+z)\\
+ &{}+\Psi_1(t,x/\lambda_f,y+Z^\circ+z)+E^\circ\big].
+ \end{aligned}
+\]
+The plus sign is forced by the minus sign of the omitted
+potential in \eqref{nl:truncated}. In particular the full defect
+enters the correction. The projection deletes the constant
+coefficient after composition with the exterior potential.
+There is no high-frequency projection. Work on
+the ball of real odd graphs of zero horizontal mean with
+$\|z\|_{\mathcal Z}\le L^{-B_0}$. Since $r\asymp r_0$ and
+$w_M=r_0 L^{A_*}$, \eqref{nl:wavebound} and the radius bound
+give ordinary size $C r_0$ for $Z^\circ+z$ on this ball.
+
+At zero the sum of the controls $a,a^j$ over the lattice is at most
+\[
+ C\left(r_0^{-1}\mathsf L^{-q}+r_0^{-2}e^{-c_1L/2}
+                        +L^{-38(p_*-1)}\right)=o(L^{-B_0}).
+\]
+Indeed $\mathcal R(0)$ is independent of $x$, so
+\eqref{nl:perdiff} bounds the periodic difference after removing
+its mean. Use \eqref{st:perfield} for the exterior contribution,
+and \eqref{nl:defect} with $r\le r_0$ for the last term.
+Here $r_0^{-1}\mathsf L^{-q}\le C L^{78-3B_0-500}$.
+The exponent defining
+$N_1$ is fixed once $M$ and $\alpha$ are chosen. For two inputs with difference
+$\zeta$, the linear contribution $\mathcal T(Z^\circ)\zeta$
+obeys the estimates in \eqref{nl:diff} with $a_I=0$.
+Indeed, as there, the leading term is
+$2D_2^f(rZ_1,\zeta)$ and the energy cost of the remaining terms
+is bounded by $CL^2 r_0 L^5\|\zeta\|_{\mathcal Z}$.
+The jet estimates use \eqref{nl:strong} with the stronger bound
+$Cr_0$ for $Z^\circ$. The term quadratic in the corrections costs
+at most $C L^{2A_*-B_0}\|\zeta\|_{\mathcal Z}$ in the sum of
+all integrated controls by \eqref{nl:quad}. The periodic and
+exterior differences together cost at most
+\[
+ C r_0^{-1} L^{A_*}
+        \big(\mathsf L^{-q}+e^{-c_1 L/2}\big)\|\zeta\|_{\mathcal Z}.
+\]
+Both coefficients are $o(L^{-70})$ by \eqref{nl:period}.
+The shift argument following \eqref{nl:diff} applies to counting
+measure on the whole lattice. Hence the map has Lipschitz
+constant at most $1/4$ and maps zero to a point of norm at most
+$L^{-B_0}/4$.
+
+The full lattice equation holds classically. Indeed both
+$z$ and $N(z)$ have summable suprema of continuous $C^M(E)$
+coefficients with weight $e^{\rho_0|k|/2}$, by $K=\infty$,
+$\rho\ge\rho_0/2$ and the bounds just proved. The $C^M(E)$
+operator norm of $D_1^f$ is uniformly bounded in $k$ by
+\eqref{nl:linear}, placing vertical derivatives on $p\widehat z$
+in the convolution. Thus summation after multiplication by
+$|k|$, or by any fixed power of $|k|$, still converges uniformly
+without the exponential weight. The coefficient equation gives
+termwise time differentiation. Adding \eqref{nl:truncated}
+recovers \eqref{nl:pergraph} exactly.
+
+After subtracting $rZ_1$ the error is bounded by
+$C(L^2r_0^2+r_0 L^{A_*-B_0})$. The total order estimates in the
+equation give the time derivative bound. The initial correction
+has only frequencies $|k|\le7/2$, and for each fixed $a,m$,
+\[
+ \sum_k P(k)^a\|\widehat z(-T,k)\|_{C^m}
+ \le C_{a,m}r_0L^5\|z\|_{\mathcal Z}
+ \le C_{a,m}r_0L^{5-B_0}
+\]
+by Theorem~\ref{ev:linear}. Use \eqref{nl:carriertrace} for the
+polynomial to obtain the initial bounds at every order. For
+convergence at fixed scales use \eqref{st:perfield} on differences
+of exterior potentials, the uniform contraction and
+Lemma~\ref{ev:cont}. Convergence in $\mathcal Z$ gives uniform
+$C^M$ convergence by the summed total derivative weights, and
+the initial estimate for differences gives the all-order initial
+continuity. This proves the theorem.
+\end{proof}

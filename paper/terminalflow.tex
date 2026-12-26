@@ -1,0 +1,297 @@
+% Jianuo Xu. CC BY 4.0.
+\section{The terminal flow and the direction of the velocity gradient}
+\label{tf:sec}
+
+Keep the solution of Proposition~\ref{lm:realize}, with terminal
+time $T$, and the convergent subsequence of finite solutions in
+Theorem~\ref{lm:pass}. Write $\Phi_t$ for the flow from time zero
+of the limiting solution, and $f$ for its initial scalar after
+centering. We use the flat distance on the torus.
+
+\begin{theorem}[The terminal map]\label{tf:map}
+As $t\uparrow T$ the maps $\Phi_t$ converge uniformly to an
+area-preserving homeomorphism $\Phi_T$. It fixes zero and is a
+smooth diffeomorphism of the punctured torus. The terminal scalar
+has a unique maximum at zero and satisfies
+$\theta(T)=f\circ\Phi_T^{-1}$.
+The inverse $\Phi_T^{-1}$ has no positive H\"older exponent at zero.
+\end{theorem}
+
+\begin{proof}
+The uniform velocity bound in \eqref{lm:holder} makes the flow
+uniformly Lipschitz in time. Its uniform limit $\Phi_T$ is
+continuous and fixes zero by oddness. For any continuous $h$,
+\[
+ \int_{\mathbb T^2} h(\Phi_T(x))\,dx
+     =\lim_{t\uparrow T}\int_{\mathbb T^2}h(\Phi_t(x))\,dx
+     =\int_{\mathbb T^2}h(x)\,dx .
+\]
+Thus $\Phi_T$ preserves area and is onto, since the complement of
+its compact image is open and has zero area. Transport and uniform
+convergence give
+\begin{equation}\label{tf:transport}
+ \theta(T,\Phi_T(x))=f(x).
+\end{equation}
+By Proposition~\ref{lm:realize}, $f$ has a unique maximum at zero.
+Hence the unique maximum of $\theta(T)$ is $\Phi_T(0)=0$, and
+$\Phi_T^{-1}(\{0\})=\{0\}$.
+
+Each trajectory with nonzero initial point now stays a positive
+distance from zero on the closed interval, by compactness and
+injectivity of the smooth flow before $T$. On such a trajectory
+Theorem~\ref{oc:regularity} gives a neighbourhood with continuous
+velocity and continuous spatial derivatives of every order up to
+$T$. Backward uniqueness there prevents two trajectories from
+meeting at $T$. Thus $\Phi_T$ is a continuous bijection of the
+compact torus and hence a homeomorphism. Smooth dependence on the
+initial position on the punctured torus follows by differentiating
+the flow integral equation on these neighbourhoods. The same
+argument run backwards gives smoothness of the inverse.
+
+For the final assertion use the terminal gaps in the proof of
+Theorem~\ref{lm:pass}. There are positive $\delta_i^*\to0$ and
+points $y_i$ with
+\[
+ 0<\operatorname{dist}(y_i,0)\le C\delta_i^*,\qquad
+ \theta(T,0)-\theta(T,y_i)\ge \tfrac12 H_i(\delta_i^*)^\alpha .
+\]
+Indeed, at fixed $i$ take limits of the finite gap points along
+the subsequence on which the terminal widths converge. The other
+strips have nonnegative drops and the convergence of scalars is
+uniform. If $\operatorname{dist}(\Phi_T^{-1}(y),0)\le C
+\operatorname{dist}(y,0)^\beta$ near zero for some $\beta>0$,
+choose an integer $m$ with $m\beta>\alpha$. All positive-order
+derivatives of $f$ vanish at zero. Taylor's formula and
+\eqref{tf:transport} would bound the same drops by
+$C_m(\delta_i^*)^{m\beta}$, a contradiction.
+\end{proof}
+
+\subsection{A limiting shear at the origin}
+
+Use column vectors, $e_2=Je_1$, and let
+$P(v)=v(Jv)^{\mathsf t}$ for a unit vector $v$. This matrix has
+rank one, $P(v)^2=0$ and $P(v)_{12}-P(v)_{21}=1$. Write
+\[
+ e(t)=\frac{D\Phi_t(0)e_1}{|D\Phi_t(0)e_1|},\qquad
+ Z(t)=-\operatorname{curl}u(t,0)\qquad(0\le t<T).
+\]
+The definition of $e(t)$ uses the true flow at smooth times.
+
+\begin{theorem}[Direction and rate]\label{tf:direction}
+There is a unit vector $e_T$ such that
+\begin{equation}\label{tf:limit}
+ \lim_{t\uparrow T}e(t)=e_T,\qquad
+ \lim_{t\uparrow T}\frac{Du(t,0)}{Z(t)}=P(e_T).
+\end{equation}
+More precisely, put
+\[
+ \omega(\tau)=\exp\!\left(-\frac{117}{5}
+                  \sqrt{\log(1/\tau)}\right)\qquad(0<\tau<1).
+\]
+Each of $|e(t)-e_T|$ and
+$\|Du(t,0)/Z(t)-P(e_T)\|$ is at most $C\omega(T-t)$ near $T$.
+Along the same sequence of times tending to $T$, each is at least
+$c\omega(T-t)$.
+\end{theorem}
+
+\begin{proof}
+We use the Frobenius matrix norm. To indicate dependence on the
+truncation, write $M_{i,N},F_{i,N},g_{i,N},O_{i,N}$ for the
+matrices, fundamental solutions, lengths and rotations of
+Section~\ref{gc:sec}. For $1\le i\le N$ put
+\[
+ v_{1,N}=e_1,\qquad
+ v_{i+1,N}=\frac{F_{i,N}e_1}{g_{i,N}}.
+\]
+We set $g_{0,N}=1$. By definition of the parent frame,
+$O_{i,N}=(v_{i,N},Jv_{i,N})$ for $1\le i\le N$.
+Let $e_N=v_{N+1,N}$. By \eqref{gc:recover},
+$M_{N,N}(t)=Du_N(t,0)$, and zero is a fixed point. Thus $F_{N,N}$
+is precisely the derivative at zero of the full finite flow.
+Smooth convergence on $[0,b]$ for every $b<T$ gives $e_N\to e$
+there by the variational equation.
+
+\paragraph{Control of the rotations.}
+The slope estimate in Lemma~\ref{gc:stretch} gives
+\begin{equation}\label{tf:angle}
+ \sup_{[0,T]}|v_{i+1,N}-v_{i,N}|\le C L_i^{-39},\qquad
+ |v_{i+1,N}(T)-v_{i,N}(T)|\ge c L_i^{-39}.
+\end{equation}
+Indeed the vector $g_{i-1,N}^{-1}O_{i,N}^{\mathsf t}F_{i,N}e_1$
+has positive first component. Its slope is $O(Q_i^{-470})$
+before the wave interval for $i\ge2$ and $O(L_i^{-39})$ throughout,
+with a positive lower bound $c L_i^{-39}$ at $T$. Normalizing this
+vector gives the next direction in the current frame. The first
+strip has the same final slope bounds. In particular for $2\le m\le N$,
+\[
+ \sup_{[0,T]}|e_N-v_{m,N}|\le C\sum_{i\ge m}L_i^{-39}
+                      \le C' L_m^{-39}.
+\]
+At a fixed index $m$, $v_{m,N}$ is the normalized first column
+of $F_{m-1,N}$. Writing $v=v_{m,N}$ gives
+$v'=(\mathrm{Id}-vv^{\mathsf t})M_{m-1,N}v$ and hence
+$|v'|\le C H_{m-1}$ by (H1). Consequently
+\begin{equation}\label{tf:drift}
+ |e_N(t)-e_N(s)|\le C\big(L_m^{-39}+H_{m-1}|t-s|\big).
+\end{equation}
+First choosing $m$ large and then $|t-s|$ small gives
+equicontinuity on $[0,T]$, since only finitely many $N<m$ remain.
+Compactness and the already determined limit on $[0,T)$ imply
+uniform convergence on the closed interval. Denote the continuous
+extension by $e(T)=e_T$. Estimate \eqref{tf:drift} passes to $e$.
+
+\paragraph{Summing the gradients.}
+Set $Z_N(t)=-\operatorname{curl}u_N(t,0)$ and keep the subscript
+$N$ on the strip rates and waves. Telescoping \eqref{ot:matrix}
+from $M_{0,N}=0$ gives the exact identity
+\[
+ Du_N(t,0)=\sum_{i=1}^N
+       \nu_{i,N}O_{i,N}A_{i,N}O_{i,N}^{\mathsf t}
+                       +\sum_{i=1}^N\mathcal R_{i,N}.
+\]
+In particular each parent contribution enters only once.
+The sum of the norms of the errors is bounded by $C\sum_i\rho_i<\infty$.
+By (S4), its first-strip version and zero trace, the matrices satisfy
+\[
+ A_{i,N}=\zeta_{i,N}\, e_1e_2^{\mathsf t}+B_{i,N},\qquad
+ \zeta_{i,N}=(A_{i,N})_{12},\qquad
+ |\zeta_{i,N}|\le C,\qquad \|B_{i,N}\|\le C L_i^{-78}.
+\]
+The bound before the wave interval follows by taking a fixed
+inverse power of $Q_i$ in (S4).
+Conjugation of $e_1e_2^{\mathsf t}$ gives $P(v_{i,N})$.
+The functional $\mathcal C(B)=B_{12}-B_{21}$ equals one on
+every $P(v)$, and $\mathcal C(Du_N(t,0))=Z_N$. Applying
+$B\mapsto B-\mathcal C(B)P(e_N)$ to the sum replaces
+$P(v_{i,N})$ by $P(v_{i,N})-P(e_N)$. This operation has bounded
+norm uniformly in $e_N$. For $N\ge m\ge2$ we obtain
+\begin{equation}\label{tf:compare}
+ \left\|\frac{Du_N(t,0)}{Z_N(t)}-P(e_N(t))\right\|
+ \le C\left(
+ \frac{H_{m-1}}{Z_N(t)}+L_m^{-78}
+         +\max_{m\le i\le N}|v_{i,N}(t)-e_N(t)|\right).
+\end{equation}
+Indeed the first $m-1$ contributions cost at most
+$C\sum_{i<m}H_i\le C'H_{m-1}$, which also absorbs the summable
+errors. Use the Lipschitz bound for $P$ on the unit circle and
+$Z_N\asymp\sum_{i\le N}\nu_{i,N}$ from \eqref{lm:curl} for the rest.
+
+The maximum in \eqref{tf:compare} is at most $C L_m^{-39}$
+by \eqref{tf:angle}. Pass to the limit at each fixed $t<T$,
+use \eqref{tf:drift} and $1/Z(t)\le T-t$ near $T$ by
+\eqref{lm:order}, and put $\tau=T-t$. We obtain
+\[
+ |e(t)-e_T|+
+ \left\|\frac{Du(t,0)}{Z(t)}-P(e_T)\right\|
+ \le C\big(H_{m-1}\tau+L_m^{-39}\big) .
+\]
+Write $x=\log(1/\tau)$ and $a=117/5$. Choose $m$ so that
+$H_{m-1}\le e^{x-a\sqrt x}<H_m$. Since
+$\log H_m\le(25/9)(\log L_m)^2$, we have
+$\log L_m\ge(3/5)(\sqrt x-a)$ for large $x$.
+The two terms are therefore $O(e^{-a\sqrt x})$.
+This proves \eqref{tf:limit} with the asserted upper bound.
+
+\paragraph{Times of comparable deviation.}
+For $j\ge2$ large set $\tau_j=L_j^{42}/H_j$ and $t_j=T-\tau_j$.
+These times are independent of the finite approximation. The uniform
+bound $2S_j\le C L_j^{41}<L_j^{42}$ holds for every allowed frequency.
+The proof of Lemma~\ref{gc:stretch} puts $t_j$ before the $j$-th
+wave interval, with
+$|v_{j+1,N}(t_j)-v_{j,N}(t_j)|\le C Q_j^{-470}$.
+For $N\ge j$ it follows that
+\[
+ \max_{j\le i\le N}|v_{i,N}(t_j)-e_N(t_j)|
+     \le C(Q_j^{-470}+L_{j+1}^{-39})=o(L_j^{-39}).
+\]
+The drift of $v_{j,N}$ between $t_j$ and $T$ is at most
+$C H_{j-1}\tau_j=O(L_j^{42}/Q_j)=o(L_j^{-39})$.
+At $T$, \eqref{tf:angle} gives
+$|v_{j+1,N}-v_{j,N}|\ge c L_j^{-39}$, while
+$|e_N-v_{j+1,N}|\le C L_{j+1}^{-39}$.
+The triangle inequality and uniform convergence imply
+$|e(t_j)-e_T|\ge c' L_j^{-39}$.
+By \eqref{tf:compare} with $m=j$, passing first to the limit in
+$N$ at this fixed time, we have
+\[
+ \left\|\frac{Du(t_j,0)}{Z(t_j)}-P(e(t_j))\right\|
+       =o(L_j^{-39}),
+\]
+since $H_{j-1}/Z(t_j)\le H_{j-1}\tau_j$.
+For unit vectors $v,w$ the squared Frobenius distance
+between $P(v)$ and $P(w)$ is $2(1-(v\cdot w)^2)$. Thus for
+nearby vectors the matrix distance is comparable to $|v-w|$.
+This proves the lower bound for the normalized gradient as well.
+Finally
+\[
+ \log(1/\tau_j)=\tfrac{25}{9}(\log L_j)^2
+                          -42\log L_j+O_{L_1}(1)
+\]
+by the geometric sum for $\log H_j$.
+Hence $\omega(\tau_j)\asymp L_j^{-39}$, as required.
+\end{proof}
+
+\begin{corollary}[Stretch of the flow]\label{tf:stretch}
+Let $F(t)=D\Phi_t(0)$, $g(t)=|F(t)e_1|$ and $\tau=T-t$.
+Then $g(t)\to\infty$ and
+\begin{equation}\label{tf:orders}
+ \liminf_{t\uparrow T}\frac{\log\log g(t)}{\sqrt{\log(1/\tau)}}
+   =\frac{12}{25},\qquad
+ \limsup_{t\uparrow T}\frac{\log\log g(t)}{\sqrt{\log(1/\tau)}}
+   =\frac35 .
+\end{equation}
+There is a finite $b_T\in\mathbb R$ such that
+\[
+ \lim_{t\uparrow T}\frac{F(t)}{g(t)}
+      =e_T(e_1+b_Te_2)^{\mathsf t}.
+\]
+These assertions concern spatial derivatives taken before $T$.
+\end{corollary}
+\begin{proof}
+Keep $\tau_j=L_j^{42}/H_j$ and put $b_j=L_j^{39}/H_j$,
+$x_j=\log L_j$. For large $j$ one has $\tau_{j+1}<b_j<\tau_j$,
+and $\sqrt{\log(1/r)}=(5/3)x_j+O(1)$ for $b_j\le r\le\tau_j$.
+Take $\tau_{j+1}\le\tau\le\tau_j$. For $N\ge j$,
+\[
+ g_{N,N}(t)\asymp g_{j,N}(t),\qquad
+ \log g_{j-1,N}(t)\asymp L_{j-1}.
+\]
+Indeed the ratios at all levels $i>j$ differ from one by at most
+$Q_i^{-470}$ by Lemma~\ref{gc:stretch}, a summable loss. At level
+$j-1$ the change in the logarithm from time $t$ to $T$ is at most
+$C H_{j-1}\tau_j=o(1)$ by (H1). Now
+$\tfrac12g_{j-1,N}(t)\le g_{j,N}(t)\le2g_{j,N}(T)$, with
+$g_{j,N}(t)\le2g_{j-1,N}(t)$ at $\tau=\tau_j$.
+If $\tau\le b_j$, \eqref{gc:log} shows that $\log g_{j,N}$
+changes by at most a constant between $t$ and $T$.
+All comparisons are uniform in $N$. Passing to $g$ at fixed $t$
+therefore gives
+\[
+ \begin{array}{ll}
+ x_{j-1}-C\le\log\log g(t)\le x_j+C
+           & (b_j\le\tau\le\tau_j),\\
+ \log\log g(t)=x_j+O(1)
+           & (\tau_{j+1}\le\tau\le b_j).
+ \end{array}
+\]
+At $\tau=\tau_j$ one has $\log\log g(t)=x_{j-1}+O(1)$.
+Since $x_{j+1}=5x_j/4$, division by $\sqrt{\log(1/\tau)}$
+proves \eqref{tf:orders}, with the two extremes attained in the
+limit along $\tau_j$ and $b_j$, respectively.
+
+As $\det F=1$, write $F e_2=g b e+g^{-1}Je$ with $e=e(t)$.
+The equation $F'=Du(t,0)F$ gives, for $A=Du(t,0)$,
+\[
+ b'=g^{-2}\big(e\cdot AJe+Je\cdot Ae\big).
+\]
+By \eqref{tf:limit} and \eqref{lm:order}, $\|A\|\le C\tau^{-2}$
+near $T$. Equation~\eqref{tf:orders} implies
+$g^{-1}=o(\tau^m)$ for every fixed $m>0$, so $b'$ is integrable.
+Taking $b_T=\lim_{t\uparrow T}b(t)$ proves the last assertion.
+\end{proof}
+
+All these conclusions persist under positive scaling of the scalar
+and the corresponding change of time. In fact the flow of
+$\lambda u(\lambda t,x)$ is $\Phi_{\lambda t}$, and multiplying
+$\tau$ by a fixed positive number changes $\sqrt{\log(1/\tau)}$
+by $o(1)$.

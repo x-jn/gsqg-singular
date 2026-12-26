@@ -1,0 +1,581 @@
+% Jianuo Xu. CC BY 4.0.
+\section{Returning the localized packet to time zero}
+\label{ep:back}
+\subsection{A regularized equation with the prescribed trace}
+
+Take a real even joining profile $W_*$ with values in $[0,1]$,
+equal to one on $|Y|\le.86$ and zero on $|Y|\ge1.14$. Require
+\begin{equation}\label{ep:join}
+ \begin{gathered}
+ u_*=W_*-W_b(t_0),\qquad
+ \operatorname{supp}u_*\subset\{|X|\le R_+\},\\
+ \|u_*\|_{C_b^m}\le Q^{C_m}r_e
+                 \qquad(l\ge l(m)).
+ \end{gathered}
+\end{equation}
+Assume continuous dependence of $W_*$ on the data in local
+uniform convergence at fixed scales. The thresholds in
+\eqref{ep:join} may depend on the fixed order $m$.
+
+\begin{theorem}[Early profile]\label{ep:tail}
+For the data in Section~\ref{ep:data} and \eqref{ep:join} there
+is an assignment $W_e=W_b+u$ on $[0,t_0]\times\mathbb R^2$
+with $W_e(t_0)=W_*$. It is real and even, takes values in $[0,1]$,
+is one on $|Y|\le.85$ and zero on $|Y|\ge1.15$. It depends
+continuously on the data locally uniformly after linear rescaling
+of the interval to $[0,1]$. For each fixed integer $i\ge0$ and
+$l\ge l(i)$, the spatial derivatives through order $i$ of
+$W_e,\partial_t W_e$ are jointly continuous, with one-sided
+time derivatives at the endpoints, and
+\begin{gather}
+ \sup_{0\le t\le t_0}\|u(t)\|_{H^i(\mathbb R^2)}
+      \le e^{-c_0L/2},\label{ep:small}\\
+ \operatorname{supp}u(t)\subset
+      \{|X|\le R_{\rm out}/2,\ .85\le |Y|\le1.15\},
+                                                \label{ep:uout}\\
+ \sup_{0\le t\le t_0}
+ \|\mathcal AW_e+
+    (\nu K_dW_e+V_0+V_1)\cdot\nabla W_e\|_{C_b^i\cap H^i(\{|X|\le R_b\})}
+      \le e^{-250M_a}.\label{ep:error}
+\end{gather}
+In \eqref{ep:error} the exterior terms are evaluated on $\mathcal B$
+and extended by zero in $Y$.
+\end{theorem}
+
+\begin{proof}
+We smooth only the kernel acting on the unknown perturbation,
+at a fixed radius for each scale. The corresponding error and a
+horizontal cutoff error will both be included in \eqref{ep:error}.
+
+\paragraph{The two kernels.}
+Choose a smooth radial $\psi$ vanishing on the ball of radius
+$1/2$ and equal to one off the unit ball. Put
+\[
+ \epsilon_c=\exp(-10^5M_a/\beta),\qquad
+ k_c=J\nabla\big[\psi(\cdot/\epsilon_c)G_d\big],
+ \qquad K_c f=k_c*f .
+\]
+The kernel $k_c$ is smooth, odd, divergence free and supported
+in $[-d,d]^2$. Uniformly for $d\ge8$ it satisfies
+$|k_c(z)|\le C|z|^{-2-q}$, including on the annulus where the
+inner cutoff varies. The same bound holds off zero for
+$k_d=J\nabla G_d$. Both kernels annihilate constants on
+symmetric truncations. For $K_d$ the resulting principal value
+agrees with the derivative of the potential by the integration
+by parts in Lemma~\ref{nl:level}. Subtracting the value at the
+center at distances below one gives
+\begin{equation}\label{ep:pv}
+\begin{aligned}
+ \|K_c f\|_{C_b^j}+\|K_d f\|_{C_b^j}
+     &\le C_j\|f\|_{C_b^{j+1}},\\
+ \|(K_d-K_c)f\|_{C_b^j}
+     &\le C_j\epsilon_c^\beta\|f\|_{C_b^{j+1}} .
+\end{aligned}
+\end{equation}
+In the difference integrate only to radius $\epsilon_c$.
+Both assertions hold locally using the closed $d$-neighborhood
+in the maximum norm on the right.
+
+\paragraph{The characteristic construction.}
+Let $R_0=R_{\rm out}/(100l^2)$ and
+$\xi(X)=\xi_0(X/R_0)$ with a fixed smooth even cutoff
+$0\le\xi_0\le1$ equal to one on $[-1,1]$ and zero outside $(-2,2)$.
+Write
+\begin{equation}\label{ep:transport}
+ \begin{aligned}
+ B_b&=\nu K_d W_b+\zeta(V_0^\sharp+V_1),\\
+ v&=(2\chi X+b_*Y,0)+ B_b+\nu \xi K_c u,\\
+ (\partial_t+v\cdot\nabla)W_e&=0,\qquad W_e(t_0)=W_* .
+ \end{aligned}
+\end{equation}
+For every fixed $m$ the known drift has
+$\|B_b\|_{C_b^m}\le C_m(\nu+\varepsilon_*)$ for large $l$,
+by \eqref{ep:pv}, \eqref{ep:sloweq} and \eqref{ep:physical}.
+
+On the complete space of bounded jointly continuous functions
+$W:[0,t_0]\times\mathbb R^2\to[0,1]$ use the distance induced by
+\[
+ \|W\|_\sigma=\sup_{t,z} e^{-\sigma(t_0-t)}|W(t,z)|.
+\]
+In \eqref{ep:transport} replace $u$ by $W-W_b$ and let
+$\Gamma^W_{t,s}$ be the flow of this velocity from $t$ to $s$.
+For fixed scales it is uniformly Lipschitz in space on bounded
+time intervals, since $k_c$ and its first derivatives are integrable
+and $W$ is bounded. The velocity is jointly continuous by the
+compact support of $k_c$ and has at most linear growth. Thus the
+flow exists on the entire interval. Set
+$\mathcal T W(t,z)=W_*(\Gamma^W_{t,t_0}z)$.
+Comparison of two flows starting at the same point, followed by
+the Lipschitz bound on $W_*$, gives
+\[
+ |\mathcal T W(t,z)-\mathcal T\widetilde W(t,z)|
+ \le A\|W-\widetilde W\|_\sigma
+                \int_t^{t_0}e^{\sigma(t_0-s)}\,ds .
+\]
+Indeed the difference of the velocities at time $s$ at a common
+point costs at most $\nu\|k_c\|_1 e^{\sigma(t_0-s)}
+\|W-\widetilde W\|_\sigma$, and Gronwall's factor is bounded
+at fixed scales. Here $A$ can be arbitrarily large but is
+independent of $\sigma$ and uniform over the data at those scales.
+With $\sigma=2A+1$ the map is a contraction in the displayed
+distance. Its fixed point $W_e$ is even by reflection and
+uniqueness. In particular $0\le W_e\le1$.
+
+For any fixed $m\ge6$ take $l$ sufficiently large for the bounds
+through $m+2$ on $W_b$ and $m+1$ on $W_*$. The derivatives
+of $K_c u$ may all be taken on $k_c$. Thus the velocity has
+continuous spatial derivatives through $m+1$, bounded at positive
+orders, and its flow and $W_e$ have the corresponding spatial
+regularity. This follows by differentiating the integral
+equation of the flow successively, solving a linear variation
+equation at each order. The flow identity gives
+\eqref{ep:transport} and continuity of the spatial derivatives
+through $m$ of the time derivative of $W_e$. No bound uniform
+in $\epsilon_c$ has been used in these existence arguments.
+
+At fixed scales rescale $t/t_0$ to $[0,1]$. Starting from zero,
+each iterate is continuous in the data locally uniformly. For
+the convolution one uses local convergence on a compact set
+enlarged by $[-d,d]^2$. For the flow one uses the uniform linear
+growth bound to enclose the trajectories of points of a fixed
+compact set in a larger compact set, then the uniform Lipschitz
+bound and Gronwall's inequality there. The rescaled initial
+time and endpoint cause no difficulty since $t_0$ varies
+continuously. The uniform contraction factor and
+$e^{\sigma t_0}\le e^{\sigma T}$ give convergence uniform in
+the data at the fixed scales. This proves the asserted continuity
+of the assignment without imposing any continuity in time into
+a uniform norm over the entire plane.
+
+Put $D_v=\partial_t+v\cdot\nabla$. By subtraction of
+\eqref{ep:sloweq},
+\begin{equation}\label{ep:diff}
+ D_v u=-(\zeta V_1+\nu \xi K_cu)\cdot\nabla W_b,\qquad
+ u(t_0)=u_* .
+\end{equation}
+The source on the right has support in a fixed rectangle, by the
+supports of $\zeta V_1,\xi$ and $\nabla W_b$ in the corresponding
+variables. The trace is compactly supported by \eqref{ep:join}.
+Integration along characteristics and the linear growth bound
+therefore put all the $u(t)$ in a common compact set at fixed
+scales, provisionally depending on $\epsilon_c$. This suffices
+for all the following integrations by parts.
+
+\paragraph{Weights for the backward estimate.}
+Use $\lambda_0=\lambda(t_0)=Q^{2010/\alpha}$ and define
+\begin{equation}\label{ep:weights}
+ \begin{gathered}
+ p_b=\lambda_0/\lambda,\qquad
+ \pi_*(t)=1+\int_t^{t_0}2|\chi(s)|p_b(s)^{-1}\,ds,\\
+ K_*=p_b\pi_*,\qquad N_*=Q^5,\\
+ w_{ij}=p_b^{\,i-1/2}(N_*\pi_*)^{-j}.
+ \end{gathered}
+\end{equation}
+Then $p_b'=2\chi p_b$, $\pi_*'\le0$, and $K_*'\le2\chi K_*$.
+From $(p_b^{-1})'=-2\chi p_b^{-1}$ and $p_b(t_0)=1$ we
+obtain $\pi_*\ge p_b^{-1}$. Also $p_b(t)/p_b(s)\le l^2$
+for $t\le s\le t_0$ by (H1), hence
+\[
+ p_b\le l^2,\qquad
+ 1\le K_*\le l^2(1+4C_H H_p T)\le Q^4
+\]
+since $|\chi|\le2C_H H_p$. All $w_{ij}$ with $i+j\le m$ and their reciprocals
+are bounded by $e^{C_m l}$. The useful small coefficient is
+\begin{equation}\label{ep:gain}
+ \nu(N_*\pi_*)^q
+   =H\lambda_f^{\alpha/2}Q^{-1005}
+           N_*^q K_*^q p_b^{\beta/2}\le Q^{-990}.
+\end{equation}
+This uses $q=\alpha-1$ and $\alpha/2-q=\beta/2>0$.
+
+Choose a smooth $\varpi_b$ equal to zero on the negative half-line
+with $0\le\varpi_b'\le1$ and $\varpi_b(s)\ge s-1$, by integrating
+a smooth step on $[0,1]$. Put
+\begin{equation}\label{ep:space}
+ \begin{gathered}
+ \phi(t,X)=\varpi_b\left(\frac{|X|/K_*(t)-4R_+}{d}\right),
+ \qquad \omega=e^\phi ,\\
+ E_m^2=\sum_{i+j\le m}w_{ij}^2
+            \|\omega\,\partial_X^i\partial_Y^j u\|_2^2 .
+ \end{gathered}
+\end{equation}
+The function $\phi$ vanishes near the origin and
+$|\nabla\phi|\le1/d$. Since $K_*\ge1$, $\omega=1$ on the
+support of $u_*$ and on the support of the known source
+$\zeta V_1\cdot\nabla W_b$. Moreover
+$(\partial_t+2\chi X\partial_X)\phi\ge0$ by the inequality
+for $K_*'$.
+
+Consider a terminal subinterval on which
+$E_m\le 2b_L$, where $b_L=e^{-3c_0L/4}$. Such a subinterval
+exists since $E_m(t_0)\le Q^{C_m}\sqrt{R_+}\,r_e=o(b_L)$
+by \eqref{ep:join}. There
+$\|u\|_{H^m}\le C_m e^{C_m l}E_m$, so that $\|u\|_{C_b^2}=o(1)$
+by Sobolev embedding. By \eqref{ep:pv} the vertical speed is
+at most $C(\nu+\varepsilon_*)$, whose integral on the early
+interval is less than $1/100$ by Lemma~\ref{ev:clock}.
+Transport of $W_*$ gives the claimed plateau and support
+margins for $W_e$ throughout this subinterval.
+Consequently $|Y|\le1.15$ on the support of $u$, so that
+\begin{equation}\label{ep:driftweight}
+ |v_1-2\chi X|\le Q^4,\qquad
+ D_v\phi\ge-Q^4/d\qquad\text{on }\operatorname{supp}u .
+\end{equation}
+
+\paragraph{Estimates for the weighted kernel.}
+For $\|z\|_\infty\le d$ and a spatial point $x'$ we have
+$|\omega(x')/\omega(x'-z)-1|\le C|z|/d$.
+It follows by integration of
+$C d^{-1}|z|^{-1-q}$ over $[-d,d]^2$ and Young's inequality
+that for compactly supported smooth $f$,
+\begin{equation}\label{ep:weightedcomm}
+ \|\omega K_c f-K_c(\omega f)\|_2
+                  \le C d^{-q}\|\omega f\|_2 .
+\end{equation}
+For a bounded Lipschitz vector field $a$ and real $F\in L^2$, twice
+$\int F a\cdot K_cF$ is the double integral with integrand
+\[
+ F(x') F(y')\,(a(x')-a(y'))\cdot k_c(x'-y')
+\]
+by oddness. The coefficient is controlled by the integrable
+majorant $C\|a\|_{C_b^1}\min(1,|z|)|z|^{-2-q}$ with
+$z=x'-y'$. Taking $F=\omega f$ and using
+\eqref{ep:weightedcomm} gives
+\begin{equation}\label{ep:weightedtop}
+ \left|\int\omega^2 f\, a\cdot K_c f\right|
+        \le C\|a\|_{C_b^1}\|\omega f\|_2^2 .
+\end{equation}
+Only the indicated Lipschitz and integrability bounds are needed,
+so these inequalities apply to the finite derivatives below.
+
+For $F\in H^1$, subtraction of
+its value at the center to radius $h\le1$ and the outer integral
+give
+\[
+ \|K_cF\|_2\le C h^{1-q}\|\nabla F\|_2+C h^{-q}\|F\|_2 .
+\]
+Indeed translations by $z$ change the function in $L^2$ by at
+most $|z|\|\nabla F\|_2$. For $f=\partial_X^i\partial_Y^ju$,
+$i+j<m$, take $F=\omega f$. Then
+\[
+ w_{ij}\|\nabla F\|_2
+ \le (p_b^{-1}+N_*\pi_*+d^{-1})E_m
+ \le 3N_*\pi_* E_m .
+\]
+Use $h=(N_*\pi_*)^{-1}$ and \eqref{ep:weightedcomm} to conclude
+\begin{equation}\label{ep:weightedlower}
+ w_{ij}\|\omega K_c f\|_2\le C(N_*\pi_*)^q E_m .
+\end{equation}
+
+\paragraph{Energy inequality.}
+For $\gamma=(i,j)$ of order at most $m$ write
+$f=\partial^\gamma u$. Direct differentiation gives
+\[
+ \tfrac12\partial_t\big(w_{ij}^2\|\omega f\|_2^2\big)
+ =w_{ij}^2\int\omega^2
+ \left[fD_v f+
+ \left((\log w_{ij})'+D_v\phi+\tfrac12\operatorname{div}v\right)f^2
+ \right].
+\]
+The coefficients and the perturbation have the regularity for
+this identity by the characteristic construction, and all the
+integrations involve a common compact set at fixed scales.
+We list the terms in the resulting upper bound on $-E_m'$.
+\begin{itemize}
+\item Commuting with the affine drift contributes $-2i\chi f$
+and $-j b_*\partial_X^{i+1}\partial_Y^{j-1}u$ to $D_v f$,
+with the latter term absent for $j=0$. The first contribution
+and the volume term $\chi$ cancel $(2i-1)\chi$ from
+$(\log w_{ij})'$. The remaining coefficient
+$-j\pi_*'/\pi_*$ is nonnegative, so it can be dropped for the
+backward estimate. The shear and \eqref{ep:driftweight} cost
+$C_m(Q^3/(N_* K_*)+Q^4/d)E_m$. The remaining divergence is
+$\operatorname{div}B_b+\nu\nabla\xi\cdot K_cu$,
+bounded by $C_m(\nu+\varepsilon_*)$ on the subinterval.
+\item Suppose the derivatives of multi-index $(i',j')\le(i,j)$
+with $i'+j'\ge1$ fall on $B_b$ in the commutator. The ratios of the output weight to
+the two possible input weights are
+\[
+ p_b^{i'-1}(N_*\pi_*)^{-j'},\qquad
+ p_b^{i'}(N_*\pi_*)^{1-j'} .
+\]
+They are at most $Q^9l^{2m}$, using $1\le K_*\le Q^4$,
+$p_b\le l^2$ and $N_*=Q^5$. In particular the second ratio
+when $j'=0$ contains $N_*K_*p_b^{i'-1}$. These terms cost
+$C_m Q^9 l^{2m}(\nu+\varepsilon_*)E_m$.
+\item For $|\gamma|>0$ the two terms containing $K_cf$ from
+\eqref{ep:diff} and the transport commutator combine with
+coefficient $-\nu\xi\nabla(W_b+u)$. When $\gamma=0$ the
+coefficient is $-\nu\xi\nabla W_b$ since the transport term
+has already been integrated by parts. Equation~\eqref{ep:weightedtop}
+bounds their cost by $C_m\nu E_m$, using the bound on
+$\|u\|_{C_b^2}$ and $R_0\ge1$. In the remaining linear terms
+the kernel input $\partial^{\gamma'}u$ has $\gamma'\le\gamma$
+and $|\gamma'|<|\gamma|$. The ratio of weights is at most
+$l^{2m}$, including when derivatives fall on $\xi$. Use
+\eqref{ep:weightedlower} and the bounds on derivatives of $W_b$
+to get $C_m l^{2m}\nu(N_*\pi_*)^q E_m$.
+\item The remaining quadratic terms, after bounded factors from
+$\xi$, have factors $K_c\partial^{\gamma'}u$ and
+$\nabla\partial^{\gamma''}u$ where
+$|\gamma'|+|\gamma''|\le m$ and both orders are strictly
+less than $m$. The case of no derivatives on the velocity was
+included in transport. Count the two costs as $|\gamma'|+1$
+and $|\gamma''|+1$. Each is at most $m$, and the smaller
+is at most $m-2$ for $m\ge6$. Estimate that factor in unweighted
+$L^\infty$ by \eqref{ep:pv} and $H^2\hookrightarrow L^\infty$,
+the other in weighted $L^2$ by the energy or
+\eqref{ep:weightedlower}. Including all weights and $\nu$ costs
+at most $e^{C_m l}E_m^2$.
+\item For the derivatives of $\zeta V_1\cdot\nabla W_b$ the
+spatial weight equals one on their support. Thus
+\eqref{ep:physical} gives a cost at most $e^{C_m l}e^{-c_1L}$.
+\end{itemize}
+Division by the energy at zero can be avoided by integrating
+first with $(E_m^2+\epsilon^2)^{1/2}$ and taking
+$\epsilon\downarrow0$. Put
+\[
+ a_m=C_m\left(\frac{Q^3}{N_*}+\frac{Q^4}{d}
+    +Q^9l^{2m}(\nu+\varepsilon_*)+l^{2m}\nu(N_*\pi_*)^q\right).
+\]
+Then $\int_0^{t_0}a_m\le Q^{-1}$ by \eqref{ep:gain},
+$\sup_{[0,t_0]}\nu\le Q^{-1001}$ and $T\le L^{40}$.
+Because $c_0\le c_1/16$ and $l=o(L)$, the terminal norm
+and the integral of the known source together are at most
+$b_L$ for large $l$. We have proved
+\[
+ E_m(t)\le b_L+\int_t^{t_0}
+                 (a_m E_m+e^{C_m l}E_m^2)\,ds.
+\]
+At a first contact with $2b_L$ going backwards, the right side
+would be at most $b_L(1+2Q^{-1}+4Te^{C_m l}b_L)<2b_L$.
+This proves the estimate on the full interval. Removing the
+weights gives \eqref{ep:small} for $i\le m$ and the vertical
+margins now hold throughout. The fixed point in
+\eqref{ep:transport} is independent of the differentiation
+order. Thus taking larger $l(m)$ proves the estimates for
+the same assignment at any prescribed finite order.
+
+\paragraph{Support and error in the original equation.}
+At any point where $u(t)$ is nonzero, the characteristic of
+$v$ reaches either the support of $u_*$ at $t_0$ or the support
+of the source in \eqref{ep:diff} at some later time $s$.
+In both cases $|X(s)|\le2R_0$ since $R_++d+Q^{C_p}<R_0$.
+On the intervening segment $|Y|\le1.2$ by the displacement
+bound, so $|(\lambda X)'|\le \lambda Q^4$ by \eqref{ep:transport}.
+Hence
+\[
+ |X(t)|\le l^2(2R_0+TQ^4)<R_{\rm out}/2
+\]
+using $\lambda(s)/\lambda(t)\le l^2$ at all later times.
+Taking closures proves \eqref{ep:uout}.
+
+The cutoff of the nonlinear velocity is effective only where
+the perturbation is already much smaller. Indeed on $|X|\ge R_0-2d$,
+\[
+ \phi(t,X)\ \ge\
+ \frac{R_0-2d}{Q^4 d}-\frac{4R_+}{d}-1\ \ge\ 10^5M_a .
+\]
+The last bound uses that both $R_{\rm out}/R_+$ and
+$R_{\rm out}/d$ dominate every fixed power of $Q$. On the unit
+ball around any point with $|X|\ge R_0-d$ this lower bound holds
+throughout. The energy at order $m\ge\max(6,j+2)$ bounds each
+ordinary $L^2$ derivative through order $j+2$ there by
+$e^{C_m l-10^5M_a}E_m$. Local Sobolev embedding, or multiplication
+by a translated smooth cutoff supported on the ball before
+applying the plane estimate, gives
+\[
+ \|u(t)\|_{C_b^j(|X|\ge R_0-d)}\le e^{-90000M_a}.
+\]
+No high derivatives of the spatial weight are required.
+
+On the support of the gradient the residual in \eqref{ep:error}
+is precisely
+\[
+ \big[(V_0-V_0^\sharp)+\nu(K_d-K_c)u+
+                         \nu(1-\xi)K_cu\big]\cdot\nabla W_e .
+\]
+Use \eqref{ep:v0} for the first term and \eqref{ep:pv} with
+$\epsilon_c^\beta=e^{-10^5M_a}$ for the second. For the last
+term take $j=i+1$ in the tail estimate and apply the local
+version of \eqref{ep:pv} on $|X|\ge R_0$. The derivative norms
+of $W_e$ through order $i+1$ are bounded by
+\eqref{ep:sloweq}, \eqref{ep:small} and Sobolev embedding, taking
+$m\ge\max(6,i+3)$ in the energy proof. Thus the residual has
+$C^i$ norm at most $e^{-49000M_a}$ on $|X|\le R_b$. It is
+supported there in a region of area $O(R_b)$, and
+$\log R_b=o(M_a)$. This proves \eqref{ep:error}.
+\end{proof}
+
+\subsection{Initial data and central observables}
+
+In the initial data, write $\eta_0$ for a fixed even Gevrey class
+two cutoff taking values in $[0,1]$, independent of the moving cutoffs,
+equal to one on $[-.6,.6]$ and zero outside $(-.9,.9)$.
+Define
+\begin{equation}\label{ep:base}
+ B^0(X,Y)=\eta_0(X/R_b)b(Y),\qquad G^0=B^0+u(0).
+\end{equation}
+
+\begin{lemma}[Initial matching]\label{ep:glue}
+For every $w>0$ one can assign a real even
+$q^0\in C_c^\infty(\mathbb R^2)$ with values in $[0,1]$,
+supported in $|z_1|\le wR_b,\ |z_2|\le5w/4$ and equal to one on
+$|z_1|\le wR_b/2,\ |z_2|\le3w/4$, such that
+\begin{equation}\label{ep:match}
+ \|q^0(w\,\cdot)-G^0\|_{C_b^8\cap H^8(\mathbb R^2)}
+                         \le e^{-100M_a}.
+\end{equation}
+For each integer $m\ge0$ and $l\ge l(m)$ one has
+$w^i\|D^i q^0\|_\infty\le C_i$ for $i\le m$, with $C_i$
+independent of the exterior constants. At fixed scales one has
+$w^i\|D^i q^0\|_\infty\le C_{i,L}$ for every $i$ and the
+assignment is continuous in the smooth topology.
+\end{lemma}
+
+\begin{proof}
+Since $W_b(0)=b$ and $\eta_0=1$ on the support of $u(0)$ in
+scaled arguments, $G^0=\eta_0(X/R_b)W_e(0)$. Thus $G^0$
+has the required range, is one on $|X|\le.6R_b,\ |Y|\le.85$,
+and vanishes for $|X|\ge.9R_b$ or $|Y|\ge1.15$.
+Take a fixed smooth even nonnegative mollifier $\omega_0$ of
+integral one supported in the unit ball. Put
+\[
+ a=e^{-200M_a},\qquad \omega_a(z)=a^{-2}\omega_0(z/a),
+ \qquad q^0(z)=(\omega_a*G^0)(z/w).
+\]
+The margins give the support and plateau. For each fixed $i$,
+\eqref{ep:small} with order $i+2$ gives $\|u(0)\|_{C_b^i}\le1$
+for large $l$. Consequently $\|G^0\|_{C_b^i}\le C_i$ by
+\eqref{ep:base} with constants depending only on $i,b,\eta_0$.
+Use order nine to get the error $C a$ through order eight by
+the mean value theorem. Its support has area $O(R_b)$, giving
+\eqref{ep:match} and, in particular, (S3) since
+$G^0=W_e(0)$ on $|X|\le R_b/2$.
+At fixed scales, differentiation on the mollifier instead
+gives $C_{i,L}=\|D^i\omega_0\|_1 e^{200iM_a}$ for all $i$.
+Local uniform convergence in the data from
+Theorem~\ref{ep:tail} gives uniform convergence of $G^0$ on
+its common compact support, hence convergence of $q^0$ with
+every derivative. The bounds at increasing orders hold for the
+same assignment since neither the regularized transport nor the
+mollification depends on the order.
+\end{proof}
+
+\begin{corollary}[Central strip estimates]\label{ep:inner}
+Use the late profile of Theorem~\ref{pk:late} and put
+$W_*=W_\ell(t_0)$. Set $W=W_e$ on $[0,t_0]$ and
+$W=W_\ell$ on $[t_0,T]$. The two traces agree on the entire
+plane. Spatial derivatives through order eight are jointly
+continuous and bounded by a fixed constant independent of
+$C_M$. The time derivative through spatial order eight is
+continuous on each interval, with separate one-sided values
+at $t_0$. The profile is even, has values in $[0,1]$, equals
+one on $|Y|\le.85$ and vanishes on $|Y|\ge1.15$. Uniformly
+for $0\le t\le T$,
+\begin{equation}\label{ep:compact}
+ \operatorname{supp}(W-W_b)(t)
+ \subset\{|X|\le R_{\rm out}/2,\ .85\le|Y|\le1.15\}.
+\end{equation}
+The residual of $W$ for the true prescribed fields in
+\eqref{ep:error} has $C_b^8$ norm at most $e^{-250M_a}$ on
+$|X|\le R_b$ on each interval. Moreover
+\begin{equation}\label{ep:drift}
+ \int_0^T\sup_{X\in\mathbb R,\,|Y|\le.65}
+                    |\nu(K_dW)_2|\,dt\le L^{-37}.
+\end{equation}
+The matrix $A=D(K_dW)(t,0)$ and the profile $q^0$ of
+Lemma~\ref{ep:glue} satisfy (S4) and (S5).
+\end{corollary}
+
+\begin{proof}
+Lemma~\ref{ep:field} gives \eqref{pk:field}, since in particular
+$\lambda(d+Q^{C_p})\le\Delta/8$ for $t\ge t_0$ by the clock
+bounds. The trace estimate of Theorem~\ref{pk:late} and
+\eqref{pk:tail} give \eqref{ep:join} at each fixed order,
+using \eqref{nl:bslow} through one additional order.
+The graph bound \eqref{pk:graph} gives $|Z|\le1/32$, hence
+the margins $.86$ and $1.14$ by \eqref{nl:profile}.
+Use Theorem~\ref{ep:tail} with $i=8$ and Theorem~\ref{pk:late},
+including \eqref{pk:tail}, for the common trace, regularity and
+support. On the early interval
+\eqref{ep:small} at order ten bounds the correction in $C_b^8$
+by one for large $l$, giving the claimed independence of
+$C_M$ in the size bound. On the late interval use
+\eqref{pk:error}, \eqref{ep:v0} and the identity \eqref{ep:v1}
+for the residual. Only the threshold for $l$ may depend on
+$C_M$ in these low-order bounds.
+
+For \eqref{ep:drift} use Lemma~\ref{st:centerlemma} to get
+$|(K_d W)_2|\le C\|W-b\|_\infty$ on $|Y|\le.65$.
+The late graph bounds imply
+$\|W-b\|_\infty\le C\varepsilon_*^2$ on $I$ and
+$\|W-b\|_\infty\le C(r+\varepsilon_*^2)$ on $J$.
+Using $\nu\,dt=ds$ and Lemma~\ref{ev:clock}, the three
+contributions sum to at most
+$C(Q^{-1000}+Q^2\varepsilon_*^2+r_0/h)\le L^{-37}$.
+
+For the matrix, \eqref{st:center} gives the absolutely convergent formula
+\begin{equation}\label{ep:center}
+ A=D(K_d b)(0)+\int_{\mathbb R^2}Dk_d(-X',-Y')
+                  \big(W(t,X',Y')-b(Y')\big)\,dX'dY' .
+\end{equation}
+By Lemma~\ref{st:centerlemma} the base matrix has only the upper
+right entry $\beta_0+O(d^{-1-\alpha})$. On $s(t)\le s_e$
+the difference $W-b$ is $O(\varepsilon_*^2)$ by the preceding
+bounds, \eqref{ep:sloweq} and \eqref{ep:small}. Thus the
+matrix differs from the prescribed shear by at most $C_n Q^{-n}$
+for every fixed $n$.
+
+On $J$ the region $|X|\le 2d$ is contained in $|X|\le R_-$.
+Use Lemma~\ref{st:centerlemma} at zero with the graph estimate
+\eqref{pk:graph}. From \eqref{st:centralexp} and
+\eqref{st:centralmode} we obtain
+\[
+ \begin{aligned}
+ A_{21}&=\beta_1(\lambda,d)r+
+                      O(L^{-75}r+\varepsilon_*^2+r^2),\\
+ |A_{11}|+|A_{12}-\beta_0|
+       &\le C(r+\varepsilon_*^2+d^{-1-\alpha}).
+ \end{aligned}
+\]
+Here $\beta_1$ is bounded above and below by fixed positive
+constants by \eqref{fs:sign}, \eqref{ev:lambda} and the estimate
+for $\beta_1$ in that lemma.
+
+To control the derivative, use \eqref{pk:graph} and the local
+version of \eqref{nl:profilediff} to get
+\[
+ \|W_\ell-b\|_{C_b^1(|X|\le2d)}
+       \le C(r+\varepsilon_*^2).
+\]
+The constant here depends only on $\alpha$ and the profile,
+since the central graph estimate has coefficient one and $Z_1$
+is uniformly bounded through two derivatives by \eqref{fs:graph-mode}
+and its following bounds. Consequently $|(K_dW_\ell)_2|\le
+C(r+\varepsilon_*^2)$ for $|X|\le d$ by \eqref{ep:pv}.
+The horizontal component of $K_dW_\ell$ there is bounded by a
+fixed constant. On $J$ we have $\nu^{-1}\le2$ and
+$(|\chi|+|b_*|)/\nu\le1$ by the clock bounds for large $l$.
+On the support of the gradient in this box $\zeta=1$, so
+(H3) and \eqref{ep:physical} bound the exterior fields by $r_0$.
+Dividing the late transport equation with its residual by $\nu$
+at fixed $X,Y$ thus gives
+$|\partial_s W_\ell|\le C(1+|X|)r_0$ for $|X|\le d$.
+This derivative is supported in $.85\le |Y|\le1.15$, where
+$(1+|X|)|Dk_d|$ has uniformly bounded integral.
+Differentiating \eqref{ep:center} gives $|\partial_s A|\le C r_0$,
+completing \eqref{st:matrix}. Only the lower threshold on $l$
+in these matrix bounds needs to depend on the exterior constants.
+
+The matrix is trace free by the divergence identity for the
+velocity. Converging data at fixed scales give local uniform
+convergence of the profiles after rescaling the separate time
+intervals by Theorems~\ref{pk:late} and \ref{ep:tail}. Since
+$t_0$ varies continuously and the traces coincide, the same
+convergence holds on the whole interval. In \eqref{ep:center}
+one integrates over a fixed compact set separated from zero on
+the support of the difference. This gives continuity of $A$ in
+time and uniform convergence of the matrices. Lemma~\ref{ep:glue}
+gives the remaining continuity in (S5).
+\end{proof}

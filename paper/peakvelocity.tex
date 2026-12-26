@@ -1,0 +1,160 @@
+% Jianuo Xu. CC BY 4.0.
+\subsection{The spatial velocity at the peak}
+
+\begin{corollary}\label{co:pointwise}
+For this same solution, with $r=d(x,y)$ the torus distance and
+$\ell(r)=\log\log(1/r)$, one has
+\[
+ |u(t,x)-u(t,y)|\le C r\exp\big(C\ell(r)^2\big)
+\]
+uniformly for $0\le t\le S$ and all sufficiently small $r>0$.
+The optimal logarithmic order with one endpoint fixed at the peak is
+\[
+ \limsup_{x\to0}
+ \frac{\log\!\left(1+|u(S,x)-u(S,0)|/d(x,0)\right)}
+      {\ell(d(x,0))^2}
+   =\left(\frac{25}{12}\right)^2 .
+\]
+The same equality holds with the supremum over $0\le t\le S$
+inside the logarithm. In particular, $u(S,\cdot)$ is not
+differentiable at zero.
+
+For $s>0$ put $\Psi_s(a)=\exp(\exp((\log\max(1,a))^s))$. Both
+$Y=|Du|$ and $Y=|\operatorname{curl}u|$ satisfy
+\[
+ \Psi_s(Y(S))\in L^1(\mathbb T^2)
+   \quad\Longleftrightarrow\quad s<1/2.
+\]
+For $s<1/2$ the integrals are continuous on $[0,S]$. For
+$s\ge1/2$ they tend to infinity as $t\uparrow S$.
+\end{corollary}
+
+\begin{proof}
+Work before the change of lifespan, at terminal time $T$.
+All estimates allow multiplication of the velocity by a fixed
+positive constant. For $p\ge4$ and $t<T$, averaging along
+segments from $x$ and $y$ to the points of
+$B(x,r)\cap B(y,r)$ gives
+\[
+ |u(t,x)-u(t,y)|
+ \le C\sum_{a=x,y}\int_{B(a,r)}
+       \frac{|Du(t,z)|}{|z-a|}\,dz
+ \le C r^{1-2/p}\|Du(t)\|_p .
+\]
+The first bound follows by polar integration, since the
+intersection has area at least $\pi r^2/4$. For the second the
+conjugate exponent is at most $4/3$, so the constant is uniform.
+Take $p=\log(1/r)$ in \eqref{oc:moments} and pass to the
+endpoint by continuity.
+
+At finite level $N$ write $U_{i,N}=a_{i,N}\mathcal U q_{i,N}$.
+Use the notation from Corollary~\ref{co:zoom}. By
+\eqref{gc:radial}, $|U_{i,N}(t,x)|\le C H_i|x|$. For $i\ge2$
+the size bound in the proof of \eqref{lm:one} and $\alpha>1$ give
+\[
+ \|U_{i,N}(t)\|_\infty
+ \le C Q_i^C H_i(\delta_{i,N}^*)^\alpha\delta_{i,N}(t)^{1-\alpha}
+ \le C Q_i^C H_i\delta_{i,N}^* .
+\]
+Write $s_0=\log(1/|x|)$. As in Corollary~\ref{co:zoom}, sum
+the radial bounds divided by $|x|$ over $e^{x_i}\le2s_0/c$.
+This costs at most
+$C\exp(A(\log s_0)^2+C\log s_0)$, where $A=(25/12)^2$.
+The rest is bounded by the convergent series
+$C\sum_i Q_i^C H_i\exp(-ce^{x_i}/2)$. These uniform estimates
+pass to the limit and give the required upper bound.
+
+Take $\rho_i=\exp(-K L_{i-1})$ with $K$ larger than the
+constant in the lower width estimate of
+Corollary~\ref{co:zoom}. On the square
+$E_i=[5\rho_i,6\rho_i]^2$ the first $i$ profiles are all on
+their inner plateaux for large $i$. By \eqref{lm:curl} their
+combined minus curl is at least $c' H_i$ at terminal time.
+By the preceding size bound, $\delta_{k,N}^*\le e^{-cL_{k-1}}$
+for $k>i$, and $L_i/L_{i-1}\to\infty$, the sum of the later velocities is $o(\rho_i)$ uniformly in the
+truncation. The absolute value of the integral of their minus
+curl over $E_i$ is therefore $o(\rho_i^2)$ by circulation.
+Pass to the limit on this fixed square to obtain
+\begin{equation}\label{co:positive}
+ \int_{E_i}Z_*\ge \kappa H_i\rho_i^2,\qquad
+ Z_*=-\operatorname{curl}u(T),\qquad\kappa>0 .
+\end{equation}
+A second application of circulation gives a point in $E_i$
+with velocity of magnitude at least $\kappa H_i\rho_i/4$.
+Since $u(T,0)=0$, $\ell(\rho_i)=x_i+O(1)$ and
+$\log H_i=A x_i^2+O(1)$, this gives the reverse inequality.
+
+For $s<1/2$ the upper tail in \eqref{oc:tails} makes the
+family $\Psi_s(Y(t))$ uniformly integrable. Indeed the
+contribution from $\exp(n)<Y\le\exp(n+1)$ is bounded by
+\[
+ \exp\big(\exp((n+1)^s)-\exp(c\sqrt n)\big)
+\]
+for all large $n$, after decreasing $c>0$. Use pointwise
+continuity away from zero and truncate at a fixed level.
+For the opposite direction put $\lambda_i=\kappa H_i/4$.
+On $E_i\cap\{Z_*\le2\lambda_i\}$ the integral of $Z_*$ is
+at most half the right side of \eqref{co:positive}. Since
+$Z_*\in L^2$, Cauchy--Schwarz gives
+\begin{equation}\label{co:tailin}
+ \big|\{Z_*>2\lambda_i\}\big|\ge
+ \frac{\kappa^2 H_i^2\rho_i^4}{4\|Z_*\|_2^2}
+ \ge \exp(-C L_{i-1}).
+\end{equation}
+There $Y(T)>\lambda_i$. Since
+$\sqrt{\log\lambda_i}=(25/12)x_i+o(1)$,
+the logarithm of the resulting lower bound for the integral
+at $s\ge1/2$ exceeds
+$\exp((25/12)x_i+o(1))-C\exp(x_i)$, which tends to infinity.
+The same inequality in the limit inferior from the left
+follows from Fatou's lemma.
+\end{proof}
+
+\begin{remark}
+In \eqref{oc:tails} the lower bound may be replaced by
+$\exp(-C\exp(\frac35\sqrt{\log\lambda}))$ for all large
+$\lambda$ and by
+$\exp(-C\exp(\frac{12}{25}\sqrt{\log\lambda}))$
+along a sequence tending to infinity. Indeed take the least
+large $i$ with $\lambda_i\ge\lambda$ in \eqref{co:tailin}.
+Then $\log L_{i-1}\le\frac35\sqrt{\log\lambda}+O(1)$, and
+for $\lambda=\lambda_i$ the factor improves to $12/25$.
+Likewise $\|Z_*\|_p\ge c H_i$ for all $p\ge L_{i-1}$.
+Choosing $L_{i-1}\le p<L_i$ gives
+$\|Z_*\|_p\ge c\exp(\frac{25}{9}(\log p)^2)$, with $25/9$
+improved to $625/144$ along $p=L_{i-1}$. These are lower
+bounds. The exact constant above concerns the increment
+with one endpoint at zero.
+\end{remark}
+
+\begin{remark}
+For a nonempty set of times $E\subset[0,S]$ containing $S$, put
+\[
+ Q_E(r)=1+\sup_{t\in E,\,|x|\ge r}
+       \frac{|u(t,x)-u(t,0)|}{|x|},
+\]
+using the periodic lift. Then
+\[
+ \liminf_{r\downarrow0}\frac{\log Q_E(r)}{\ell(r)^2}=\frac{25}9,
+ \qquad
+ \limsup_{r\downarrow0}\frac{\log Q_E(r)}{\ell(r)^2}=\frac{625}{144}.
+\]
+In fact, for all large $i$, the radial and size bounds above give
+$Q_E(r)\le C H_i$ whenever $r\ge \exp(-c L_i)$, decreasing $c>0$
+to absorb the tail from layers beyond $i$. The terminal sample
+gives $Q_E(r)\ge c' H_i$ for $0<r\le\exp(-K L_{i-1})$.
+For the uniform upper bound take $r$ between the consecutive
+cutoffs $\exp(-c L_i)$ and $\exp(-c L_{i-1})$. Then
+$\ell(r)\ge\log L_{i-1}+O(1)$. For the uniform lower bound take
+$r$ between $\exp(-K L_i)$ and $\exp(-K L_{i-1})$. Here
+$\ell(r)\le\log L_i+O(1)$. Since
+$\log H_i=\frac{25}9(\log L_i)^2+O(1)$, these bounds give the
+two inequalities. Taking $r=\exp(-c L_i)$ and
+$r=\exp(-K L_{i-1})$ gives their reverses.
+
+The formal statement uses the maximum norm on pairs. Switching to
+the Euclidean norm changes the slopes and the radius cutoffs by at
+most fixed factors. These factors disappear after taking the
+normalized logarithms, since $\ell(cr)/\ell(r)\to1$ for each $c>0$.
+Near zero the torus distance is the length of the short lift.
+\end{remark}

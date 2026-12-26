@@ -1,0 +1,487 @@
+% Jianuo Xu. CC BY 4.0.
+\thispagestyle{plain}
+\noindent{\sffamily\small\color{accent}ANALYSIS OF PDE \hfill PREPRINT \enspace / \enspace 26 DECEMBER 2026}
+\par\vspace{1.6em}
+{\raggedright\color{ink}\LARGE\bfseries
+A cascade for the singular generalized SQG equation on the torus\par}
+\vspace{.65em}
+{\noindent\large Jianuo Xu\par}
+\vspace{1.1em}
+\hrule height .4pt
+\vspace{1.1em}
+\noindent\textbf{Abstract.}
+We study the inviscid active scalar with velocity
+$J\nabla\Lambda^{\alpha-2}\theta$ for $1<\alpha<2$.
+For each exponent and each $S>0$ we construct a smooth mean-zero
+datum on the two-dimensional torus with maximal smooth lifespan $S$.
+The velocity stays bounded and has a continuous terminal trace.
+Both fields have smooth spatial traces off a single point. There
+the scalar has a flat maximum at each regular time, and minus the
+curl of the velocity diverges with lower and upper logarithmic orders
+$1$ and $25/16$. The main estimates concern the unstable band of
+a shear layer, the selection of waves in a time-dependent shear, and
+a global comparison profile adapted to a transported coordinate. A modified
+clock in the finite truncation of the cascade permits a limit of
+genuine solutions up to one common time. We also study the
+loss of a logarithm in estimates uniform near the stationary endpoint
+and the independence of kinetic energy from the conserved scalar
+distribution and Hamiltonian.
+
+\medskip
+{\small\noindent\textbf{Formal proof.}
+The accompanying Lean~4 development proves the finite-lifespan
+theorem for the periodic equation and the pointwise growth laws.
+Section~\ref{co:credit} describes the scope of the formal results,
+authorship and AI assistance.\par}
+
+\medskip
+\noindent\textbf{Scope.}
+With $\Lambda=(-\Delta)^{1/2}$, the equation on the angular torus is
+\[
+ \partial_t\theta+J\nabla\Lambda^{\alpha-2}\theta\cdot\nabla\theta=0,
+ \qquad J(a,b)=(-b,a).
+\]
+The issue is the evolution of a single smooth finite-energy datum.
+The Hamiltonian weights the square of the Fourier coefficient at $k$
+by $|k|^{\alpha-2}$, and the kinetic energy uses
+$|k|^{2(\alpha-1)}$. Even conservation of the complete distribution
+of the scalar and of the Hamiltonian leaves the latter uncontrolled.
+The velocity bound in the construction comes from the distribution
+of the scales.
+
+\medskip
+\noindent\textbf{Structure of the argument.}
+A thin strip generates a shear in its interior. A wave close to the
+neutral frequency bends the strip so that a second, very weak
+off-diagonal entry appears in the velocity gradient. Over a long
+interval in the rescaled time this entry creates a large stretch.
+The next strip is initially small in every fixed derivative norm,
+yet its compression accelerates its own clock. The initial
+amplitudes are chosen together with the velocity histories because
+the total stretch of the preceding strip enters their definition.
+The last part of the proof examines what survives the limit of
+these finite choices, both at the origin and on the punctured torus.
+
+\vfill
+\noindent{\small\sffamily\color{accent}
+MSC 2020 \enspace 35Q35 \enspace 76B03 \enspace 35B44
+\hfill Original material under CC BY 4.0}
+\clearpage
+\tableofcontents
+\clearpage
+\section{Introduction}\label{in:sec}
+
+Let $\mathbb T^2=(\mathbb R/2\pi\mathbb Z)^2$, $J(a,b)=(-b,a)$
+and $\Lambda=(-\Delta)^{1/2}$. We consider
+\begin{equation}\label{in:pde}
+ \partial_t\theta+u\cdot\nabla\theta=0,\qquad
+ u=\mathcal U\theta=J\nabla\Lambda^{\alpha-2}\theta,\qquad
+ \theta(0)=f .
+\end{equation}
+We use real scalars. Our Fourier convention is
+$\widehat f(k)=(2\pi)^{-2}\int_{\mathbb T^2}e^{-ik\cdot x}f(x)\,dx$.
+The symbol of $\mathcal U$ is $iJk|k|^{\alpha-2}$ for $k\ne0$ and
+zero at $k=0$. The input data in the main theorem have mean zero.
+A constant may be added or subtracted in the construction.
+A smooth solution on a closed interval has all joint derivatives
+continuous up to the two faces, with one-sided time derivatives there.
+We use the supremum of the lengths of such intervals starting at
+zero as the smooth lifespan.
+
+\subsection{The singular range}
+
+For a transported scalar the vector $v=J\nabla\theta$ satisfies
+\[
+ (\partial_t+u\cdot\nabla)v=(v\cdot\nabla)u .
+\]
+Indeed, $-J(Du)^t=(Du)J$ by incompressibility. At $\alpha=1$,
+$Du$ is obtained from $v$ by operators of order zero. This is the
+analogy with vorticity stretching in three dimensions emphasized
+by Constantin, Majda and Tabak \cite{CMT}. Their analysis of front
+formation led to the question of finite-time breakdown for smooth SQG.
+For $\alpha>1$, obtaining $Du$ from $v$ costs an additional
+$q=\alpha-1$ derivatives. At the other endpoint, however,
+$\alpha=2$ makes $u=J\nabla\theta$ tangent to every regular level
+curve and the scalar is stationary. The order of the operator alone
+therefore gives little information about the growth of a smooth
+solution.
+
+With our normalization the natural time of a strip of amplitude
+$a$ and thickness $\delta$ is $\delta^\alpha/a$. This follows by
+scaling both variables in the homogeneous multiplier. A single
+isotropic rescaling of a smooth profile to a small length $\delta$
+costs $\delta^{-m}$ in its derivatives of order $m$. If a sum of
+initial profiles is made smooth by taking $a=o(\delta^m)$ for
+every fixed $m$, its small strips have arbitrarily long initial
+time scales. The construction makes their time scales short
+\emph{during} the evolution. The shear from an earlier strip
+compresses a younger one by a factor that enters its rate to
+the power $\alpha$. We must obtain this compression with constants
+valid at every step of an infinite sequence, for each fixed
+$1<\alpha<2$.
+
+
+\subsection{Main result and terminal behavior}
+
+\begin{theorem}[Finite lifespan and the singular point]\label{in:main}
+For every $1<\alpha<2$ and every $S>0$ there is an even,
+mean-zero $f\in C^\infty(\mathbb T^2;\mathbb R)$ for which the
+unique maximal smooth solution of \eqref{in:pde} has lifespan $S$.
+It is smooth on every $[0,b]$ with $b<S$ and admits no smooth
+extension through $S$. Both $\theta$ and $u$ have finite square
+integrals uniformly up to $S$. The scalar distribution and the
+Hamiltonian $\tfrac12\langle\theta\Lambda^{\alpha-2}\theta\rangle$
+are conserved up to and including the terminal time, where
+$\langle\cdot\rangle$ denotes spatial average.
+
+The origin is the unique spatial maximum of $\theta(t)$ for $t<S$,
+and all its spatial derivatives of positive order vanish there.
+For $0<\varepsilon<\alpha-1$ and $1\le p<\infty$ the traces satisfy
+\[
+ \theta\in C([0,S];C^{1,\alpha-1-\varepsilon}),\qquad
+ u\in C([0,S];C^{1-\varepsilon}\cap W^{1,p}).
+\]
+With these traces the scalar is jointly $C^1$ through the last
+time face, with a one-sided time derivative there. On $[0,S]$ the
+pair is unique even among solutions with a jointly $C^1$ scalar
+and continuous velocity. Both traces are spatially smooth off the
+origin. At the origin the terminal scalar fails to be
+$C^{1,\alpha-1}$ and the terminal velocity is not differentiable. With $Z(t)=-\operatorname{curl}u(t,0)$
+and $\tau=S-t$ one has
+\begin{equation}\label{in:order}
+ \tau Z(t)\longrightarrow\infty,\qquad
+ \liminf_{t\uparrow S}\frac{\log Z(t)}{\log(1/\tau)}=1,\qquad
+ \limsup_{t\uparrow S}\frac{\log Z(t)}{\log(1/\tau)}=\frac{25}{16}.
+\end{equation}
+In particular $\int_0^S\sum_{k\ne0}|k|^\alpha
+|\widehat{\theta(t)}(k)|\,dt=\infty$.
+\end{theorem}
+
+Here and below evenness is central symmetry. Our assertion about the
+singular set concerns spatial traces. We do not infer mixed derivative
+estimates at $S$ away from the origin from spatial regularity alone.
+The high logarithmic order in \eqref{in:order} comes from a particular
+growth law for the sequence of scales. We make no universality claim.
+
+The sign in the definition of $Z$ is fixed by
+$-\operatorname{curl}u=\Lambda^\alpha\theta$. At a maximum the
+kernel representation of this quantity has a nonnegative
+integrand. Each thin strip supplies a deficit on a disk separated
+from the centre by a distance comparable to its thickness.
+The direct sum of these contributions yields the growth in
+\eqref{in:order}. For this trajectory, Corollary~\ref{co:rates}
+also identifies the exact time integrability threshold
+\[
+ \int_0^S Z(t)^p\,dt<\infty\quad\Longleftrightarrow\quad
+ p<16/25\qquad (p>0).
+\]
+Corollary~\ref{co:envelopes} gives the upper and lower envelopes
+of $Z$ and of its time distribution. In particular even the weak
+$L^{16/25}$ bound fails.
+The normalized gradient $Du(t,0)/Z(t)$ tends to a rank-one
+shear $e(Je)^{\mathsf t}$ with a limiting unit direction $e$.
+The flow has an area-preserving terminal homeomorphism whose
+inverse fails to be H\"older of any positive order at zero.
+We quantify the direction and the stretch in
+Theorems~\ref{tf:map} and~\ref{tf:direction} and
+Corollary~\ref{tf:stretch}.
+
+\subsection{Smooth solutions and the role of the exponent}
+
+The singular velocity in \eqref{in:pde} has a cancellation when
+two differentiated scalar factors are paired. Chae, Constantin,
+C\'ordoba, Gancedo and Wu \cite[Theorem~1.1]{CCCGW} used a
+commutator to obtain local existence and uniqueness on $\mathbb R^2$
+in integer spaces $H^m$, $m\ge4$, for the singular range.
+Their periodic result \cite[Theorem~1.6]{CCCGW} concerns weak
+solutions. Hu, Kukavica and Ziane \cite[Th\'eor\`eme~1]{HKZ}
+obtained local existence for $s>1+\alpha$ on the plane.
+A borderline result with an additional weight follows there from
+Kumar and Martinez \cite[Theorem~3.1]{KM}. In their notation take
+$\beta=\alpha$, $m=0$, $p_a=p_b=\omega_b=1$ and
+$\omega_a(r)=(\log(e+r^2))^\rho$, $\rho>1/2$. The two quantities
+in their (3.2) are bounded by
+\[
+ \left(2\int_0^\infty
+ \frac{r\,dr}{(1+r^2)(\log(e+r^2))^{2\rho}}\right)^{1/2}
+ \quad\text{and}\quad 1,
+\]
+respectively. Thus the theorem gives local well-posedness in
+$H^{1+\alpha}$ with this extra Fourier weight. We make no claim
+about local existence for arbitrary data in the unweighted endpoint space.
+We give the periodic argument in Theorem~\ref{lt:local}, including
+persistence, continuous dependence and a continuation criterion.
+In particular the same $H^4$ bound that gives a common existence
+interval controls the clock used in the finite construction.
+For $1<\alpha<2$ even $H^3$ suffices. We use the Fourier quantity
+$A_\alpha$ in \eqref{lt:div} to test for continuation. Retaining
+the angle in the Fourier interaction gives the optimal coefficient
+$s$ in $|E_s'|\le s A_\alpha E_s$ for $\alpha<s\le6$. As a
+consequence, every finite loss of smoothness requires at least
+logarithmic growth of the time integral of $A_\alpha$, with
+leading coefficient at least $2/(1+\alpha)$
+(Theorem~\ref{cu:rate} and Corollary~\ref{cu:cost}).
+This remains true after removing the contribution of collinear
+pairs from the control quantity. At the unweighted critical order
+Theorem~\ref{cr:main} shows that, for $X=\log(1/(T_*-t))$,
+\[
+ \liminf_{t\uparrow T_*} X^{-1/2}\int_0^t\|\theta(r)\|_{H^{1+\alpha}}\,dr
+ \ge \frac4{\sqrt{\pi\alpha}}.
+\]
+The corresponding upper limit is at least twice this constant.
+Both limits are infinite under the H\"older bounds
+in the main theorem. These estimates use the strain in the highest
+derivative term and the angular average of its symbol.
+
+There is a subtlety in trying to deduce singularity formation for
+nearby powers from the SQG case. Kumar
+\cite[Theorems~1.1--1.2]{Kumar} proves persistence on the plane
+under perturbations of the exponent, on a fixed interval of
+regularity for the reference solution. At the SQG endpoint the
+theorem uses $H^{s+1}\cap L^1$ data with $s>3$. The admissible
+perturbation depends on the reference bounds through that interval.
+This supplies no upper bound for a neighbouring lifespan. Even in a
+linearization, continuity of individual nonzero modes leaves open
+what happens as the frequency approaches zero or the edge of the
+unstable band.
+
+Another issue is uniformity as $\alpha\uparrow2$. Chae, Jeong,
+Na and Oh \cite[Theorem~B]{CJNO} studied long lifespans using
+the regularized operator with factor $(10+\Lambda)^{-\eta}$.
+For the homogeneous law in \eqref{in:pde}, Theorem~\ref{ls:sharp}
+characterizes the price of extracting a factor $2-\alpha$
+from the instantaneous Sobolev energy estimate. One logarithm
+in the energy suffices, and no radial weight of smaller order
+does, even for smooth solutions tested at a prescribed interior
+time. This separate estimate does not use the cascade.
+
+\subsection{Periodic strips and localization}
+
+Held, Pierrehumbert, Garner and Swanson \cite[Sections~3--4]{HPGS}
+analyzed the instability of a Gaussian SQG filament and suggested
+that the successive time scales of filament instability might be
+summable. Scott and Dritschel \cite{SD} observed a sequence of such
+instabilities numerically in an SQG patch. For a strip with two
+sharp edges, Harvey and Ambaum \cite{HA} studied the effects of
+strain and shear at $\alpha=1$. Hunter, Shu and Zhang
+\cite[Section~4]{HSZ} derived the dispersion relation for a pair
+of flat fronts for a family of equations with parameter
+$2-\alpha$ in our convention.
+
+The construction communicated by Silvestre
+\cite[Theorem~1.1]{Silvestre} gives a smooth periodic datum of
+finite lifespan for SQG with a flat strict maximum at the centre
+of symmetry. In that construction the thin strips are present
+from the start. A wave on each strip stretches the next one.
+The periodic construction of J.~Xu
+\cite[Theorem~1.1 and Section~7]{Xu} uses a moving-frequency
+selection to treat $0<\alpha<1$.
+Both arguments use a contradiction to survival for an entire class
+of candidates. This distinction matters when asking about the
+singular trajectory. A fixed point obtained under the survival
+assumption does not thereby specify the singular datum or the
+position of a singularity.
+
+The second version of J.~Xu's paper extends the results for
+$0<\alpha<1$ to the plane and to local insertion in a background
+flow \cite[Sections~8--15]{XuNew}. In particular,
+\cite[Corollary~8.6]{XuNew} gives short-lifespan density on the
+torus in $H^s$ for $s<1+\alpha$, with prescribed coefficients
+on a finite set of modes. The insertion into a smooth background
+can preserve coefficients on finitely many full frequency lines.
+Corollary~15.3 there also prescribes the lifespan at zero
+background. Our result addresses $1<\alpha<2$ on the torus
+and identifies the singular point and quantitative terminal
+behavior for a selected trajectory. We do not obtain insertion
+or density in this range.
+
+For $\alpha=1$ on the plane, X.~Xu \cite[Theorem~1]{XX}
+and Wang \cite[Theorem~1.1]{Wang} give results for smooth
+compactly supported initial scalars. Wang also treats insertion
+near a prescribed even background \cite[Theorem~1.2]{Wang}.
+An important precedent for allowing a trial to have short
+lifespan is the reparametrized flow of X.~Xu
+\cite[Section~3.4]{XX}. There one obtains data reaching increasing
+Sobolev thresholds and uses compactness to select one datum.
+Our finite truncations use the inverse of a strictly increasing
+clock. We set its threshold above an a priori bound for that
+particular truncation. At a fixed point we then prove that physical
+time agrees with this clock through a common terminal time. This
+lets us pass quantitative bounds on physical intervals to a limit
+of actual solutions. The initial amplitudes and profiles can all
+change between consecutive truncations.
+
+\subsection{Which singularities are being distinguished}
+
+There are several closely related results whose conclusions depend
+on the class of data, the forcing and the geometry.
+
+\paragraph{Derivative growth.}
+In the notation of He and Kiselev \cite[Theorem~1.1]{HK}, the
+power of $-\Delta$ in the vorticity form is $\alpha/2-1$ in
+our parameters. Their periodic examples force at least exponential
+growth of the running maximum of the Hessian if the solution stays
+smooth. Growth on increasingly long intervals is compatible with
+an infinite lifespan. At lower regularity, C\'ordoba, Lucas-Manch\'on
+and Mart\'inez-Zoroa \cite[Theorems~1--2]{CLM} prove strong
+ill-posedness and nonexistence in a range of supercritical Sobolev
+spaces on the plane. For our parameters their range is
+$\alpha+1/2<s<\alpha+1$. For the corresponding phenomena
+in $C^{k,\sigma}$ on the plane see C\'ordoba and
+Mart\'inez-Zoroa \cite[Theorems~1.1--1.2]{CM}, with $k\ge1$,
+$0<\sigma\le1$ and $k+\sigma>\alpha$.
+In the norm inflation result the datum can depend on the
+desired amplification. Our question requires breakdown at a finite
+time for one datum smooth to every order.
+
+\paragraph{Forcing.}
+C\'ordoba, Dom\'inguez, Lucas-Manch\'on and Mart\'inez-Zoroa
+\cite[Theorem~1]{CDLM} give finite-time breakdown on $\mathbb R^2$
+for $\gamma\in(0,1)$, corresponding to $\gamma=\alpha-1$ and the
+opposite sign of the velocity. Negating both the scalar and the force
+accounts for the sign convention. The force belongs to
+$L^1_t H^\kappa_x$ for $2+\gamma\le\kappa\le\kappa_0$ with
+$\kappa_0>2+\gamma$, while the time integral of the solution norm
+in the same spaces diverges. In \eqref{in:pde} the force vanishes
+identically. All errors in the wave approximations have to be
+absorbed in the comparison with the unforced equation.
+
+\paragraph{Energy and interfaces.}
+Hou, Qin, Sire and Wu \cite[Theorem~1.1]{HQSW} construct
+self-similar blow-up profiles using a one-dimensional reduction on
+$\mathbb R^2$. Their exponent in $(0,1)$ equals $\alpha/2$ here.
+The scalar is linear in the transverse variable. A nonzero profile
+of this form has infinite square integral and is incompatible with
+periodicity in that variable. For $7/4<\alpha<2$,
+G\'omez-Serrano and Pasquariello \cite[Theorem~1.1]{GSP}
+construct patch solutions in the plane whose unbounded graphical
+front develops a corner. A patch has a jump in the scalar across
+the front already at the initial time. Here all level sets come
+from a smooth scalar and both square integrals stay bounded.
+
+\paragraph{Hyperbolic geometry.}
+C\'ordoba \cite{Cordoba} excluded a simple hyperbolic collapse for
+SQG. In the more singular range, Ferreira and Guimar\~aes
+\cite[Definition~2.1 and Theorem~3.1]{FG} impose quantitative
+conditions on a family of coordinate maps describing the saddle
+and derive an exponential lower bound for its opening. We refer
+to version 3 of their preprint. In our construction the scalar at
+the centre is a strict maximum. In particular its central level
+cannot have the two intersecting branches in that definition.
+The saddle-type stretching used here concerns a velocity inside
+a plateau of an individual strip. The full scalar is a sum over
+many nested plateaux.
+
+\paragraph{Similarity.}
+Bronzi, Guimar\~aes and Mondaini \cite[Theorem~2.1]{BGM}
+give restrictions on exactly locally self-similar planar solutions
+under growth assumptions on the profile and its gradient.
+For the trajectory considered here, the scalar variation in the
+corresponding similarity variables tends to zero on every fixed
+ball. Corollary~\ref{co:zoom} identifies the much smaller radii
+at which variation can survive the rescaling.
+Theorem~\ref{zp:class} classifies all finite nonzero locally uniform
+scalar limits for this trajectory. They are rescaled copies of
+one stationary strip, attained at each of two distinct values of
+$\log\log(1/r)/\sqrt{\log(1/(S-t))}$. The velocity distinguishes
+the two limits. It converges locally uniformly at the smaller value.
+At the larger value one must remove a diverging linear shear
+to obtain a finite velocity limit.
+
+
+\subsection{Changes required by the positive order of the velocity}
+
+We describe three estimates that determine how the argument
+differs from the one for $0<\alpha<1$ in \cite{Xu}.
+
+\paragraph{Locating the wave.}
+In the frozen strip problem, let $\kappa$ denote the horizontal
+frequency and $B\ge0$ the imposed shear. As in
+\cite[Section~7]{Silvestre}, the even and odd components
+of the level displacement lead to two self-adjoint operators.
+At most one direction of the combined form is negative.
+For the profiles in \cite[Lemma~7.1]{Silvestre} and
+\cite[Lemma~2.4(iv)]{Xu}, an interval of unstable long waves
+remains for every finite $B$ in the continuous-frequency
+problem. Here the potential kernel is integrable at horizontal
+infinity even at $\kappa=0$ for nonzero vertical separation.
+For the smooth profiles below the critical curve reaches zero
+frequency at a \emph{finite} shear
+$B_*$, and the vanishing there has the law
+$\kappa_c(B)^q\asymp B_*-B$ at fixed strip thickness
+(Theorem~\ref{fs:band}). Positivity at high frequencies and
+the two small-growth branches in Corollary~\ref{fs:wave}
+are needed together. Near zero and near the positive threshold
+the derivatives of the squared normalized growth with respect to
+shear have opposite signs. We use the branch near the positive
+threshold.
+
+\paragraph{Selecting the wave through a moving threshold.}
+The prescription of a growing component at a final time already
+appears in \cite[Section~9]{Silvestre}. We use the monotonicity
+argument of \cite[Lemma~4.1]{Xu}. The time-dependent form
+decreases in the rescaled time. A
+terminal hyperplane on which it is nonnegative propagates
+backward with this property, by \eqref{ev:mon}. In our application we use a
+frequency partition fixed independently of the exterior field,
+and compare on the last interval with the frozen problem at
+zero shear. For a final window of length $2S$ with
+$hS=c_0L$, the selected principal wave has a least logarithmic
+gain of $2c_0L+o(L)$ over the allowed coefficient paths.
+Corollary~\ref{ev:gain} also gives the prefactor for an affine
+shear. We keep a common total order for derivatives of the graph. This lets us use the positive smoothing order
+$2-\alpha$ of the potential even though differentiation of
+the velocity itself would lose $q$ derivatives.
+
+
+\paragraph{Comparing with physical transport.}
+The most direct localization would insert a cutoff in the squared
+error of transport. If $e$ is the error, the flux then contains
+$\int e^2\,\mathcal Ue\cdot\nabla\chi$. Skew-adjointness controls the
+term with a smooth background in place of one of the two factors
+of $e$. It does not give the required quadratic bound on this flux.
+We build a comparison on the entire torus before using stability
+against the physical solution. Local comparison is used only between
+profiles with available velocity bounds.
+
+For the unmodulated part of a strip, the global comparison
+uses a transverse coordinate transported by the older strips.
+In the singular integral at a dimensionless distance $h\gg1$,
+one can test the differentiated factors of a Poisson bracket
+along a common tangent vector of length comparable to $h$.
+The determinant costs the reciprocal of this length.
+Together with the tail of the kernel this gives a factor
+$h^{1-\alpha}$, small precisely in the range considered here.
+Constants in all three steps may depend on $\alpha$.
+
+\subsection{Guide to the proof}
+
+Sections~\ref{fs:sec}--\ref{nl:construction} develop the mode
+selection and the graph equation. Write $\nu=a\delta^{-\alpha}$ for the rate
+of a strip. The growth of the weak unstable mode near
+the neutral frequency allows a small wave to produce a long stretch
+in units of $\nu^{-1}$. Sections~\ref{st:sec}--\ref{pk:sec} and the
+following backward construction localize the wave in an exterior
+field. For each moving strip we solve the selected linear equations
+on finitely many horizontal frequencies. The graph products use
+all frequencies, and we estimate the discarded part of the equation
+in the physical residual. On the first strip we solve on the full
+lattice. On a moving strip the backward construction preserves
+compact support of the correction, so we can add it directly to
+a global comparison profile. Section~\ref{os:sec} controls first variations of
+the exterior flow. In Section~\ref{gb:sec} we transport a transverse
+coordinate and use long tangent vectors to test each differentiated
+Poisson bracket.
+
+In Section~\ref{gc:sec} the strips are chosen by a single fixed point
+for each finite number of levels. The estimates recover the prescribed
+matrices exactly on every prefix on which the flow is physical.
+Section~\ref{lm:sec} uses this last qualification twice. First we
+obtain a physical solution through a fixed terminal time for each
+finite truncation. We then take a limit on every shorter interval
+and show that its curl at the origin diverges. This order of the
+quantifiers is essential. The initial scalar in the theorem is one
+smooth function. Section~\ref{oc:sec} treats the spatial traces.
+Section~\ref{tf:sec} identifies the terminal flow and the limiting
+direction of the shear. The appendices give independent results on endpoint estimates,
+smooth steady strips and the scalar invariants.

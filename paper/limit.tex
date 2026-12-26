@@ -1,0 +1,347 @@
+% Jianuo Xu. CC BY 4.0.
+\section{A common terminal time and a single smooth datum}\label{lm:sec}
+
+Here is a way of retaining information about the singular trajectory
+when using a fixed point. The only construction needed in this section
+is a finite-level one on \emph{prefixes} of the time interval. The
+initial datum will be a limit of finite-level fixed points. A proof by
+negating universal survival alone would give no reason for the resulting
+trajectory to have the estimates below.
+
+\subsection{Extending the histories used in the fixed point}
+
+We use the idea of modifying the time variable for large norms,
+as in X.~Xu \cite[Section~3.4]{XX} for planar SQG. For the finite
+problem below we will choose the threshold before taking a fixed
+point and prove that the threshold is never reached at that point.
+
+\begin{lemma}[A clock for a finite family]\label{lm:clock}
+Let $1<\alpha<2$, $T>0$ and $B>0$. On the space of smooth real even
+periodic data there is a continuous assignment of an odd,
+area-preserving flow of smooth diffeomorphisms, starting at the
+identity and defined on $[0,T]$. The transported field is the true
+solution up to and including its first attainment of $H^4$ norm $B$
+if its initial norm is below $B$. If there is no attainment and the
+initial norm is below $B$, the solution is smooth through $T$.
+The topology in this assertion uses all spatial derivatives uniformly
+in time, for both the maps and their inverses.
+\end{lemma}
+
+\begin{proof}
+Let $\theta_f$ be the maximal solution of Theorem~\ref{lt:local}.
+Evenness is preserved by uniqueness, since composition with the central
+reflection changes the vector field by the same reflection.
+Use a smooth nondecreasing function $a:[0,\infty)\to[1,\infty)$
+equal to one up to $B^2$ and equal to $1+r$ for $r\ge 2B^2+1$.
+For true times $0\le s<T_*(f)$ set
+\[
+  \mathcal C_f(s)=\int_0^s a\big(\|\theta_f(v)\|_{H^4}^2\big)\,dv .
+\]
+The range is $[0,\infty)$. Indeed $\mathcal C_f(s)\ge s$, and at
+a finite endpoint the $H^4$ norm is not time integrable, by the
+continuation criterion. Consequently its square is not integrable
+either. Let $\sigma_f=\mathcal C_f^{-1}$ and take the true flow at
+time $\sigma_f(t)$. This is an odd area-preserving flow. Its scalar
+is $\theta_f(\sigma_f(t))$, since that identity holds at each true
+time. While the norm stays below $B$ the two clocks agree.
+
+For continuity at $f$, choose $b<T_*(f)$ with
+$\mathcal C_f(b)>T$. Nearby data have true solutions through $b$
+converging with all spatial derivatives. Their clocks converge
+uniformly there and have slope at least one, so their inverses
+converge uniformly on $[0,T]$. The true velocities converge with all
+spatial derivatives on $[0,b]$. Applying the integral equation and
+Gronwall's inequality first to the flow and then successively to
+its spatial derivatives gives continuous dependence. The same
+argument applied backwards gives it for the inverses. Composition
+with the inverse clocks finishes the proof.
+\end{proof}
+
+In particular the clock does not require a global solvability
+hypothesis. It is only used to define continuous maps on trial data.
+We next specify the output of the finite construction needed to pass
+to a genuine singular trajectory.
+
+\subsection{Uniform estimates and the limit}
+
+Write $L_{i+1}=L_i^{5/4}$, $Q_i=\exp((\log L_i)^2)$,
+$H_1=1$, $H_{i+1}=Q_{i+1}H_i$ and $T=L_1^{40}$. Set
+$w_i=\exp(-L_{i-1}^{9/10})$ for $i\ge2$. All comparisons below have
+constants independent of the truncation level $N$. Quantities
+indexed by $i\le N$ are allowed to depend on $N$.
+
+\begin{theorem}[Passage from the finite estimates]\label{lm:pass}
+Suppose for each $N$ there is a smooth solution
+$\theta_N=\sum_{i=1}^N a_i q_i$ on $[0,T]$ with the following
+properties.
+\begin{enumerate}
+\item Each $q_i$ is even with $0\le q_i\le1$. The first width
+$\delta_1$ is fixed, $a_1=\delta_1^\alpha$. For $i\ge2$,
+\[
+ \delta_i=w_i/g_{i-1},\quad R_i=g_i(T),\quad
+ a_i=H_i(w_i/R_{i-1})^\alpha,\quad
+ \nu_i=a_i\delta_i^{-\alpha}.
+\]
+Here $R_1=g_1(T)$ and $\nu_1=1$. The positive functions $g_i$ start
+at one and satisfy
+\begin{equation}\label{lm:scale}
+ \begin{gathered}
+ g_i(u)\le 2g_i(t)\quad(0\le u\le t\le T),\qquad
+ cL_i\le\log R_i\le CL_i,\\
+ cH_i L_i^{-39}\le(\log g_i)'\le CH_i L_i^{-39}
+ \quad (T-\tau_0L_i^{40}/H_i\le t\le T).
+ \end{gathered}
+\end{equation}
+Here $0<\tau_0\le1$ is fixed and the log stretches are absolutely
+continuous. For $i\ge2$ assume $g_i(t)\le 2g_{i-1}(t)$ if
+$T-t\ge C L_i^{41}/H_i$.
+\item For all $0\le k\le 4$,
+$\delta_i^k\|\nabla^k q_i\|_\infty\le C Q_i^C$.
+For every fixed $m$, the initial data $\theta_N(0)$ are uniformly
+bounded in $C^m$.
+\item There are constants $c,C>0$ such that $q_i=1$ on
+$B(0,c\delta_i)$, and $q_i\le1/2$ on a set of area at least
+$c\delta_i^2$ in $B(0,C\delta_i)$, at every time.
+\end{enumerate}
+Then a subsequence of the initial data converges in $C^\infty$.
+After subtracting its mean, the limit generates a unique smooth
+solution with maximal lifetime exactly $T$. It has a continuous
+terminal trace with
+\begin{equation}\label{lm:holder}
+ \theta\in C([0,T];C^{1,\alpha-1-\epsilon}),\qquad
+ u\in C([0,T];C^{1-\epsilon})
+ \qquad(0<\epsilon<\alpha-1).
+\end{equation}
+At the spatial maximum $0$, put
+$Z(t)=-\operatorname{curl}u(t,0)=\Lambda^\alpha\theta(t,0)$.
+Then
+\begin{equation}\label{lm:order}
+ \lim_{t\uparrow T}(T-t)Z(t)=+\infty,\qquad
+ \liminf_{t\uparrow T}\frac{\log Z(t)}{\log(1/(T-t))}=1,\qquad
+ \limsup_{t\uparrow T}\frac{\log Z(t)}{\log(1/(T-t))}=\frac{25}{16}.
+\end{equation}
+The terminal scalar fails to be $C^{1,\alpha-1}$ and the terminal
+velocity fails to be Lipschitz in every neighbourhood of the origin.
+\end{theorem}
+
+\begin{proof}
+We work first without subtracting constants. By compactness and
+diagonal extraction $\theta_N(0)$ converges along a subsequence
+with all derivatives to a smooth function $f$. Fix any $b<T$.
+For all sufficiently large $i$ the last condition of part 1 holds
+through $b$. Hence there $g_i\le 2g_{i-1}\le4R_{i-1}$.
+For $i\ge3$ large, uniformly for $N\ge i$ and $t\le b$, this gives
+\[
+ \log\delta_i^{-1}\le L_{i-1}^{9/10}+O(L_{i-2})=o(L_{i-1}),
+ \qquad \log a_i\le -c' L_{i-1}
+\]
+with $c'>0$. Since $\log Q_i=O((\log L_{i-1})^2)$, the
+terms $a_i q_i$ are summable uniformly in $C^4$ on this prefix.
+The finitely many exceptions have uniform $C^4$ bounds as well.
+
+The maximal solution from $f$ therefore exists through $b$.
+Indeed it is the smooth limit on every common shorter interval
+by continuous dependence. If it failed at or before $b$, its
+$H^4$ norm would still be bounded up to failure by the uniform
+bounds just proved, contradicting continuation. This applies to each
+$b<T$. We denote the resulting solution by $\theta$.
+
+Next work on the full closed interval. For $i\ge2$ we have
+$\delta_i\le2w_i$, $\nu_i\le 2^\alpha H_i$ and
+$\log H_i=O((\log L_i)^2)$. For $0<\epsilon<\alpha-1$, interpolation
+and the compensated kernel formula give
+\begin{equation}\label{lm:one}
+ \|a_i q_i\|_{C^{1,\alpha-1-\epsilon}}
+ +\|a_i\mathcal U q_i\|_{C^{1-\epsilon}}
+ \le C_\epsilon Q_i^C\nu_i\delta_i^\epsilon.
+\end{equation}
+Indeed for $k=0,1$ one has
+$\|a_i\nabla^k\mathcal U q_i\|_\infty
+\le C Q_i^C\nu_i\delta_i^{1-k}$.
+Use the difference of the $k$-th derivatives at separations below
+$\delta_i$, with radial integral $\int_0^{\delta_i} r^{1-\alpha}\,dr$,
+and the size bound above $\delta_i$, with integral
+$\int_{\delta_i}^\infty r^{-\alpha}\,dr$. The scalar estimate follows
+directly from its first two derivative bounds. Both series in
+\eqref{lm:one} are uniformly summable.
+
+In particular the scalar equation bounds $\partial_t\theta_N$
+uniformly in $C^0$. Passing to a further subsequence gives uniform
+convergence on the full slab. Interpolate with the estimate for
+$\epsilon/2$ to obtain convergence in the stated scalar norm.
+Velocity convergence in $C^0$ follows from scalar convergence in
+$C^1$ by the compensated integral, and interpolation again gives
+the claimed velocity norm. Thus the limits at $T$ are the continuous
+traces from the left. The mean is constant in time, and subtracting
+it leaves both the velocity and the derivative estimates unchanged.
+
+The sign in the curl identity follows from
+$\Delta\Lambda^{\alpha-2}=-\Lambda^\alpha$ on every mode.
+For a smooth periodic $v$ constant near $x$,
+\begin{equation}\label{lm:positive}
+ \Lambda^\alpha v(x)=b_\alpha
+ \int_{\mathbb R^2}\frac{v(x)-v(x-z)}{|z|^{2+\alpha}}\,dz,\qquad
+ b_\alpha^{-1}=\int_{\mathbb R^2}\frac{1-\cos z_1}{|z|^{2+\alpha}}\,dz>0 .
+\end{equation}
+This follows by testing the symmetrized second difference on Fourier
+modes and changing scale and direction. For general smooth $v$, the
+symmetrization makes the integrals absolutely convergent, with a bound
+by $C_\alpha\|v\|_{C^2}$, justifying the Fourier limit. In particular
+the normalization retains its vanishing at $\alpha=2$. Each plateau
+in part 3 contributes with the same sign. The size bounds and the
+two sets there give, also on $|x|\le c_0\delta_i$ for fixed small $c_0$,
+\begin{equation}\label{lm:curl}
+ c\nu_i\le a_i\Lambda^\alpha q_i(t,x)\le C\nu_i,\qquad
+ Z_N(t):=\Lambda^\alpha\theta_N(t,0)\asymp\sum_{i\le N}\nu_i(t).
+\end{equation}
+For the upper bound remove the ball of radius $c_0\delta_i$ in
+the integral. For the lower bound use the prescribed area at distance
+at most $(C+c_0)\delta_i$. This argument requires no choice of
+alignment between the different frames.
+
+Put $\tau=T-t$, $b_i=L_i^{39}/H_i$ and
+$c_i=\tau_0L_i^{40}/H_i$. These sequences decrease to zero after
+a finite initial segment. Integrating \eqref{lm:scale} and using
+quasi-monotonicity before $T-c_i$ gives
+\begin{equation}\label{lm:windows}
+ \begin{aligned}
+ &\nu_{i+1}(T-\tau)\asymp H_{i+1}
+                 &&(0\le\tau\le b_i),\\
+ &\nu_{i+1}(T-\tau)\le C H_{i+1}e^{-cL_i}
+                 &&(c_i\le\tau\le T)
+ \end{aligned}
+\end{equation}
+for all large $i<N$. The second bound is summable in $i$.
+Take $N\to\infty$ for a fixed $\tau>0$, using the smooth
+convergence before the endpoint. In the range $b_j<\tau\le b_{j-1}$,
+the $j$-th term gives
+$\tau Z(T-\tau)\ge c b_j H_j=c L_j^{39}$.
+This proves the first assertion of \eqref{lm:order}, implying failure
+of smooth continuation and a lower logarithmic order at least one.
+
+For $c_j\le\tau<c_{j-1}$ the same argument using the upper bound
+in \eqref{lm:windows} gives
+$Z(T-\tau)\le C(1+\sum_{i\le j}H_i)\le C' H_j$.
+At $\tau=c_j$ this proves the reverse bound on the lower
+logarithmic order. Indeed
+\[
+ \log H_j=\sum_{k=2}^j(\log L_k)^2,\qquad
+ \frac{\log H_j}{\log H_{j-1}}\longrightarrow (5/4)^2,\qquad
+ \log b_j^{-1}\sim\log c_j^{-1}\sim\log H_j .
+\]
+For arbitrary $c_j\le\tau<c_{j-1}$ these formulas give the
+upper logarithmic order at most $25/16$. At $\tau=b_{j-1}$ the
+lower bound $cH_j$ gives the reverse inequality.
+
+We finally check the terminal endpoint regularity. Write
+$\delta_{i,N}^*=\delta_i(T)$ to display the dependence on $N$.
+By \eqref{lm:scale}, for large $i$ uniformly in $N\ge i$,
+\[
+ \exp(-C L_{i-1})\le\delta_{i,N}^*\le \exp(-c L_{i-1}).
+\]
+Pass to a diagonal subsequence to make each of these widths converge
+to some $\delta_i^*>0$. The widths are eventually strictly decreasing
+and all earlier widths exceed $\delta_{i,N}^*$ for large $i$. By
+part 3 there are $x_{i,N}$ at distance at most $C\delta_{i,N}^*$
+from zero at which
+\[
+ \theta_N(T,0)-\theta_N(T,x_{i,N})
+ \ge \tfrac12 a_i=\tfrac12H_i(\delta_{i,N}^*)^\alpha .
+\]
+Take accumulation points for each $i$. Evenness and differentiability
+force the gradient of the terminal trace at zero to vanish.
+The inequality contradicts the Taylor remainder bound for
+$C^{1,\alpha-1}$, since $H_i\to\infty$.
+
+For the velocity take the circle of radius
+$r_{i,N}=c_0\delta_{i,N}^*$ with centre zero.
+The circulation of $\sum_{k\le i}a_k\mathcal U q_k$ has magnitude
+at least $c H_i r_{i,N}^2$ by Stokes' theorem and
+\eqref{lm:curl}, since these terms all have the same curl sign on
+the disk. The tail contributes at most
+\[
+ C r_{i,N}\sum_{k>i} Q_k^C H_k e^{-c L_{k-1}}
+     =o(H_i r_{i,N}^2)
+\]
+uniformly in $N\ge i$. This uses $L_{i-1}=o(L_i)$ and the order-zero
+velocity estimate above. By uniform convergence this circulation
+bound passes to the circle of radius $c_0\delta_i^*$. For a Lipschitz
+velocity, subtracting its value at the centre would bound the
+circulation by a fixed multiple of the squared radius. This proves
+the last claim.
+\end{proof}
+
+\begin{corollary}\label{lm:kinetic}
+Under the hypotheses of Theorem~\ref{lm:pass}, the velocity kinetic
+energy is bounded uniformly for $0\le t<T$ and has a finite limit
+at $T$. The equation holds in classical first derivatives up to the
+left face of $T$.
+\end{corollary}
+\begin{proof}
+The square integral converges by uniform convergence on a finite
+cell. The right hand side $-u\cdot\nabla\theta$ extends continuously
+to $T$ by \eqref{lm:holder}. Integrating the scalar equation identifies
+it with the one-sided derivative there. The velocity law at $T$
+follows frequency by frequency.
+\end{proof}
+
+\input{maximum}
+
+\subsection{Applying finite recovery}\label{lm:apply}
+
+\begin{proposition}\label{lm:realize}
+For each fixed $1<\alpha<2$ the finite construction of
+Theorem~\ref{gc:finite} gives the sequence in Theorem~\ref{lm:pass}.
+The limiting initial scalar is even, has a unique maximum on the
+torus, at zero, and all its derivatives of positive order vanish
+there.
+\end{proposition}
+\begin{proof}
+Fix all constants through $L_1$ as in Section~\ref{gc:sec}.
+At level $N$ take $d'_1=\delta_1$ and
+$d'_i=e^{-2 C_H L_{i-1}}$ for $i\ge2$.
+The lower bounds $\delta_i(t)\ge d'_i$ in \eqref{ot:stretch}
+hold for all the trial paths. Let $C_4$ be a fixed constant in
+$\|v\|_{H^4}\le C_4\max_{|\beta|\le4}\|\partial^\beta v\|_\infty$
+on the angular torus. Choose $B_N$ strictly above both
+\[
+  \max_{x\in\mathcal X_N}
+       \Big\|\sum_{i\le N} a_i q_i^0\Big\|_{H^4}
+ \quad\text{and}\quad
+ C_4\sum_{i\le N} Q_i^{C_*}\big(1+(d'_i)^{-4}\big).
+\]
+This takes place before making the fixed point map. The first
+maximum exists by compactness. The second bound uses $a_i\le1$.
+Neither quantity has to be bounded as $N$ increases.
+
+Apply Lemma~\ref{lm:clock} to the initial scalars in
+$\mathcal X_N$ with this threshold. The resulting flow family
+has exactly the continuity and symmetry used in
+Theorem~\ref{gc:finite}. Take one fixed point. At a first
+attainment of $B_N$ the closed prefix up to that time is physical.
+By \eqref{gc:recover} the norm there is bounded by the second
+displayed quantity, a contradiction. Thus this fixed point has a
+physical flow and a true smooth solution through $T$. This argument
+uses the prefix assertion for the particular trial family just
+chosen. No assumption is made on survival through $T$ at the other
+points of $\mathcal X_N$.
+
+Now \eqref{gc:fix}, \eqref{ot:stretch}, \eqref{gc:log} and
+Lemma~\ref{gc:stretch} give part 1 of Theorem~\ref{lm:pass}, since
+$S_i\le C L_i^{41}$. Its second part follows from
+\eqref{gc:recover} and the initial summability in the proof of
+Corollary~\ref{gc:compact}. The third follows from
+\eqref{gc:local} and \eqref{gc:gap}, by rotation and dilation.
+In particular every constant in the limit argument is independent
+of $N$.
+
+Each finite initial sum is even and constant in some ball about zero.
+All its positive-order derivatives there vanish. These facts at the
+origin pass to the smooth limit. For a fixed nonzero point of the
+torus choose a single index $i\ge2$ so large that its initial
+support misses that point for all $N\ge i$. This is possible since
+$w_i R_{b,i}\to0$. The initial drop from the value at zero is
+at least $a_i\ge e^{-C_a L_{i-1}}$, uniformly in $N\ge i$, since
+no term has a negative drop. This proves strictness, also after
+centering.
+\end{proof}

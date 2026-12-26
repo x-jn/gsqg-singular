@@ -1,0 +1,659 @@
+% Jianuo Xu, CC BY 4.0. Graph variables and strip strategy adapted from
+% Xu, Sections 3 and 5, 5315524442723829cee65b04dccfa85617ac1f0a.
+\section{The graph potential and a finite wave expansion}\label{nl:sec}
+
+We use the level sets of a smooth strip, following Silvestre \cite{Silvestre}
+and Xu \cite[Sections 3 and 5]{Xu}. Here $1<\alpha<2$ and $q=\alpha-1$.
+In this range a term of degree $n$ admits one undifferentiated input
+in a kernel bound. The distinction matters even for $n=2$. The
+derivative at the output will be estimated in a norm of total spatial
+order. Throughout this section constants can depend on $\alpha$, on
+the fixed profile in Section~\ref{fs:sec}, and on the cutoff. In
+particular we use no uniform bound as $\alpha$ tends to an endpoint.
+We first prove estimates on arbitrary horizontal lattices. The
+integer harmonics of the growing mode will then give a finite
+polynomial with an explicitly controlled error. In the first strip
+we correct this error on the whole periodic lattice. In the moving
+strips we use a finite set of frequencies for each linear correction.
+
+\subsection{The potential on the level sets}
+Use $p=-b'$, $E=E_+\cup E_-$ and $\phi=\sqrt{|p|}$ as in
+Section~\ref{fs:sec}. All endpoint derivatives of $p$ vanish. Let
+$G(r,v)=c_\alpha(r^2+v^2)^{-\alpha/2}$ with the normalization of
+\eqref{fs:kernels}. For $8\le d<\infty$ set
+\[
+ G_d(r,v)=\varrho(r/d)\varrho(v/d)G(r,v),\qquad
+ \Gamma_d(r,v)=\int_0^v G_d(r,u)\,du ,
+\]
+where $0\le\varrho\le1$ is smooth and even, equal to one on
+$[-1/2,1/2]$ and zero outside $(-1,1)$. Set $G_\infty=G$, with
+the same convention for the primitive. Values on $r=0$ in the
+primitive can be assigned arbitrarily in integrations in $r$.
+For $\lambda>0$ and a real graph $Z$ write
+\begin{align}
+ V&=y-y'+Z(x,y)-Z(x-\lambda r,y'),\nonumber\\
+ \mathcal D_{\lambda,d}(Z)(x,y)
+   &=-\int_{\mathbb R}\int_E p(y')\Gamma_d(r,V)\,dy'\,dr .
+ \label{nl:D}
+\end{align}
+We suppress $\lambda,d$ when fixed. For $|V|\le 4$ the primitive
+is bounded by $C\min(|r|^{1-\alpha},|r|^{-\alpha})$,
+by scaling near zero and the length of the integral at infinity.
+Thus \eqref{nl:D} converges absolutely even for $d=\infty$.
+All horizontal frequencies including zero are allowed.
+
+\begin{lemma}[Graph identity]\label{nl:level}
+Let $\lambda'=-2\chi\lambda$, $x=\lambda X$ and suppose $Z=Z(t,x,y)$
+is $C^1$ with $|Z|+|Z_y|\le 1/16$ and bounded $Z_x$. Set
+\begin{equation}\label{nl:profile}
+ W(t,X,Y)=\int_E p(y')\,{\bf1}_{\{Y<y'+Z(t,\lambda X,y')\}}\,dy'.
+\end{equation}
+Then $0\le W\le1$, $W=1$ for $|Y|\le 3/4$, $W=0$ for
+$|Y|\ge 5/4$, and $W$ is $C^1$. If $Z$ is odd under
+$(x,y)\mapsto(-x,-y)$, $W$ is even. On $Y=y+Z(t,x,y)$,
+\[
+ W(t,X,Y)=b(y),\qquad (G_d*W)(t,X,Y)=\mathcal D_{\lambda,d}(Z)(t,x,y).
+\]
+In particular, with $K_dW=J\nabla(G_d*W)$, the equation
+\begin{equation}\label{nl:graph}
+ \partial_t Z=\lambda\partial_x\left[
+ \nu\mathcal D_{\lambda,d}(Z)-\tfrac12 b_*(y+Z)^2+
+ \Psi(t,x/\lambda,y+Z)\right]
+\end{equation}
+implies, for spatially $C^1$ exterior potentials on the transition bands,
+\[
+ \partial_t W+(2\chi X+b_*Y)\partial_X W+
+ (\nu K_d W+J\nabla\Psi)\cdot\nabla W=0 .
+\]
+The product involving the exterior potential is extended by zero off the
+bands. A spatial $C^m$ graph with bounded derivatives gives a spatial
+$C^m$ profile, with bounds depending only on the graph bounds in
+$(X,y)$ coordinates, $m$, and $b$.
+
+If the right side of \eqref{nl:graph} contains an additional
+term $R(t,x,y)$, the scalar equation has right side $-R W_Y$
+on the graphs and zero elsewhere. Also, for displacements $Z,Z'$
+satisfying these smallness conditions and bounded in $C^{m+1}$
+in $(X,y)$, the corresponding profiles obey
+\begin{equation}\label{nl:profilediff}
+ \|W-W'\|_{C^m_b(X,Y)}
+ \le C_m\|Z(t,\lambda X,y)-Z'(t,\lambda X,y)\|_{C^m_b(X,y)}
+ \qquad (m\ge0)
+\end{equation}
+with $C_m$ depending on the indicated bounds and the profile.
+\end{lemma}
+\begin{proof}
+The inverse of $y\mapsto y+Z(t,\lambda X,y)$ exists on each
+component and preserves the order of the two components.
+On their images $W$ is $b$ of the inverse. Outside the images it
+is constant on each gap. Flatness of $b'$ proves the asserted matching
+and the derivative bounds follow by differentiating the inverse.
+Reflection in \eqref{nl:profile} uses $\int_Ep=0$.
+
+For the convolution first keep the vertical source variable in a
+fixed bounded interval containing the support, with lower endpoint
+below both images. Exchange the integrals by local integrability of $G$
+and its integrability along horizontal tails of bounded height.
+The contribution from the common lower endpoint of the integral
+against each indicator vanishes by $\int p=0$, giving \eqref{nl:D}.
+The velocity is given by $G_d*(J\nabla W)$, using differentiation on
+$W$. Equivalently one can integrate $J\nabla G_d$ in principal value.
+On the circle of radius $\varepsilon$ the constant part of the boundary
+term vanishes by symmetry and the remainder is
+$O(\varepsilon^{2-\alpha}\|\nabla W\|_\infty)$. A large horizontal
+boundary contributes $O(R^{-\alpha})$ for $d=\infty$.
+No absolute integral of $|\nabla G|$ near zero is needed.
+On a graph the differentiated identity for $W$ gives
+$W_X=-\lambda Z_x W_Y$ and $W_t=-(Z_t-2\chi x Z_x)W_Y$.
+Using the ordinary chain rule for the restricted potential now proves
+the equation, including the asserted sign of the residual. The
+same argument on a vertical period cell applies when $W$ vanishes
+near its seam and the stream potential is periodic.
+
+For \eqref{nl:profilediff} interpolate by $Z_\theta=Z'+\theta(Z-Z')$
+with $0\le\theta\le1$. At the inverse label the corresponding
+profile has $\partial_\theta W_\theta=-(Z-Z')\partial_Y W_\theta$.
+Off the images of the two components this derivative is zero.
+The formula and its spatial derivatives through order $m$ match
+across the endpoints by flatness of $b'$. Indeed the inverse label
+and its derivatives up to order $m+1$ are uniformly bounded on
+each image by implicit differentiation, using
+$1+\partial_y Z_\theta\ge15/16$. The product rule and integration
+in $\theta$ give the estimate.
+\end{proof}
+
+\subsection{Fourier norms of total order}
+
+Fix a positive integer $N$. On $\mathcal L=N^{-1}\mathbb Z$ use
+counting measure $\mathfrak m$ and write
+\[
+ f(x,y)=\sum_{k\in\mathcal L}e^{ikx}\widehat f(k,y),\qquad
+ \widehat f(k,y)=\frac1{2\pi N}\int_{-\pi N}^{\pi N}
+                       e^{-ikx} f(x,y)\,dx .
+\]
+Ordinary multiplication corresponds to convolution $\star$ with
+counting measure. In a product of $n$ factors the output at $k$ is
+a sum over $k_1+\cdots+k_n=k$. Absolute summation bounds its
+coefficient norm by the convolution of the input majorants,
+without a factor depending on $N$. All lattice products below use
+this full sum, even when just a finite set of output coefficients
+is needed. In particular zero is included unless a projection is
+specified. The integer harmonics belong to every such lattice.
+
+For a horizontal scale $\omega>0$, an integer $m\ge1$ and a
+coefficient $a$ on $E$, put
+\begin{align*}
+ P_\omega(k)&=1+\omega|k|,\qquad P(k)=P_1(k),\\
+ A_{m,\omega}(k,a)&=\sum_{j=0}^m P_\omega(k)^{m-j}
+                         \|\partial_y^j a\|_\infty,\qquad
+ \tau(a)=\|\phi a\|_{L^2(E)}.
+\end{align*}
+All derivatives on $E$ are taken separately on its two closed
+components. We usually use $\omega=\lambda$ or $\omega=1$.
+For $0<K\le\infty$ define
+\[
+ m_K(k)=\min(|k|,K),\qquad
+ \|f\|_{m,\omega,\rho}=
+    \sum_{k\in\mathcal L} e^{\rho m_K(k)}
+          A_{m,\omega}(k,\widehat f(k)).
+\]
+The default is $K=\infty$. A finite $K$ caps the exponential
+weight and leaves all polynomial weights unchanged. Let $s$ vary
+on a compact interval $I'$ and let $\omega,w$ be positive
+continuous functions and $\rho\ge0$ continuous there. We write
+\begin{equation}\label{nl:mass}
+ [f]_{m,\omega,I'}(w)=
+ \sum_{k\in\mathcal L}\sup_{s\in I'}
+ \frac{e^{\rho(s)m_K(k)}}{w(s)}
+ A_{m,\omega(s)}(k,\widehat f(s,k)).
+\end{equation}
+We use paths continuous into $C^m(E)$ at every frequency.
+The space with finite norm \eqref{nl:mass} is complete. Indeed
+for each $k$ the weighted path norm is equivalent to the uniform
+$C^m$ path norm. The sum of these Banach spaces with the $\ell^1$
+norm is complete. Piecewise continuous weights bounded above and
+away from zero can be treated on each closed piece.
+
+The convolution estimates apply with the time supremum inside
+the sum, since $m_K$ is subadditive and any time weights on the
+factors can be multiplied at the same time before taking suprema.
+The same majorants give absolute convergence in the coefficient
+path norms. This also proves continuity of the sums whenever the
+summands are continuous and the indicated majorants are summable.
+
+\subsection{One free factor}
+Write $z=(r,y-y')$, $v=y-y'$. For $n\ge 1$ and coefficients
+$a_i$ at $k_i$ define
+\begin{align}
+ \Delta_i&=a_i(y)-e^{-i\lambda k_i r}a_i(y'),\nonumber\\
+ M_n[p;a_1,\ldots,a_n](y)
+ &=-\frac{1}{n!}\int_{\mathbb R}\int_E
+ p(y')\partial_v^{n-1}G_d(r,y-y')\prod_{i=1}^n\Delta_i\,dy'\,dr .
+ \label{nl:multi}
+\end{align}
+Denote the forms obtained by summing at fixed output frequency by
+$D_n$. Thus $D_1$ is diagonal in $k$. Define
+$\mathcal Q_{\lambda,d}=\sum_{n\ge2}D_n$ on the diagonal in its inputs.
+
+\begin{lemma}\label{nl:one}
+Let $i_*$ be any one of the indices. With $A_i=A_{1,\lambda}(k_i,a_i)$
+there is a $C_0\ge 1$ independent of $n,\lambda,d$ such that
+\begin{align}
+ \|M_n\|_\infty &\le C_0^n\|a_{i_*}\|_\infty
+                  \prod_{i\ne i_*}A_i,\nonumber\\
+ \tau(M_n)&\le C_0^n\tau(a_{i_*})\prod_{i\ne i_*}A_i .
+ \label{nl:free}
+\end{align}
+The first bound holds with $p$ replaced by $p^{(j)}$ and an
+additional factor $C_j$. For $k=\sum_i k_i$ and $m\ge1$,
+\begin{equation}\label{nl:total}
+ A_{m,\lambda}(k,M_n)\le C_m (n+1)^{2m}C_0^n
+             \prod_i A_{m,\lambda}(k_i,a_i).
+\end{equation}
+Here and below $C_0$ may be enlarged by a fixed factor independent of $m$.
+Each bound for the difference of the forms at $d$ and $\infty$
+gains $d^{-q}$. For the difference at $\lambda,\lambda'$ with
+$1/2\le\lambda'/\lambda\le2$ and the same $d$, each bound gains
+$|\lambda'-\lambda|/\lambda$ with a possible further enlargement of $C_0$.
+\end{lemma}
+\begin{proof}
+On the real interval $|v|\le 4$ the vertical cutoff is one.
+Take its continuation to be identically one on the complex disc.
+Thus for $|v|\le3$ we apply Cauchy's inequality on the circle of
+radius $|z|/4$ to $\varrho(r/d)G(r,\cdot)$, obtaining
+\[
+ \frac{1}{n!}|\partial_v^{n-1}G_d(r,v)|
+       \le C 4^n|z|^{-\alpha-n+1}.
+\]
+In fact the real part of $r^2+(v+h)^2$ is at least
+$7|z|^2/16$ there. We have
+\[
+ |\Delta_i|\le |a_i(y)|+|a_i(y')|,\qquad
+ |\Delta_i|\le C|z| A_i ,
+\]
+where the second bound across the two components uses their separation.
+Use the first bound at $i_*$ and the second one at every other
+index. The resulting kernel is bounded by a constant times
+\[
+ |z|^{-\alpha}{\bf1}_{|v|\le 3},\qquad
+ \int_{\mathbb R}(r^2+v^2)^{-\alpha/2}\,dr=C_\alpha |v|^{-q}
+       \quad (v\ne0).
+\]
+The latter kernel is integrable on $[-3,3]$. Its contribution
+from $|r|\ge d/2$ has $L^1([-3,3])$ norm at most $Cd^{-q}$.
+This proves the first bound and the cutoff comparison.
+For the second bound the local term contains $\phi(y)a_{i_*}(y)$.
+For the other term use $|p(y')|=\phi(y')^2$, boundedness of
+$\phi$, and Young's inequality with the same $L^1$ kernel on
+the line after extending by zero.
+
+In \eqref{nl:multi} set $y'=y-v$. Vertical derivatives now fall
+on $p$ and the two arguments of each difference simultaneously.
+Thus for each $j$ the derivative is the sum over
+$j_0+\cdots+j_n=j$ of the same expressions with $p^{(j_0)}$
+and inputs $a_i^{(j_i)}$, with the multinomial coefficients.
+To justify this formula one may first remove a fixed ball in
+$(r,v)$, differentiate there, and pass to the limit. The product with
+$p$ matches all the necessary jets by zero at moving endpoints.
+The estimates just given bound the removed parts of all derivatives
+uniformly by $O(\varepsilon^{2-\alpha})$ times the corresponding
+jet bounds, which justifies differentiation on each closed interval.
+
+A horizontal derivative charges a factor $\lambda |k_i|$ to one input.
+Equivalently, expand $P_\lambda(k)^{m-j}$ using
+$P_\lambda(k)\le 1+\sum_i \lambda|k_i|$.
+Each resulting term assigns total orders $j_i+h_i$ to the inputs,
+with $\sum_i(j_i+h_i)\le m$. At most one of them can equal $m$.
+Use this index as $i_*$ if present. Every other index can pay the
+extra first derivative of its difference within $A_{m,\lambda}$.
+The sum of the coefficients is bounded by $C_m(n+1)^{2m}$.
+These bounds also give continuity of the multilinear maps on
+the stated jets, by the truncation argument.
+
+For variation of $\lambda$ first change variables $u=\lambda r$.
+The phases are now independent of $\lambda$. Logarithmic
+differentiation of the remaining kernel gives
+$-\lambda^{-1}(1+r\partial_r)\partial_v^{n-1}G_d(r,v)$.
+The extra derivative $r\partial_r$ gives the same Cauchy
+bound with a fixed constant, including the term
+$(r/d)\varrho'(r/d)$. At intermediate scales between $\lambda$
+and $\lambda'$ the input weights are comparable, with at most
+$2^{\sum_i h_i}$ for the assigned horizontal derivatives and
+$2^n$ for the extra first differences. Integration in the scale
+proves the last assertion.
+\end{proof}
+
+It follows that, for sufficiently small $\|Z\|_{m,\lambda,\rho}$,
+\begin{equation}\label{nl:exp}
+ \mathcal D_{\lambda,d}(Z)=\mathcal D_{\lambda,d}(0)
+                 +D_{1,\lambda,d}Z+\mathcal Q_{\lambda,d}(Z).
+\end{equation}
+Indeed the displacement in $V$ is at most
+$C|z|\|Z\|_{1,\lambda,0}$, so that the primitive can be
+expanded on the same complex disc. The integrated series converges
+absolutely by \eqref{nl:free} and Fubini. By \eqref{nl:total} it
+also converges in the stated norm. For $d=\infty$ the linear multiplier is
+\begin{equation}\label{nl:linear}
+ (D_{1,\lambda,\infty} f)^\wedge(k)
+       =-U\widehat f(k)+G_{\lambda k}*(p\widehat f(k)),
+ \qquad U=G_0*p ,
+\end{equation}
+where $G_{\lambda k}=G_{|\lambda k|}$ denotes the horizontal transform of the
+\emph{full} kernel. Its value on the vertical diagonal is immaterial.
+The constant term $\mathcal D_{\lambda,d}(0)$ has only the
+horizontal frequency zero. The operator
+$\lambda\partial_x\mathcal D_{\lambda,d}$ costs one horizontal
+derivative. The estimates for its potential cost none.
+
+For later use, write $\mathcal T(F)z=\mathcal Q'(F)z$.
+If $F,z_1,z_2$ are small in $\|\cdot\|_{m,\lambda,\rho}$,
+$\zeta=z_1-z_2$, and
+$R=\mathcal Q(F+z_1)-\mathcal Q(F+z_2)-\mathcal T(F)\zeta$, then
+in the single norm $\|\cdot\|=\|\cdot\|_{m,\lambda,\rho}$,
+\begin{equation}\label{nl:quad}
+ \|\mathcal Q(F)\|\le C_m\|F\|^2,\quad
+ \|\mathcal T(F)\zeta\|\le C_m\|F\|\|\zeta\|,\quad
+ \|R\|\le C_m(\|z_1\|+\|z_2\|)\|\zeta\|.
+\end{equation}
+For the last estimate telescope twice, retaining $\zeta$ and one of
+$z_1,z_2$ in distinguished positions. There are at most $n(n-1)$ choices.
+In \eqref{nl:mass} a separate time weight can be assigned to each
+distinguished input, with the product used at the output. The
+remaining factors must be small with weight one. This follows by
+the same telescoping, using the bounds before summation
+at the output frequency. Products of functions have the same estimates of
+total order, by Leibniz' formula without the extra difference.
+If $F$ has extra derivatives, we can keep $\zeta$ as the free input
+in every term of $\partial_y^j\mathcal T(F)\zeta$.
+For $j\le M$ all other inputs can be bounded by
+\begin{equation}\label{nl:strong}
+ H_M(F;k)=P(k)^M\sum_{a=0}^M
+           A_{1,\lambda}(k,\partial_y^a\widehat F(k)).
+\end{equation}
+In particular a differentiated term after the output weight
+$P(k)^{M-j}$ is bounded by convolutions of $n-1$ such majorants
+and $\sum_{a\le j}P^{M-a}\|\partial_y^a\widehat\zeta\|_\infty$,
+times $C_M(n+1)^{2M+1} C_0^n$. With no vertical derivatives
+the same conclusion holds for $P^M\tau$ of the output with the
+last input measured in $P^M\tau$. This is \eqref{nl:free} and
+$P(\sum k_i)\le\prod P(k_i)$. These statements use only $n\ge 2$.
+
+\begin{proposition}[Failure of the rectangular first-order bound]\label{nl:failure}
+On integer frequencies, with $\lambda=1$, $d=\infty$, fix $\rho\ge0$
+and let
+\[
+ \|f\|_{\rm mix}=\sum_{k\in\mathbb Z}
+     e^{\rho|k|}(1+|k|)\|\widehat f(k)\|_{C^1(E)} .
+\]
+The quadratic map $D_2$ has no bounded bilinear estimate from two
+copies of this space into the same space. This holds even for real
+odd graphs of zero horizontal average.
+\end{proposition}
+\begin{proof}
+In this example $K$ denotes an integer frequency, $K\ge3$. Take
+\[
+ f_K=K^{-1}e^{-\rho K}\sin(Kx),\qquad
+ g_K=K^{-1}e^{-\rho}\sin(x+Ky).
+\]
+Their mixed norms are bounded. The coefficient of $D_2(f_K,g_K)$
+at $K+1$ comes only from the two positive frequencies. Substitution
+of $(u,w)=K(r,y-y')$ in \eqref{nl:multi} gives
+\[
+ \frac{e^{-\rho(K+1)}K^{\alpha-3}}8 e^{iKy} I_K(y),\qquad
+ I_K(y)=\int_{\mathbb R^2} p(y-w/K)\partial_wG(u,w)
+        (1-e^{-iu})(1-e^{-i(w+u/K)})\,du\,dw .
+\]
+Both $I_K$ and its $y$ derivative are uniformly bounded, since
+$C |(u,w)|^{-1-\alpha}\min(1,|(u,w)|^2)$ is integrable.
+At an interior point $y$ with $p(y)>0$, dominated convergence gives
+\[
+ I_K(y)\longrightarrow
+ i p(y)\big(2^{(\alpha-2)/2}-1\big)\ne0 .
+\]
+Indeed the principal value Fourier transform of $\partial_wG$
+is $i\xi_2|\xi|^{\alpha-2}$, with continuous value zero at
+the origin. To evaluate it on the four exponentials one can truncate
+at infinity by absolute integrability, and at zero subtract each
+constant by oddness. This gives a continuous function of frequency
+locally uniformly, representing the distributional Fourier transform
+by testing on compact frequency sets. Expanding the differences
+therefore gives exactly the displayed limit. The derivative of
+$e^{iKy}I_K(y)$ has modulus at least $cK$ for large $K$, proving
+$\|D_2(f_K,g_K)\|_{\rm mix}\ge c K^{\alpha-1}$.
+\end{proof}
+
+\subsection{A polynomial in the amplitude of the growing mode}
+
+Use the larger root $\lambda_f$ of \eqref{fs:lambda}, the rate
+$h=\lambda_f\mu$ and the normalized graph $e_+$ of
+\eqref{fs:graph-mode}. Write $D_1^f=D_{1,\lambda_f,\infty}$ and
+$\mathcal Q^f=\mathcal Q_{\lambda_f,\infty}$. In this subsection
+the harmonics are integers. Subscripts on $Z_j,Q_j,B_j,P_j$
+will indicate the power of the amplitude. On the $k$-th harmonic put
+\[
+ \kappa=\lambda_f k,\qquad
+ \mathcal L_k g=i\kappa\big(-Ug+G_{|\kappa|}*(pg)\big),\qquad
+ Z_1(x,y)=-\big(e_+(y)e^{ix}+\overline{e_+(y)}e^{-ix}\big).
+\]
+Thus $\lambda_f\partial_x D_1^f Z_1=h Z_1$. By \eqref{fs:sign}
+the first variation of the $(2,1)$ entry of the velocity gradient
+at the origin is positive with this sign of $Z_1$.
+Fix an integer $M\ge2$ and set
+\begin{equation}\label{nl:degree}
+ \begin{gathered}
+ d_0=\left\lceil4+\frac{2}{2-\alpha}\right\rceil,\qquad
+ A_*=40d_0(M+1),\qquad B_*=10(A_*+100),\\
+ p_*=2+\left\lceil(3B_*+100)/38\right\rceil,\qquad
+ \mu=L^{-40},\quad r_0=L^{-78},\quad r(s)=r_0e^{hs}\quad(s\le0).
+ \end{gathered}
+\end{equation}
+We will use $M=5$ for the first strip and $M=14$ for the moving
+strips. The polynomial degree is independent of $L$, of the
+lattice used later and of the number of strips. For integers
+$a,m\ge0$ and a fixed radius $\rho_0\ge0$ write
+\[
+ |f|_{a,m}=\sum_{k\in\mathbb Z}
+          e^{\rho_0|k|}P(k)^a\|\widehat f(k)\|_{C^m(E)} .
+\]
+Bounds at a fixed upper radius include the choice $\rho_0=\lambda_f/16$
+since $\lambda_f$ stays in a fixed compact subinterval of $(0,\infty)$.
+Use $P_{=1}$ and $P_{\ge2}$ for the projections on $|k|=1$ and
+$|k|\ge2$.
+
+\begin{theorem}[Finite approximation and potential error]\label{nl:wave}
+For large $L$ there is a real polynomial
+$Z^\circ(r)=\sum_{j=1}^{p_*}r^j Z_j$
+with the prescribed linear coefficient $Z_1$. Its coefficients are
+smooth, odd under simultaneous reflection and supported on
+$1\le |k|\le j$, $k\equiv j\pmod 2$. Let
+$Q_j=[r^j]\mathcal Q^f(Z^\circ)$ denote a coefficient in the
+amplitude expansion, and put $E^\circ(r)=\sum_{j>p_*}r^jQ_j$.
+For $0\le r\le r_0$ one has
+\begin{equation}\label{nl:truncated}
+ hr\partial_r Z^\circ
+    =\lambda_f\partial_x\big(
+       D_1^f Z^\circ+\mathcal Q^f(Z^\circ)-E^\circ\big).
+\end{equation}
+This identity uniquely determines all coefficients through degree
+$p_*$ once $Z_1$ is fixed.
+
+For every fixed $C_\circ\ge1$ and all sufficiently large $L$,
+we have, for every pair of integers $a,m\ge0$,
+\begin{align}
+ \sum_{j=2}^{p_*}(C_\circ r)^j |P_{\ge2}Z_j|_{a,m}
+      &\le C r^2,\qquad
+ \sum_{j=2}^{p_*}(C_\circ r)^j |P_{=1}Z_j|_{a,m}
+      \le C\mu^{-2}r^3,\label{nl:tail}\\
+ \sum_{j>p_*}(C_\circ r)^j |Q_j|_{a,m}
+      &\le C r^2 (r/\mu)^{p_*-1}
+       \le C r^2 L^{-38(p_*-1)} .\label{nl:defect}
+\end{align}
+The constants may depend on $a,m,\rho_0,C_\circ$ and $p_*$.
+For fixed $C_\circ$, $\rho_0$, $\alpha$ and $M$, the lower threshold
+for $L$ can be chosen independently of $a,m$. The same bounds
+hold with an extra factor $j$ in the sums.
+\end{theorem}
+
+\begin{proof}
+Compute the coefficients successively for $2\le j\le p_*$ by
+\begin{equation}\label{nl:rec}
+ \begin{aligned}
+ Q_j&=[r^j]\mathcal Q^f\left(\sum_{i=1}^{j-1}r^i Z_i\right),\\
+ \widehat Z_j(k)&=\mathcal R_{j,k}\widehat Q_j(k),\qquad
+ \mathcal R_{j,k}=i\kappa(jh-\mathcal L_k)^{-1}
+                       \quad (k\ne0),\qquad \widehat Z_j(0)=0 .
+ \end{aligned}
+\end{equation}
+Only the lower degrees enter because $\mathcal Q^f$ begins at
+degree two. Proposition~\ref{fs:res} gives, for every $m\ge0$,
+\begin{equation}\label{nl:res}
+ \|\mathcal R_{j,k}F\|_{C^m(E)}
+   \le C_m\Theta_k\|F\|_{C^m(E)},\qquad
+ \Theta_k=
+ \begin{cases}
+ \mu^{-2},& |k|=1,\\
+ 1,& |k|\ge2 .
+ \end{cases}
+\end{equation}
+These inverse operators on different graph spaces agree on
+their common domain by uniqueness. Substitution in each order
+of \eqref{nl:truncated} gives exactly \eqref{nl:rec}, including
+the zero output at which $jh\widehat Z_j(0)=0$. Addition of
+frequencies gives the support and parity of the indices. By
+\eqref{nl:D}, the potential of $-Z(-x,-y)$ at $(x,y)$ equals
+that of $Z$ at $(-x,-y)$. This follows by changing $(r,y')$
+to $(-r,-y')$ in that integral and using oddness of $p$ and
+of $\Gamma_d$ in its second argument. Hence the recursion is
+invariant under $Z(x,y)\mapsto-Z(-x,-y)$ and under complex
+conjugation. The symmetries hold for $Z_1$ by
+\eqref{fs:graph-mode}, and uniqueness gives them at each degree.
+
+We claim
+\begin{equation}\label{nl:coefficient}
+ |Z_j|_{a,m}\le C_{a,m,j}\mu^{-(j-1)},\qquad
+ |P_{\ge2}Z_j|_{a,m}+|Q_j|_{a,m}
+       \le C_{a,m,j}\mu^{-(j-2)}\quad(2\le j\le p_*).
+\end{equation}
+The initial $Z_1$ is uniformly bounded in every such norm.
+Induct on $j$, using the claim for all fixed orders at lower
+degrees. A term in $Q_j$ with $n\ge2$ factors of degrees $j_i$
+has bound $C_{a,m,j}\mu^{-\sum_i(j_i-1)}=C_{a,m,j}\mu^{-(j-n)}$.
+Indeed use \eqref{nl:total} at total order $a+m+1$ and the
+equivalence of $P_{\lambda_f}$ and $P$. Each term is a finite
+sum on these harmonics. This proves the second bound by
+\eqref{nl:res} on $|k|\ge2$. On $|k|=1$, for $n\ge3$
+the loss $\mu^{-2}$ still yields the first bound. For $n=2$
+at least one of the input frequencies has modulus at least two,
+since both frequencies are nonzero integers and two fundamental
+frequencies cannot sum to $1$ or $-1$. The improved bound on
+that input saves one power of $\mu$. This proves
+\eqref{nl:coefficient} and smoothness of the finite polynomial.
+The fundamental harmonic has no quadratic correction.
+Consequently \eqref{nl:tail} follows by factoring out $r^2$
+and $\mu^{-2}r^3$, respectively, since $r/\mu\le L^{-38}$.
+
+We justify the infinite sum for the potential error at a common
+lower threshold. To majorize a power series at $t>0$, sum the
+norms of its coefficients multiplied by $t^j$. Take
+$t=C_\circ\mu$. By \eqref{nl:coefficient} the majorant of
+$Z^\circ$ in $\|\cdot\|_{1,\lambda_f,\rho_0}$ is bounded by
+$C_1\mu$, and in each fixed higher total order $b$ by $C_b\mu$.
+For a term of multilinear degree $n$, apply the proof of
+\eqref{nl:total} before replacing first derivatives by derivatives
+of order $b$. A distribution of at most $b$ derivatives puts
+positive orders on at most $b$ inputs. Select an input of maximal
+assigned order as the free one, so every other differentiated
+input can also pay for its first difference within order $b$.
+All undifferentiated inputs use just the first-order bound.
+Derivatives on $p$ cost a fixed constant at order $b$. With
+$b=a+m+1$, the majorant of this term in $|\cdot|_{a,m}$ is
+therefore bounded by
+\[
+ C'_b(n+1)^{2b}(C_0C_1\mu)^n .
+\]
+The factor from the at most $b$ higher-order inputs is included
+in $C'_b$, independent of $n,L$. A factor $j$ in the amplitude
+series costs at most $np_*$. Choose $L$ so that $C_0C_1\mu\le1/2$
+and the first-order expansion \eqref{nl:exp} is valid. Summing
+from $n=2$ yields
+\[
+ \sum_{j\ge2}(1+j)(C_\circ\mu)^j |Q_j|_{a,m}\le C_{a,m}\mu^2 .
+\]
+This proves absolute convergence, identifies the formal expansion
+with the potential, and gives \eqref{nl:defect} by extracting
+$(r/\mu)^{p_*+1}$ on $j>p_*$. The coefficient identities now
+give \eqref{nl:truncated} as an equality of smooth functions.
+\end{proof}
+
+The bounds also hold for the sums of coefficient suprema with the
+indicated amplitude weights. For instance with
+$\zeta_2=Z^\circ-rZ_1$ we have
+\begin{equation}\label{nl:wavebound}
+ \sum_{k\in\mathbb Z}P(k)^a e^{\rho_0|k|}
+   \sup_{s\le0}\frac{\|\widehat{\zeta_2}(s,k)\|_{C^m(E)}}{r(s)^2}
+ \le C_{a,m}(1+\mu^{-2}r_0)\le C'_{a,m}L^2 .
+\end{equation}
+Indeed use $r(s)^{j-2}\le r_0^{j-2}$ before summation.
+For the defect use the same argument with $j-p_*-1$
+as the remaining exponent.
+
+For localization it is convenient to introduce, for $2\le j\le p_*$,
+\begin{equation}\label{nl:primitive}
+ B_j=D_1^f Z_j+Q_j,\qquad P_j=\frac{\lambda_f}{jh}B_j,\qquad
+ \partial_x P_j=Z_j .
+\end{equation}
+The last identity is \eqref{nl:rec}. We retain the mean of
+$B_j$ in $P_j$, since $\partial_s(r^jP_j)=\lambda_f r^j B_j$
+is needed at all frequencies. In fact the potential gains a power
+of $\mu$ on the fundamental. At every nonzero integer $k$ the
+recursion gives
+\[
+ ik\widehat B_j(k)=j\mu\,\widehat Z_j(k).
+\]
+At zero, $\widehat B_j(0)=\widehat Q_j(0)$ since $D_1^f$
+preserves frequencies and $\widehat Z_j(0)=0$. Thus
+\eqref{nl:coefficient} and $|k|\ge1$ off zero give
+$|B_j|_{a,m}+\mu|P_j|_{a,m}\le C_{a,m,j}\mu^{2-j}$
+for the full range $2\le j\le p_*$. Summing at $0\le r\le\mu$
+gives
+\[
+ \sum_{j=2}^{p_*}(C_\circ r)^j
+    \big(|B_j|_{a,m}+\mu |P_j|_{a,m}\big)
+ \le C_{a,m,C_\circ}r^2 .
+\]
+This estimate also allows an extra factor $j$ and time suprema
+as in \eqref{nl:wavebound}.
+
+We record the effect on initial data. Suppose $0\le\eta(x)\le1$
+is a smooth cutoff whose derivatives of every fixed order are
+bounded independently of $L$. The case $\eta=1$ is allowed. For
+each integer $m\ge0$ we have, at all $0\le r\le r_0$,
+\begin{equation}\label{nl:carriertrace}
+ \|Z^\circ(r)\|_{C^m_b(x,y)}
+  +\left\|\partial_x\sum_{j=2}^{p_*}r^j\eta(x)^j P_j
+    \right\|_{C^m_b(x,y)}\le C_m r .
+\end{equation}
+Indeed $\|\eta^j\|_{C^{m+1}_b}\le C_m(1+j)^{m+1}$ by the product
+rule, and $j\le p_*$. Use the preceding bounds with one extra
+horizontal derivative, and
+$\mu^{-1}r^2\le r L^{-38}$.
+Thus the same polynomial controls every fixed spatial order at
+the first initial time and at the start of the moving clock.
+In physical horizontal coordinates each further derivative costs
+a factor $\lambda$ at the time under consideration.
+
+\subsection{The periodic correction on the first strip}\label{nl:torus}
+
+The first strip uses a square torus and the full-line root
+$\lambda_f$ of \eqref{fs:lambda}. To use the same linear estimates
+at all the lattice frequencies we include the change in kernel in
+the forcing potential. In scaled coordinates the vertical period is
+$\mathsf L=2\pi/\delta$. Let $G^{\rm per}(z)=
+ \delta^\alpha G_{\mathbb T^2}(\delta z)$, using the kernel for
+convolution against area measure. On $|r|\le\mathsf L/2$, $|v|\le4$,
+set $d=\mathsf L/8$ and $\mathsf E=G^{\rm per}-G_d$.
+We use the local Green function estimate
+\begin{equation}\label{nl:E}
+ |\partial_v^a\mathsf E(r,v)|\le C C_0^a a!\mathsf L^{-\alpha-a}.
+\end{equation}
+This is the kernel estimate of Lemma~\ref{st:periodic} with no
+horizontal derivatives. Its proof uses only the periodic heat
+kernel. The rescaled difference from the full kernel at unit
+period has a common complex neighborhood in the vertical variable
+because the singular parts cancel at the origin. The additional
+horizontal cutoff changes the kernel only away from the singularity,
+and the vertical cutoff is identically one on this slab. Scaling
+and Cauchy's formula give \eqref{nl:E}.
+
+Suppose $\lambda\mathsf L=2\pi N$, $N$ a positive integer, and use
+counting measure on $N^{-1}\mathbb Z$. Extend \eqref{nl:profile}
+periodically from the central vertical cell. The graph potential
+$\mathcal D^{\rm per}$ equals $\mathcal D_{\lambda,d}$ plus the
+expression in \eqref{nl:D} with $\mathsf E$ in place of $G_d$ over
+one horizontal period. This follows from the common lower endpoint
+cancellation in Lemma~\ref{nl:level}. Consequently the estimates
+\eqref{nl:free} and \eqref{nl:total} hold also for its Taylor forms,
+uniformly in $N$ and sufficiently large $\mathsf L$. The difference
+of these forms from the full line forms gains the factor
+\begin{equation}\label{nl:perloss}
+ C\mathsf L^{-q}.
+\end{equation}
+For the contribution of $\mathsf E$, expand at $v=y-y'$. In
+order $n$ use \eqref{nl:E} with $a=n-1$, bound all differences
+by sums of absolute values, and use the horizontal length $\mathsf L$.
+This gives $C_0^n\mathsf L^{-q-(n-1)}$. The weighted estimate uses
+$\int_E |pa|\le\sqrt{2}\,\tau(a)$. The vertical derivative identity
+continues to hold by common translation, with $p$ extended by zero.
+The remaining cutoff difference is covered by Lemma~\ref{nl:one}.
+The same proof as for \eqref{nl:quad} therefore gives, in any fixed
+total-order norm on its small ball, with $P_{\ne0}$ denoting deletion
+of the output frequency zero,
+\begin{equation}\label{nl:perdiff}
+ \left\|P_{\ne0}\left[(\mathcal D^{\rm per}-\mathcal D_{\lambda,\infty})(F)
+        -(\mathcal D^{\rm per}-\mathcal D_{\lambda,\infty})(F')\right]\right\|
+ \le C_m\mathsf L^{-q}\|F-F'\|.
+\end{equation}
+In particular the estimate applies before any time integration,
+with the supremum in \eqref{nl:mass} inside the coefficient sum.
+The constant output of the difference need only be removed after
+evaluation on the complete graphs.

@@ -1,0 +1,174 @@
+% Jianuo Xu. CC BY 4.0.
+\subsection{Envelopes for the curl and its time distribution}
+
+Let $m(y)=|\{t\in[0,S):Z(t)>y\}|$ and $M(p)=\int_0^S Z(t)^p\,dt$.
+The orders in \eqref{in:order} admit distinct corrections at the
+two ends of the range. Put
+\[
+ p_*=\frac{16}{25},\qquad r=\frac{25}{16},\qquad
+ a=\frac{117}{5},\qquad A=\frac{468}{25},\qquad B=\frac{585}{16},
+ \qquad G(x)=x e^{a\sqrt{x}}.
+\]
+\begin{corollary}\label{co:envelopes}
+For the same trajectory as in Theorem~\ref{in:main},
+\begin{align*}
+ 0&<\liminf_{\tau\downarrow0}
+ \frac{\tau Z(S-\tau)}{G(\log(1/\tau))}<\infty,&
+ 0&<\limsup_{\tau\downarrow0}
+   \tau^r e^{-B\sqrt{\log(1/\tau)}} Z(S-\tau)<\infty,\\
+ 0&<\liminf_{y\to\infty}\frac{ym(y)}{G(\log y)}<\infty,&
+ 0&<\limsup_{y\to\infty}y^{p_*}e^{-A\sqrt{\log y}}m(y)<\infty .
+\end{align*}
+In particular the weak $L^{p_*}$ endpoint fails. For $\sigma\in\mathbb R$,
+\[
+ \int_0^S Z(t)^{p_*}\exp(-A\sqrt{\log(2+Z(t))})
+                (\log(2+Z(t)))^{-\sigma}\,dt <\infty
+ \quad\Longleftrightarrow\quad \sigma>0.
+\]
+\end{corollary}
+
+\begin{proof}
+The change to a prescribed lifespan gives $Z_\lambda(t)=\lambda Z(\lambda t)$,
+$m_\lambda(y)=\lambda^{-1}m(y/\lambda)$ and
+$M_\lambda(p)=\lambda^{p-1}M(p)$. Thus it suffices to prove the statements
+at the original time $T$. Write $b=\log L_1$, $X_i=\log L_i$ and
+$\kappa=625/144$. In the notation of Theorem~\ref{lm:pass},
+\[
+ b_i=L_i^{39}/H_i,\qquad \log H_i=\tfrac{25}{9}(X_i^2-b^2),\qquad
+ \log H_{i+1}=\kappa X_i^2-\tfrac{25}{9}b^2 .
+\]
+In particular $\log(H_{i+1}/H_i)=r X_i^2$.
+Put $Y(\tau)=Z(T-\tau)$. Equations~\eqref{lm:scale}
+through~\eqref{lm:windows} give, for large $i$,
+\begin{align*}
+ Y(\tau)&\le C H_i+C H_{i+1}e^{-c\tau/b_i}
+                              &&(b_i\le\tau\le T),\\
+ Y(\tau)&\ge c H_i             &&(0<\tau\le b_{i-1}),\\
+ Y(\tau)&\ge c H_{i+1}e^{-C\tau/b_i}
+                              &&(0<\tau\le c_i).
+\end{align*}
+Indeed the sum up to $i$ costs $O(H_i)$, and $b_i>c_{i+1}$ puts
+all terms after $i+1$ in their summable tails. For $\tau\ge c_i$ the
+$(i+1)$-st term is also absorbed into the first bound. Below $c_i$
+integrate the two bounds on $\log g_i$. This argument is uniform before
+passing to the limit at each fixed positive $\tau$.
+
+On $b_i<\tau\le b_{i-1}$ one has
+$\tau Y(\tau)\ge c'X_i^2 L_i^{39}$. To see this take $\eta>0$ with
+$C\eta<25/16$. When $\tau\ge\eta X_i^2 b_i$ use the second bound.
+At smaller times the third bound applies since $X_i^2=o(L_i)$, and
+$H_{i+1}e^{-C\eta X_i^2}\gg X_i^2H_i$. Since
+$\log(1/\tau)\le(25/9)X_i^2$, the lower limit is positive.
+At $\tau_i=D X_i^2 b_i$ with $cD>25/16$, the first bound gives
+$Y(\tau_i)\le C'H_i$. Here
+$\sqrt{\log(1/\tau_i)}=(5/3)X_i+O(1)$, which gives finiteness.
+
+Let $W(\tau)=\tau^r\exp(-B\sqrt{\log(1/\tau)})$ near zero.
+For each fixed $d>0$, the identity
+$\log H_{i+1}=r(\log H_i+b^2)$ and $\sqrt{\log(1/(db_i))}=(5/3)X_i+O(1)$ give
+$W(db_i) H_{i+1}\asymp_d1$. The lower bound for the upper
+limit follows on taking $\tau=b_i$. Choose $D>1$ so that
+$cD\ge40$ in the upper bound for $Y$. If
+$Db_i\le\tau\le Db_{i-1}$, then $W(\tau)H_i\le C_D$ by
+monotonicity. For $s=\tau/(Db_i)$ and $i$ large we have
+\[
+ \sqrt{\log(1/(Db_i))}-\sqrt{\log(1/\tau)}\le\log s,
+ \qquad
+ \frac{W(\tau)}{W(Db_i)} e^{-cDs}
+ \le s^{r+B} e^{-40s}\le1.
+\]
+This controls the remaining term and proves the upper limit claim.
+
+The upper bound on the distribution follows directly. On $Y(\tau)>y$
+for $y$ large we have $W(\tau)y\le C$, since $Y$ is bounded on every
+$[\delta,T]$ with $\delta>0$. If $\tau\ge y^{-p_*}$ then
+$\sqrt{\log(1/\tau)}\le(4/5)\sqrt{\log y}$, whence
+$\tau\le C' y^{-p_*}\exp(A\sqrt{\log y})$ by $4Bp_*/5=A$.
+The remaining times satisfy the same bound. For the lower bound take
+$y=c H_{i+1}/2$ so $m(y)\ge b_i$, and use
+$b_i y^{p_*}\exp(-A\sqrt{\log y})\asymp1$.
+
+To control the lower envelope of $m$, first observe that
+for $0\le s\le t<T$,
+\[
+ 0< Z(s)\le K Z(t).
+\]
+At a finite stage each summand in \eqref{lm:curl} has this property
+uniformly in its index and the truncation level. Indeed its value
+is between fixed positive multiples of its rate, and
+$g_i(s)\le2g_i(t)$ bounds the ratio of the rates by $2^\alpha$.
+Sum and pass to the limit at the two fixed times. The first strip
+supplies a positive lower bound, and prescribing the lifespan
+preserves the comparison.
+
+Set $x=\log y$. With
+$h=dG(x)/y$ for any fixed $d>0$ we have
+$\sqrt{\log(1/h)}=\sqrt{x}-a/2+o(1)$ and
+$G(\log(1/h))/G(x)\to e^{-a^2/2}$. Taking $d$ small, the pointwise
+lower bound therefore gives $Z(T-\tau)>y$ on $0<\tau\le h$.
+For the converse choose a sequence $h\downarrow0$ on which
+$h Z(T-h)\le C G(\log(1/h))$ and take $y=K Z(T-h)$.
+Then $m(y)\le h$ and $y\ge1/h$ for small $h$, proving finiteness.
+
+Let $F$ be the integrand as a function of $Z$. At infinity,
+$xF'(x)/F(x)\to p_*$. Consequently $F$ is eventually increasing,
+$F(x)/x$ eventually decreases, and $F(x)/x^{p_*/2}$ eventually increases.
+These monotonicities hold up to constant factors on $(0,\infty)$ since
+$F(x)\asymp x^{p_*}$ near zero. In particular
+$F(\sum x_j)\lesssim\sum F(x_j)$ for positive summands, by writing
+the left side as $\sum x_j F(\sum x_k)/(\sum x_k)$. The upper bounds
+for each layer give
+\[
+ \int_0^T F(\nu_{i+1}(t))\,dt
+ \lesssim F(H_{i+1})(b_i+Te^{-c'L_i})\lesssim b_i F(H_{i+1}).
+\]
+Here use $F(u)/F(v)\lesssim(u/v)^{p_*/2}$ for $0<u\le v$ and
+$F(Cv)\lesssim_C F(v)$. Sum at finite level and apply Fatou's lemma.
+The disjoint intervals $[b_i/2,b_i]$ give the converse by the lower
+bound. Since $b_i F(H_{i+1})\asymp X_i^{-2\sigma}$ and $X_{i+1}=5X_i/4$,
+this proves the claim.
+\end{proof}
+
+\begin{remark}
+The preceding comparison also identifies the size of the decreasing
+rearrangement. Let $Z^*(h)=\inf\{y>0:m(y)\le h\}$, $0<h<S$. Then
+\[
+ K^{-1}Z(S-2h)\le Z^*(h)\le K Z(S-h)
+ \qquad (0<h<S/2).
+\]
+For the lower inequality levels below the left-hand side are exceeded
+throughout $(S-2h,S)$. For the upper inequality levels above the
+right-hand side cannot be exceeded before $S-h$. Consequently both
+pointwise envelope limits persist, with different constants, for
+$Z^*(h)$ in place of $Z(S-h)$. The change from $h$ to $2h$ multiplies each of the two
+normalizations by a factor bounded away from zero and infinity.
+\end{remark}
+
+\begin{corollary}\label{co:moments}
+The subcritical moments satisfy
+\[
+ \liminf_{\epsilon\downarrow0}\epsilon\log M(p_*-\epsilon)=\frac{10816}{125},
+ \qquad
+ \limsup_{\epsilon\downarrow0}\epsilon\log M(p_*-\epsilon)=\frac{54756}{625}.
+\]
+\end{corollary}
+\begin{proof}
+Work first at $T$, with the notation of
+Corollary~\ref{co:envelopes}. Its proof with $F(x)=x^p$ gives
+$M(p)\asymp\sum_{i\ge i_0} b_i H_{i+1}^p$ uniformly for
+$p_*/2\le p<p_*$. With $f(x)=39x-\kappa x^2$ this says
+\[
+ \epsilon\log M(p_*-\epsilon)=\max_{i\ge i_0} f(\epsilon X_i)+o(1).
+\]
+Indeed for $\epsilon X_i\ge78/\kappa$ the remaining terms are
+bounded by $C\exp(-39X_i)$ and there are only $O(\log(1/\epsilon))$
+terms before that point. The maximum is positive for small $\epsilon$.
+Let $\rho=5/4$ and $x_*=39/(2\kappa)$. If $x=\epsilon X_i$ satisfies
+$x\le x_*\le \rho x$ the maximum is $\max(f(x),f(\rho x))$. Its largest
+possible value is $f(x_*)$ and its smallest is
+$f(2x_* /(1+\rho))=4\rho f(x_*)/(1+\rho)^2$ by solving $f(x)=f(\rho x)$.
+Both are attained along sequences tending to zero by choosing
+$\epsilon=x/X_i$ for the respective fixed values of $x$.
+The factor $\lambda^{p-1}$ contributes $o(1)$ to the normalized
+logarithm when the lifespan is rescaled.
+\end{proof}

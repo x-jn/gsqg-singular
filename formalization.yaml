@@ -1,0 +1,277 @@
+version: "v0.4"
+
+project:
+  name: A cascade for the singular generalized SQG equation on the torus
+  authors: [Jianuo Xu]
+  responsible_maintainers: [Jianuo Xu]
+  license: CC-BY-4.0
+  description: >-
+    For every real 1 < α < 2 and every T > 0 there is a smooth, even,
+    mean-zero real scalar on the two-dimensional torus of period 2π whose
+    unforced inviscid generalized SQG evolution has maximal smooth lifespan
+    exactly T. The multiplier for the velocity is i(−k₂,k₁)|k|^(α−2),
+    with zero mean. One trajectory has uniformly bounded speed, conservation
+    of the scalar distribution and Hamiltonian through T, and a single
+    singular point in both terminal spatial traces. The scalar remains
+    jointly continuously differentiable up to T and uniqueness holds there
+    among such scalars with continuous velocity. At the flat maximum, the product of
+    minus the curl and the remaining time tends to infinity. The lower and upper
+    logarithmic orders of minus the curl itself are 1 and 25/16. The proof
+    gives sharp time envelopes, a time integrability threshold of 16/25
+    for minus the curl there and logarithmic orders for spatial velocity
+    increments. The development also proves smooth local theory, a Fourier
+    continuation criterion, time rescaling, stationary behavior at α = 2,
+    and an explicit example of increasing kinetic energy for 1 < α < 2.
+
+classification:
+  arxiv: [math.AP]
+  msc2020: [35Q35, 35B44, 76B03]
+
+sources:
+  - title: A cascade for the singular generalized SQG equation on the torus
+    authors: [Jianuo Xu]
+    id: "https://hexagonmath.org/2612.08235v1"
+    location: "Theorem 1.1 and the sections on local theory, the spatial traces and the conclusion"
+    type: paper
+    relationship: formalizes
+    note: >-
+      Companion manuscript developed together with the proofs. The principal
+      statement and quantitative comparisons are given in the Challenge.
+      Additional consequences in the text are identified separately below.
+    license: CC-BY-4.0
+  - title: Finite time singularities for the generalized surface quasi-geostrophic equations between Euler and SQG
+    authors: [Jianuo Xu]
+    id: "https://hexagonmath.org/2612.07945v1"
+    location: "Theorem 1.1 and Sections 2 to 7"
+    type: paper
+    relationship: adapts
+    note: >-
+      Adapts the periodic strip strategy from 0 < α < 1 to 1 < α < 2.
+      The proof now controls a singular velocity and recovers finite
+      trajectories on a common interval, then selects a limiting datum.
+    license: CC-BY-4.0
+  - title: Finite time singularities for the generalized surface quasi-geostrophic equations between Euler and SQG
+    authors: [Jianuo Xu]
+    id: "https://hexagonmath.org/2612.07945v2"
+    location: "Corollaries 8.6 and 15.3"
+    type: paper
+    relationship: background
+    note: >-
+      Expanded results on short lifespans, density and local insertion below SQG.
+      The code baseline for this project remains the first version.
+  - title: Formation of singularities for the surface quasi-geostrophic equation
+    authors: [Luis Silvestre]
+    id: "https://hexagonmath.org/2612.02082v1"
+    location: "The strip construction, including Sections 7 and 9"
+    type: paper
+    relationship: adapts
+    note: >-
+      Uses the mechanism of bending nested strips and the decomposition
+      into two self-adjoint operators. This paper concerns α = 1.
+  - title: Finite-time loss of regularity for the inviscid surface quasi-geostrophic equation on the plane
+    authors: [Xinyao Xu]
+    id: "https://doi.org/10.5281/zenodo.25499189"
+    location: "Section 3.4"
+    type: paper
+    relationship: background
+    note: >-
+      Precedent for using a reparametrized flow. In the periodic construction
+      the clock threshold exceeds a bound chosen separately for each truncation.
+  - title: Generalized surface quasi-geostrophic equations with singular velocities
+    authors: [Dongho Chae, Peter Constantin, Diego Córdoba, Francisco Gancedo, Jiahong Wu]
+    id: "https://doi.org/10.1002/cpa.21390"
+    location: "Theorems 1.1 and 1.6 and the commutator in Section 2"
+    type: paper
+    relationship: background
+    note: >-
+      The local theorem on the plane and periodic weak existence provide
+      context. The present development proves periodic smooth local theory.
+
+related_formalizations:
+  - id: "https://github.com/x-jn/gsqg-blowup/tree/5315524442723829cee65b04dccfa85617ac1f0a"
+    relationship: adapts
+    note: >-
+      Adapts parts of the solution framework, flow, graph and stretching
+      estimates. See NOTICE.md and the individual headers.
+  - id: "https://github.com/luissilvestre/sqg-lean/tree/755e0e178984c1e3c1dbb6cde032683c4e329c8e"
+    relationship: other
+    note: "Reference for the endpoint strip argument and its implementation."
+  - id: "https://github.com/harfe/fixed-point-theorems-lean4/tree/93a3eed3364281a9dbf9652bb52356a8db65057c"
+    relationship: adapts
+    note: "Five adapted MIT-licensed modules supply Brouwer's fixed point theorem."
+
+automation:
+  methods:
+    - method: manual
+      tool_setup: "Jianuo Xu specified the problem, research directions and baseline references."
+    - method: agent
+      framework: OpenAI Codex
+      models: [GPT-6]
+      tool_setup: >-
+        A primary agent coordinated parallel agents for literature checks,
+        mathematical derivations, manuscript writing, Lean proofs, adaptations
+        and reviews. Local tools included Lean, Lake, Python and pdfLaTeX.
+      prompting_notes: >-
+        The task required the original unforced periodic equation, the entire
+        open range, a positive finite smooth lifespan for a single datum
+        at each exponent and verification of all new proof obligations.
+  notes: >-
+    The automated systems contributed the mathematical arguments, manuscript,
+    code and checks. No independent human verification of the new proof is recorded.
+
+review:
+  status: agent-reviewed
+  reviewers: ["OpenAI Codex (GPT-6), separate review agents"]
+  notes: >-
+    Review covered the physical variables, quantifiers, endpoint and trace
+    definitions, finite construction, comparison and limiting argument.
+    See verification/Comparison.md for the correspondence and verification/record.md
+    for local tests. No peer review is claimed.
+
+fidelity:
+  divergences: >-
+    Real periodic lifts and normalized Fourier coefficients implement the
+    angular torus. Pair norms in spatial estimates use the maximum norm.
+    The Fourier radius is Euclidean. Some intermediate constants and estimates
+    differ. The blowup assertion excludes a smooth continuation of the scalar
+    and leaves continuation with lower regularity open. The construction
+    permits constants depending on α. Its rates describe selected solutions.
+    Additional text results on rescaled profiles, weighted time moments and
+    integral tests for the terminal gradient are outside the comparison claim.
+
+alignment:
+  namespace: GsqgSingular
+  index: verification/Comparison.md
+  statement_module: Challenge
+  proof_module: Solution
+
+status:
+  scope: >-
+    All twenty named comparisons, including the finite-lifespan theorem and
+    the joint quantitative conclusion. All required mathematical inputs
+    are proved in the development or imported from the pinned Lean libraries.
+    Open comparison bodies occur only in the independent statement file.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: GsqgSingular.main
+      file: GsqgSingular/Main.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: GsqgSingular.prescribed
+      file: GsqgSingular/Main.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: GsqgSingular.witnesses
+      file: GsqgSingular/Main.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: GsqgSingular.three_halves
+      file: GsqgSingular/Main.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: GsqgSingular.first_exponent
+      file: GsqgSingular/Main.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: GsqgSingular.quantitative_breakdown
+      file: GsqgSingular/Quantitative.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: GsqgSingular.classical_breakdown
+      file: GsqgSingular/ClassicalConclusion.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: GsqgSingular.classical_uniqueness
+      file: GsqgSingular/ClassicalUnique.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: GsqgSingular.regular_breakdown
+      file: GsqgSingular/Regular.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: GsqgSingular.spatial_breakdown
+      file: GsqgSingular/OffConclusion.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: GsqgSingular.point_breakdown
+      file: GsqgSingular/ObservedConclusion.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: GsqgSingular.localTheory
+      file: GsqgSingular/Local.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: GsqgSingular.through_iff
+      file: GsqgSingular/Local.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: GsqgSingular.finite_iff
+      file: GsqgSingular/Local.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: GsqgSingular.smooth_dynamics
+      file: GsqgSingular/Distribution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: GsqgSingular.speed_gain
+      file: GsqgSingular/Distribution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: GsqgSingular.finite_cost
+      file: GsqgSingular/Checkpoint.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: GsqgSingular.BlowupAt.rescale
+      file: GsqgSingular/Prescribe.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: GsqgSingular.prescribed_iff_main
+      file: GsqgSingular/Prescribe.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: GsqgSingular.no_blowup_two
+      file: GsqgSingular/Endpoint.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []

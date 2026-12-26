@@ -1,0 +1,275 @@
+% Jianuo Xu. CC BY 4.0.
+\section{The periodic equation}\label{lt:sec}
+
+We give the local argument in the geometry used here. The singular
+velocity estimate of Chae, Constantin, C\'ordoba, Gancedo and Wu
+\cite{CCCGW} motivates the use of skew-adjointness. Their
+Theorem~1.1 is stated on the plane for integer $m\ge4$, while their
+periodic Theorem~1.6 concerns weak solutions. The plane threshold
+$s>1+\alpha$ also occurs in Hu, Kukavica and Ziane \cite{HKZ}.
+We include the periodic dependence argument because we will take
+limits in families of solutions, and because the velocity derivative
+has order $\alpha$.
+
+\subsection{Symbol, kernel and cancellation}
+
+Fix $1<\alpha<2$ and write $s_0=2-\alpha$.
+For a smooth periodic function lifted to the plane,
+\begin{equation}\label{lt:pv}
+ \mathcal U f(x)=
+ \int_{\mathbb R^2}K(z)\big(f(x-z)-f(x)\big)\,dz,\quad
+ K(z)=-\alpha g_\alpha\frac{Jz}{|z|^{2+\alpha}},\quad
+ g_\alpha=\frac{2^{\alpha-2}\Gamma(\alpha/2)}
+                  {\pi\Gamma(1-\alpha/2)} .
+\end{equation}
+This is integration with ordinary Lebesgue measure. The radial
+integrals after subtraction are bounded by constants times
+$\int_0^1 r^{1-\alpha}dr$ and $\int_1^\infty r^{-\alpha}dr$.
+The same argument works for every derivative. In particular
+annular truncations give the same limit by oddness.
+
+For the normalization, integrate
+$J\nabla [(4\pi t)^{-1}\exp(-|z|^2/(4t))]$ against
+$t^{s_0/2-1}dt/\Gamma(s_0/2)$ on $(0,\infty)$.
+At each $z\ne0$ the vector direction is fixed. The integral of
+its magnitude therefore equals $|K(z)|$, by the change of variable
+$|z|^2/(4t)$. After subtraction as in \eqref{lt:pv} this justifies
+Fubini. Applying the Gaussian transform to each exponential gives
+the symbol in Section~\ref{in:sec}, including the zero mode.
+Equivalently $K=J\nabla(g_\alpha |z|^{-\alpha})$ off the diagonal.
+The inner boundary term in integration by parts has zero constant
+part and remaining size $O(r^{2-\alpha})$. The outer term for bounded
+inputs is $O(r^{1-\alpha})$. The kernel coefficient tends to zero
+linearly as $\alpha\uparrow2$. The near-field integral need not
+tend to zero.
+
+Write $D_i=(\mathcal U)_i$. Each component is skew-adjoint, by the
+symbol or the odd annular kernel. For smooth real functions $a,e$
+and normalized real inner product,
+\begin{equation}\label{lt:comm}
+ 2\langle e,aD_i e\rangle
+   =\langle e,[a,D_i]e\rangle,\qquad
+ [a,D_i]e(x)=\int K_i(z)(a(x)-a(x-z))e(x-z)\,dz .
+\end{equation}
+This follows already at every finite annular truncation. Near zero
+the absolute kernel is bounded by
+$C_\alpha\|\nabla a\|_\infty |z|^{-\alpha}$.
+
+Translations are isometries in $L^2$, so splitting at $r>0$ gives
+\begin{equation}\label{lt:split}
+ \|[a,D_i]e\|_2
+ \le C_\alpha
+  \big(r^{2-\alpha}\|\nabla a\|_\infty
+       +r^{1-\alpha}\|a\|_\infty\big)\|e\|_2 .
+\end{equation}
+One may take $a=\chi\,\partial_i W$. In particular gradients of
+the weight have a cost. In estimates involving two nested sets,
+the integrand from $|z|\ge r$ can instead be controlled by a separate
+tail bound. The near contribution only uses the $r$-neighbourhood
+of the set on which the output is read.
+
+\subsection{Lifespan and smooth dependence}
+
+Put
+\[
+ E_s(f)=\sum_{k\in\mathbb Z^2}(1+|k|^2)^s|\widehat f(k)|^2,\qquad
+ \|f\|_{H^s}=\sqrt{E_s(f)},\qquad
+ A_\alpha(f)=\sum_{k\ne0}|k|^\alpha|\widehat f(k)|.
+\]
+\begin{theorem}\label{lt:local}
+For $1<\alpha\le2$ and $s>1+\alpha$, real periodic $H^s$ data
+have a unique maximal solution in
+$C_tH^s\cap C_t^1H^{s-1}$ on compact subintervals of $[0,T_*)$.
+Here $T_*>0$, and solutions depend continuously on the data in these
+spaces through each shorter closed interval. If $T_*<\infty$ then
+\begin{equation}\label{lt:div}
+ \int_0^{T_*} A_\alpha(\theta(t))\,dt=\infty,\qquad
+ \|\theta(t)\|_{H^s}\ge \frac{c_{s,\alpha}}{T_*-t}.
+\end{equation}
+
+For smooth data all these lifespans coincide with the smooth lifespan.
+The solution and its velocity are jointly smooth on every shorter
+closed interval, with continuous dependence in the smooth topology.
+In particular $H^4$ controls a common positive smooth duration for
+smooth data bounded in that norm. At $\alpha=2$ all solutions are
+stationary.
+\end{theorem}
+
+\begin{proof}
+For $\alpha=2$, $J\nabla\theta\cdot\nabla\theta=0$. We treat the
+remaining range. Let $P_n$ project to $|k|_\infty\le n$ and solve
+the real Fourier equations with initial datum $P_nf$ and $P_n$ on
+the right hand side. The projection respects conjugation and the
+spatial mean. The finite system is global since testing by the
+unknown preserves its $L^2$ norm by incompressibility. Denote
+the coefficients by $a_k$, extended by zero, set
+$M_k=|k|^{\alpha-2}$ for $k\ne0$ and $M_0=0$.
+Then $\dot a_k=\sum_{p+q=k}(p\wedge q)M_p a_p a_q$ in the box,
+where $p\wedge q=p_1q_2-p_2q_1$.
+
+Consider a weight $W_k=W(|k|)$ with
+$W(x)=(1+x^2)^s b(x)$, where $b\ge1$ is smooth nondecreasing and
+$x b'(x)\le C_b b(x)$. The derivative of
+$\sum W_k|a_k|^2$ equals
+\begin{equation}\label{lt:cyc}
+ \frac13\sum_{p+q+r=0}(p\wedge q)
+ \big[(W_r-W_q)(M_p-M_q)+(W_q-W_p)(M_r-M_q)\big]
+ \operatorname{Re}(a_p a_q a_r).
+\end{equation}
+
+This is the average over all six permutations, using reality.
+All three frequencies lie in the box, so no boundary error occurs.
+The coefficient is symmetric and vanishes on a zero input.
+Order the lengths as $1\le x=|p|\le y=|q|\le z=|r|\le2y$.
+Then $z-y\le x$,
+\[
+ W_r-W_q\le C_{s,C_b}(x/y)W_q,\qquad
+ M_p-M_q\le x^{\alpha-2},\qquad
+ M_q-M_r\le (2-\alpha)x y^{\alpha-3}.
+\]
+The first inequality follows by integrating the logarithmic derivative
+of $W$ between $y$ and $z$. Since $|p\wedge q|\le xy$, the absolute
+coefficient is at most $C_{s,C_b}x^\alpha W_q$.
+For $b=1$ and integer $s\ge1$ one may take $4^s$ by expanding the
+geometric sum for $((1+z^2)/(1+y^2))^s-1$, as in
+Appendix~\ref{ls:sec}. Apply
+$2W_q|a_q a_r|\le W_q|a_q|^2+W_r|a_r|^2$,
+allow each of the three modes to be the smallest, and sum. Thus
+\begin{equation}\label{lt:energy}
+ \left|\frac{d}{dt}\sum W_k|a_k|^2\right|
+ \le C_{s,C_b} A_\alpha(\theta_n)\sum W_k|a_k|^2.
+\end{equation}
+By Cauchy--Schwarz $A_\alpha(f)\le C_{s,\alpha}\|f\|_{H^s}$,
+since $2(s-\alpha)>2$. With $b=1$ the estimate gives a uniform
+interval of length $c_{s,\alpha}/R$ with norms at most $2R$ if
+$\|f\|_{H^s}\le R$, $R>0$.
+
+For the difference $e=v-w$ of two smooth evolutions with forces
+of difference $F$, incompressibility cancels transport by
+$\mathcal Uv$. Symmetrizing the two $e$ factors in the other term
+gives
+\begin{equation}\label{lt:difference}
+ \frac12\frac{d}{dt}\|e\|_2^2
+ \le C A_\alpha(w)\|e\|_2^2+\|e\|_2\|F\|_2 .
+\end{equation}
+Indeed with $p$ the frequency of $w$, $k+h+p=0$, the absolute
+symbol before the factor $1/2$ is
+$|(k\wedge p)(M_k-M_h)|$. If
+$\max(|k|,|h|)\le2|p|$, one can bound both terms by
+$C|p|^\alpha$ using $k\wedge p=-h\wedge p$.
+Otherwise the larger length $R'$ is comparable to both lengths and
+the bound is $C |p|^2(R')^{\alpha-2}\le C |p|^\alpha$ by the mean
+value theorem. Sum in $k$ by Cauchy--Schwarz.
+Density gives this estimate for the asserted Sobolev class.
+
+There is also uniqueness against a jointly $C^1$ scalar $v$ with
+continuous velocity $\mathcal Uv$, compared with a smooth solution
+$w$ for the same data. Indeed, for $e=v-w$, Parseval's identity
+applied to $\mathcal Uv$ and $\nabla(e^2)$ gives zero pairing since
+$k\cdot Jk=0$. For $V=\mathcal Uv-\mathcal Uw$ and $g=\partial_jw$
+one has
+\[
+ \sum_{k,p}|\widehat e(k)\widehat V_j(p)\widehat g(-k-p)|
+ \le\|\widehat e\|_{\ell^2}\|\widehat V_j\|_{\ell^2}
+        \|\widehat g\|_{\ell^1}.
+\]
+This follows by Cauchy--Schwarz on the fibers of $k+p$.
+Expanding the smooth $g$ and using Parseval identifies the sum
+without absolute values with the mean of $eV_jg$. We can therefore
+symmetrize as above. Estimate~\eqref{lt:difference} and Gronwall's
+inequality give equality of the scalars, and the Fourier law gives
+equality of the continuous velocities.
+Since $s-1>1$, the algebra bound in $H^{s-1}$ gives
+\[
+ \|\mathcal Uv\cdot\nabla w\|_{H^{s-1}}
+      \le C_s\|v\|_{H^s}\|w\|_{H^s}.
+\]
+Consequently each Galerkin solution solves the unprojected equation
+with an $L^2$ residual bounded by $C_s n^{1-s}R^2$. By
+\eqref{lt:difference} the approximants converge in $C_tL^2$, with
+a limit depending Lipschitz continuously in this norm on the data
+measured in $L^2$ on the indicated bounded set.
+
+For top order convergence consider any convergent sequence of data
+in $H^s$ with its limit, or a singleton. Choose radii $R_1\ge1$,
+$R_{j+1}\ge4R_j$ so that the squared $H^s$ tails beyond $R_j$
+are at most $2^{-j}$ for the entire compact set. With a smooth
+nondecreasing cutoff $\chi$ equal to zero on $[0,1]$ and one on
+$[2,\infty)$ put $b(x)=1+\sum_j\chi(x/R_j)$.
+This is an admissible weight tending to infinity since only one
+summand can have nonzero derivative at each $x$. The initial weighted
+energies are bounded uniformly. Estimate \eqref{lt:energy} propagates
+that bound, so the squared $H^s$ tails beyond $r$ are bounded by
+$C/b(r)$. Together with convergence on finite sets of modes this
+gives convergence and continuous dependence in $C_tH^s$.
+The product estimate then passes the equation to the limit,
+gives the time derivative in $C_tH^{s-1}$ and proves its continuity
+in the data. Uniqueness follows by \eqref{lt:difference}.
+
+Restarting on successive intervals gives continuous dependence
+through each shorter regular time. For example, take a bound twice
+the maximum norm on a reference compact interval, and subdivide
+it into finitely many intervals shorter than the common duration.
+Continuity at each subdivision point gives an open neighbourhood
+of data for the next step. The lower rate in \eqref{lt:div} follows
+by restarting at $t$. The integrated version of \eqref{lt:energy}
+for $b=1$ passes to the limit since $A_\alpha$ is continuous in
+$H^s$. Thus a finite integral in \eqref{lt:div} would contradict
+the rate.
+
+For smooth data a solution of higher order coincides with one of
+lower order on their common interval, and cannot fail first by the
+same integral criterion. Differentiating the equation inductively,
+using that $\mathcal U$ maps $H^{m+1}$ continuously to $H^m$,
+gives arbitrary time regularity with values in every $H^m$.
+Sobolev embedding finishes the smooth assertions.
+\end{proof}
+
+\begin{proposition}\label{lt:conserve}
+Throughout the smooth lifespan the solution has a smooth
+area-preserving flow on every compact time interval. Its value
+distribution, in particular its mean and every scalar $L^p$ norm,
+is constant. The Hamiltonian is constant, and
+$\|\mathcal U\theta\|_2^2=\sum_{k\ne0}|k|^{2(\alpha-1)}
+|\widehat\theta(k)|^2$ is finite at each regular time.
+\end{proposition}
+\begin{proof}
+The smooth periodic velocity integrates to a flow with determinant
+one by $\operatorname{div}u=0$. Along it the scalar is constant.
+For $\psi=\Lambda^{\alpha-2}\theta$ with zero constant mode, the
+Hamiltonian derivative equals
+$-\langle\psi\,u\cdot\nabla\theta\rangle
+ =\langle\theta\,u\cdot\nabla\psi\rangle=0$ by self-adjointness
+and $u=J\nabla\psi$. The velocity formula is Parseval's identity.
+Appendix~\ref{ki:sec} gives an explicit failure of conservation for
+this last norm.
+\end{proof}
+
+\begin{remark}\label{lt:casimir}
+The scalar distribution in fact persists for a jointly $C^1$
+periodic scalar with continuous periodic velocity satisfying the
+equation and the Fourier law. For every periodic $C^1$ test $e$,
+Parseval applied componentwise gives
+\[
+ (2\pi)^{-2}\int_{\mathbb T^2}\nabla e\cdot u
+ =\sum_k i\widehat e(k)\, k\cdot\widehat u(-k)=0.
+\]
+The series is absolutely convergent by Cauchy--Schwarz. Taking
+$e=\Phi(\theta(t))$ with $\Phi\in C^1(\mathbb R)$ gives
+$\frac{d}{dt}\int\Phi(\theta)=0$ on the open interval by the
+chain rule. The integral is continuous at both time faces.
+Taking the sine and cosine at every real frequency identifies
+the characteristic function and hence the distribution of the
+scalar. All nonnegative real moments exist by compactness and
+are conserved.
+
+For a solution smooth before the last face the Hamiltonian also
+persists there. Put $a_k(t)=|\widehat{\theta(t)}(k)|^2$ and
+$w_k=\tfrac12|k|^{\alpha-2}$ for $k\ne0$, $w_0=0$.
+Each coefficient is continuous in time, and
+$\sum_k a_k(t)$ is constant on the closed interval by Parseval
+and the square moment identity. Since $0\le w_k\le1$, Fatou's
+lemma applied to $w_k a_k$ and to $(1-w_k)a_k$ bounds each
+terminal sum by its conserved value before the endpoint.
+The two bounds add to equality, so each is an equality.
+\end{remark}

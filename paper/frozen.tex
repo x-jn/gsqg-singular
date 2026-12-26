@@ -1,0 +1,961 @@
+% Original text and proofs for the singular range. Jianuo Xu, CC BY 4.0.
+% The strip variables follow Silvestre and Xu, as credited below.
+\section{The frozen strip in the singular range}\label{fs:sec}
+
+We study the linearization on a straight strip. This is an auxiliary
+problem on the line in the vertical variable. The construction of a
+solution on the torus requires additional estimates. We use the strip
+variables of Silvestre \cite{Silvestre} and the two parity components
+of Xu \cite[Section~2]{Xu}, in a weighted space. For $1<\alpha<2$ the
+kernel at horizontal frequency zero is positive and unbounded at the
+diagonal. Its large values give a gap on the orthogonal complement of
+the constants. A second change is that a \emph{finite} exterior shear
+stabilizes every frequency.
+
+\subsection{The profile and the quadratic forms}
+
+Write $q=\alpha-1\in(0,1)$ and $s=2-\alpha=1-q$. With phase
+$e^{-ix\kappa}$ for the Fourier transform, the kernel of
+$(\kappa^2-\partial_y^2)^{-s/2}$ is, for $\kappa\ge0$ and $v\ne0$,
+\begin{equation}\label{fs:kernels}
+\begin{split}
+G_\kappa(v)&=A_\alpha\int_0^\infty t^{-1-q/2}
+                 e^{-\kappa^2t-v^2/(4t)}\,dt,\qquad
+ A_\alpha=\frac{1}{2\sqrt{\pi}\,\Gamma(s/2)},\\
+G_0(v)&=d|v|^{-q},\qquad d=d_\alpha=2^q A_\alpha\Gamma(q/2).
+\end{split}
+\end{equation}
+The heat semigroup representation of the multiplier gives the first
+formula. The second follows by the change of variable $v^2/(4t)$.
+Equivalently $G_\kappa(v)$ is the horizontal transform of
+\[
+ G(x,v)=\frac{2^{\alpha-2}\Gamma(\alpha/2)}
+                   {\pi\Gamma(1-\alpha/2)}(x^2+v^2)^{-\alpha/2}.
+\]
+For $v\ne0$ the horizontal integral is absolutely convergent even at
+$\kappa=0$. The value on the diagonal plays no role in the integrals
+below. We keep the factor $d$, which satisfies
+$d\sim (2-\alpha)/2$ as $\alpha\uparrow2$.
+
+Let $I=E_+=[1-\varepsilon,1+\varepsilon]$,
+$E_-=-I$, $E=I\cup E_-$, $0<\varepsilon\le1/10$. Choose an even, nonnegative
+$\varphi\in C^\infty_c(\mathbb R)$ supported in $E$ and positive on
+its interior, with $\int_I\varphi^2=1$. Put
+\[
+ \phi=\varphi,\qquad\rho=\varphi^2,\qquad j(y)=\operatorname{sgn}(y),\qquad p=j\rho,
+ \qquad b(y)=\int_y^\infty p(z)\,dz.
+\]
+The velocity of the steady scalar $b$ is $(U,0)$ with
+$U=G_0*p$, an odd smooth function. Derivatives can be put on $p$.
+In particular
+\begin{equation}\label{fs:shear}
+ \beta_0=U'(0)=2qd\int_I y^{-1-q}\rho(y)\,dy>0.
+\end{equation}
+Add a frozen shear $(By,0)$, $B\ge0$, and write $U_B=U+By$.
+A graph displacement $f$ gives the first variation $pf$ of the
+scalar. Its vertical velocity at frequency $\kappa>0$ is
+$i\kappa G_\kappa*(pf)$. The transport equation linearized at $b$
+therefore gives
+\begin{equation}\label{fs:graph}
+ f_t=i\kappa\bigl(-U_B f+G_\kappa*(pf)\bigr)\qquad\text{on } E .
+\end{equation}
+This identity follows first on the interior by $b'=-p$ and then
+in the weighted space below. Negative frequencies are covered by
+complex conjugation. The frequency zero generator is zero.
+
+Use $d\nu=\rho\,dy$ on $I$, $\mathcal H=L^2(I,\nu;\mathbb C)$, with
+inner product antilinear in its first entry. Write $\mathbf 1$ for the
+unit constant, $\Pi$ for its orthogonal projection and
+$\Pi^\perp=1-\Pi$. Write $f=jP+Q$ with $P,Q$ extended evenly from $I$.
+Then $\|f\|_{L^2(E,\rho\,dy)}^2=2(\|P\|^2+\|Q\|^2)$. For
+$y,z\in I$ put $a=|y-z|$, $r=y+z$, and let $T_\kappa^\pm$ and
+$C_\kappa$ have kernels $G_\kappa^\pm(y,z)=G_\kappa(a)\pm G_\kappa(r)$
+and $G_\kappa(r)$, respectively, relative to $\nu$. Taking odd and
+even parts in \eqref{fs:graph} yields
+\begin{equation}\label{fs:operators}
+\begin{split}
+ D=D_{\kappa,B}&=U_B-T_\kappa^+,\qquad
+ K=K_{\kappa,B}=U_B-T_\kappa^-,\qquad D=K-2C_\kappa,\\
+ \mathcal A=\mathcal A_{\kappa,B}&=-i\kappa
+ \begin{pmatrix}0&K\\D&0\end{pmatrix},\qquad
+ \partial_t\binom{P}{Q}=\mathcal A\binom{P}{Q}.
+\end{split}
+\end{equation}
+Here $P,Q$ are graph components, with no division by $\varphi$ at
+the endpoints.
+
+We first choose a fixed $R>1$, then take a sufficiently large constant
+$N$ and finally a sufficiently small $\varepsilon$, in this order.
+The choices may depend on $\alpha$. In the form, threshold and rate
+estimates that explicitly retain $d$, the comparison constants and
+these choices can be taken uniformly for $q_0\le q<1$ with any fixed
+$q_0>0$. A subscript $\alpha,\rho$ allows dependence on the exponent
+and profile. The symbol $\asymp$ denotes two inequalities with positive
+multiplicative constants. Put
+\[
+ \omega=B+d\min\{\kappa^2,1\},\qquad
+ \Gamma_{\kappa,B}(y)=By+\int_I (G_0^--G_\kappa^-)(y,z)\,d\nu(z).
+\]
+
+\begin{lemma}[Coercivity and monotonicity]\label{fs:forms}
+The operators $D,K$ are bounded and self-adjoint, continuous in
+$(\kappa,B)$ up to $\kappa=0$ and real analytic for $\kappa>0$.
+Each increases strictly in quadratic forms in either parameter.
+For all $\kappa,B\ge0$,
+\begin{align}
+ &\|D\|+\|K\|+\|U_B\|_{L^\infty(I)}
+       \le C_{\alpha,\rho}(1+B),\qquad
+   \|C_\kappa\|\le d,\qquad U_B\ge Nd+\tfrac34 B\quad\text{on } I,
+       \label{fs:bounds}\\
+ &K\ge Nd\Pi^\perp+\tfrac34 B,\quad K\ge c\omega,\qquad
+   D\ge Nd\Pi^\perp+\tfrac34B-2d .
+       \label{fs:gap}
+\end{align}
+For $\kappa\ge R$, $D,K\ge 2d+\tfrac34 B$. For $0\le\kappa\le R$,
+$G_\kappa^-\ge Nd$ off the diagonal and
+$\Gamma_{\kappa,B}\asymp\omega$ pointwise. For $0<\kappa\le R$ the
+kernels, relative to $\nu$, of the operator derivatives satisfy
+\begin{equation}\label{fs:derivatives}
+  (\partial_\kappa D)(y,z)\asymp d\kappa^{q-1},
+  \qquad (\partial_\kappa K)(y,z)\asymp d\kappa .
+\end{equation}
+For all $\kappa>0$ both derivative norms are at most
+$C d\kappa^{q-1}$ and $\partial_\kappa D,\partial_\kappa K\ge0$
+in quadratic forms. Moreover
+\begin{equation}\label{fs:Alip}
+ \|\partial_\kappa\mathcal A\|\le C_{\alpha,\rho}(1+B),
+ \qquad \|\partial_B\mathcal A\|\le5\kappa/4 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Schur's test applies by $G_\kappa\le G_0$ and $q<1$.
+Since $r\ge3/2$, $C_\kappa$ has kernel bounded by $d$.
+If $F$ is the even or odd extension of $\rho g$ from $I$ by reflection
+and then zero, it belongs to $L^1\cap L^2$ for $g\in\mathcal H$.
+Plancherel and the heat representation give
+\[
+ \langle g,T_\kappa^\pm g\rangle
+ =\frac{1}{4\pi}\int_{\mathbb R}
+          (\kappa^2+\zeta^2)^{-s/2}|\widehat F(\zeta)|^2\,d\zeta .
+\]
+At $\kappa=0$ the integrand is locally integrable since $s<1$.
+This proves strict form monotonicity and the derivative signs.
+For $\kappa\ge1$ the multiplier and its logarithmic derivative
+$\kappa\partial_\kappa$ applied to it are bounded in magnitude by
+$\kappa^{-s}$. Since $\|F\|_2^2\le2\|\rho\|_\infty\|g\|^2$,
+\begin{equation}\label{fs:highkernel}
+ \|T_\kappa^\pm\|+\kappa\|\partial_\kappa T_\kappa^\pm\|
+ \le C_\rho\kappa^{-s}.
+\end{equation}
+This proves \eqref{fs:Alip} at high frequencies. For $\kappa\le1$
+it follows from the global derivative bound below.
+For analyticity around $\kappa>0$, take a complex disc on which
+$\operatorname{Re}(\kappa^2)>0$. Schur's test with the same majorant
+and differentiation of the heat integral on a smaller disc give
+operator analyticity. Moreover
+\[
+ -\partial_\kappa G_\kappa(v)=
+ 2A_\alpha\kappa^{q-1}\int_0^\infty
+         t^{-q/2}e^{-t-\kappa^2v^2/(4t)}\,dt .
+\]
+This gives the global derivative norm bounds, continuity at zero by
+integration, and both bounds on $\partial_\kappa D$ for $\kappa\le R$.
+The derivative of $K$ has kernel
+\[
+ 2\kappa A_\alpha\int_0^\infty t^{-q/2}e^{-\kappa^2t}
+                 (e^{-a^2/(4t)}-e^{-r^2/(4t)})\,dt.
+\]
+The difference in parentheses is bounded by $C\min(1,t^{-1})$,
+and is bounded below by a positive constant on $[1,2]$.
+This proves \eqref{fs:derivatives} and gives
+$\Gamma_{\kappa,B}\asymp\omega$ by integration for $\kappa\le R$.
+The constants here are uniform for $q_0\le q<1$ since
+$A_\alpha/d=2^{-q}/\Gamma(q/2)$.
+
+We specify the choices of $R,N,\varepsilon$. The difference
+$G_0^--G_R^-$ is given by
+\[
+ A_\alpha\int_0^\infty t^{-1-q/2}(1-e^{-R^2t})
+                   (e^{-a^2/(4t)}-e^{-r^2/(4t)})\,dt .
+\]
+On $[R^{-2},2R^{-2}]$, if $2\varepsilon\le 1/R$ and $R$ is large,
+this contributes at least $c dR^q$. Fix $R$ so this exceeds $4d$.
+For any prescribed large $N$, further reduce $\varepsilon$ so that
+$G_R(a)-G_R(r)\ge Nd$. Indeed
+$G_0(a)-G_R(a)\le C dR^q$ by the derivative bound, whereas
+$G_0(a)\ge d(2\varepsilon)^{-q}$. This also gives $G_\kappa^-\ge Nd$
+for $\kappa\le R$, and $U=T_0^-\mathbf 1\ge Nd$ on $I$.
+
+Finally $K\mathbf 1=\Gamma_{\kappa,B}$ and
+\begin{equation}\label{fs:graph-form}
+ \langle g,Kg\rangle=
+ \frac12\int_{I^2}G_\kappa^-(y,z)|g(y)-g(z)|^2\,d\nu(y)d\nu(z)
+ +\int_I\Gamma_{\kappa,B}|g|^2\,d\nu .
+\end{equation}
+Expansion is justified by Schur's test. The first term at $\kappa=0$
+dominates $Nd\|\Pi^\perp g\|^2$, and $G_\kappa^-\ge0$ always.
+Monotonicity, the lower bounds for $\Gamma_{\kappa,B}$ up to $R$,
+and $\Gamma_{R,B}\ge4d+3B/4$ prove all the assertions.
+\end{proof}
+
+\subsection{The band and its cutoff by shear}
+
+\begin{theorem}[One possible negative direction]\label{fs:band}
+Let $m(\kappa,B)=\inf\operatorname{spec}D_{\kappa,B}$.
+There is a $B_*\asymp d$ with $m(0,B_*)=0$. For $0\le B<B_*$
+there is a unique $\kappa_c(B)\in(0,R)$ with $m(\kappa_c(B),B)=0$.
+Put $\kappa_c(B)=0$ for $B\ge B_*$, and $\kappa_0=\kappa_c(0)$.
+For $\kappa>0$ the form $\operatorname{diag}(D,K)$ has exactly one
+negative direction if $\kappa<\kappa_c(B)$ and is positive definite
+if $\kappa>\kappa_c(B)$. At a positive threshold its kernel has
+dimension one and its negative index is zero. On $[0,B_*)$ the
+threshold is real analytic and strictly decreasing. In this range
+\begin{align}
+ \kappa_c(B)^q&\asymp (B_*-B)/d,\qquad
+  -\kappa_c'(B)\asymp \kappa_c(B)^{1-q}/d,
+                  \label{fs:curve}\\
+ |m(\kappa,B)|&\asymp d\,|\kappa^q-\kappa_c(B)^q|
+                    \qquad(0\le\kappa\le R).
+                   \label{fs:m}
+\end{align}
+In particular $\kappa_0\asymp1$. For all $B\ge0$ and $0<\delta\le1$,
+\begin{equation}\label{fs:high}
+ \kappa\ge\kappa_0+\delta
+ \quad\Longrightarrow\quad D,K\ge c(d\delta+B).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+On $\mathbf 1^\perp$ the form of $D$ is bounded below by
+$(N-2)d+3B/4$. Its spectral projection strictly below this bound
+has rank at most one, since a two-dimensional subspace contains a
+nonzero vector orthogonal to $\mathbf 1$. On
+$[0,R]\times[0,4d]$ the trial function $\mathbf 1$ gives
+$m\le\int_I\Gamma_{\kappa,B}\,d\nu\le C_R d$,
+with $C_R$ independent of $N$. Taking $N$ large fixes an isolated
+simple lowest eigenvalue on this rectangle. Its unit eigenfunction
+$v$ can be taken nonnegative, since replacing a real minimizer by
+its absolute value cannot increase the form of $D$.
+By \eqref{fs:gap}, $\|\Pi^\perp v\|^2\le(C_R+2)/N$, hence
+$\langle\mathbf 1,v\rangle\ge1/2$.
+
+For $\kappa>0$ the eigenvalue and this normalized eigenvector are
+real analytic locally. Indeed the resolvent on a small surrounding
+circle has a norm convergent Neumann expansion in the change of
+operator. Integrating the resolvent around the circle gives a
+rank-one projection, and normalizing the projection of the original
+eigenvector fixes the sign. Differentiating the Rayleigh quotient
+and using \eqref{fs:derivatives} gives
+\[
+ \tfrac34\le \partial_B m=\int_I yv^2\,d\nu\le\tfrac54,
+ \qquad
+ \partial_\kappa m=\langle v,(\partial_\kappa D)v\rangle
+                     \asymp d\kappa^{q-1}.
+\]
+The $B$ bounds also hold at $\kappa=0$. We have
+$-2d\le m(0,0)\le-2\langle\mathbf 1,C_0\mathbf 1\rangle\le-cd$,
+$m(0,4d)\ge d$ and $m(R,B)\ge 2d$. Monotonicity, continuity and
+the implicit function theorem prove the existence and simplicity
+assertions, including strict positivity beyond the rectangle.
+Integration of the derivative bounds proves \eqref{fs:curve} and
+\eqref{fs:m}. For \eqref{fs:high} use \eqref{fs:m} at $B=0$ up to
+$R$, the bound for $\kappa\ge R$ thereafter, and add $By$.
+\end{proof}
+
+\subsection{A regularity observation}
+
+For later use we record how to work with the singular diagonal
+without taking a whole derivative of the kernel.
+\begin{lemma}\label{fs:gain}
+Fix the exponent and profile. The maps $T_\kappa^\pm$ are uniformly
+bounded on $C^l(I)$ for every integer $l\ge0$. After inserting
+smooth multipliers bounded in every $C^l$, a product of $n$ such
+maps sends $\mathcal H$ boundedly into $C^l(I)$, uniformly in
+the nonnegative frequencies, whenever $ns>l+1/2$.
+The same holds for matrices of these maps and for $f\mapsto
+G_\kappa*(pf)$ on $E$ with its weighted space.
+\end{lemma}
+\begin{proof}
+One may transfer every derivative to the even or odd extension of
+$\rho g$, which is $C^l$ and compactly supported for $g\in C^l(I)$
+by flatness at the endpoints. Local integrability of $G_0$ proves
+the first assertion. For the second, the initial extension has
+$L^2$ norm at most $(2\|\rho\|_\infty)^{1/2}\|g\|_{\mathcal H}$.
+For compactly supported input $F\in H^u(\mathbb R)$ with support
+in a fixed compact interval, $u\ge0$, convolution by $G_\kappa$
+gains $s$ derivatives locally in $L^2$. Indeed for $|\zeta|\ge1$
+the multiplier is at most $|\zeta|^{-s}$. For $|\zeta|<1$ the
+inverse transform and all its derivatives are bounded by
+$C_s\|F\|_{L^1}$, since $|\zeta|^{-s}$ is integrable there.
+Multiply by a smooth cutoff before taking the local Sobolev norm.
+For the next step, the reflected zero extension of $\rho$ times the
+output is obtained by smooth multiplication and reflection, which
+preserve $H^{u+s}$. Multipliers on $I$ need only a bounded smooth
+extension up to the finite orders in use, obtainable by a finite
+Taylor extension at each endpoint. Iteration and one-dimensional
+Sobolev embedding give the result.
+\end{proof}
+
+\subsection{The growing mode and its size}
+
+\begin{theorem}[The real pair]\label{fs:mode}
+For $B\ge0$ and $0<\kappa<\kappa_c(B)$ put $M=-m(\kappa,B)$.
+The only spectrum of $\mathcal A$ off the imaginary axis consists
+of two algebraically simple eigenvalues $\pm\sigma=\pm\kappa\tau$
+with $\tau>0$. Their eigenvectors can be chosen as
+$n_\pm=(\xi,\pm i\tau\eta)$ with real functions satisfying
+\begin{equation}\label{fs:normalization}
+ K\eta=\xi,\qquad D\xi=-\tau^2\eta,\qquad
+ \langle\xi,\eta\rangle=1,\qquad
+ \langle\mathbf 1,\xi\rangle>0 .
+\end{equation}
+With this normalization the pair is unique,
+$\xi\asymp\sqrt\omega$ and $\eta\asymp1/\sqrt\omega$ pointwise.
+For a fixed exponent and profile,
+$\|\xi\|_{C^l}\le C_{l,\alpha,\rho}\sqrt\omega$ and
+$\|\eta\|_{C^l}\le C_{l,\alpha,\rho}/\sqrt\omega$ for all $l$.
+The rates satisfy
+\begin{equation}\label{fs:rate}
+ \tau^2\asymp \omega M,\qquad
+ \sigma^2\asymp\kappa^2(B+d\kappa^2)d(\kappa_c(B)^q-\kappa^q).
+\end{equation}
+The functions $\tau^2,\xi,\eta$ are real analytic in the open
+unstable region, with vector values in $\mathcal H$. For
+$\partial=\partial_B,\partial_\kappa$ one has
+\begin{equation}\label{fs:Hellmann}
+ \partial(\tau^2)=\tau^2\langle\eta,(\partial K)\eta\rangle
+                       -\langle\xi,(\partial D)\xi\rangle .
+\end{equation}
+Consequently
+\begin{align}
+ cM-C\omega&\le \partial_B(\tau^2)\le CM-c\omega,\label{fs:B}\\
+ c d\kappa M-Cd\kappa^{q-1}\omega
+      &\le\partial_\kappa(\tau^2)
+                 \le C d\kappa M-cd\kappa^{q-1}\omega .
+                      \label{fs:k}
+\end{align}
+In particular, at $B=0$ the maximal growth rate over all frequencies
+is comparable to $d$, hence vanishes linearly as $\alpha\uparrow2$
+for the uniformly thin profiles above.
+\end{theorem}
+
+\begin{proof}
+Set $H=K^{1/2}DK^{1/2}$. Since $K\ge c\omega>0$,
+$H$ has a negative direction, and on the codimension-one space
+$K^{1/2}g\perp\mathbf 1$ it is bounded below in forms by
+$c(N-2)d\omega$. Thus it has exactly one simple negative eigenvalue
+$-\tau^2$ and its remaining spectrum is positive. In the variables
+$(K^{-1/2}P,K^{1/2}Q)$ the generator is
+$-i\kappa\left(\begin{smallmatrix}0&1\\H&0\end{smallmatrix}\right)$.
+Squaring or applying the spectral theorem shows that the spectrum
+is given by $-\zeta^2/\kappa^2\in\operatorname{spec}H$. On the
+negative eigenspace the resulting two by two matrix has two distinct
+real eigenvalues. For a real unit negative eigenvector $w$ take
+$\xi=K^{1/2}w$ and $\eta=K^{-1/2}w$. The sign in
+\eqref{fs:normalization} is available by positivity of $D$ on
+$\mathbf 1^\perp$. This also proves uniqueness. If $D\ge0$ the
+same transformation gives purely imaginary spectrum, including
+zero at threshold.
+
+To estimate $\tau$ use
+\[
+ -\tau^2=\inf_{g\ne0}
+       \frac{\langle g,Dg\rangle}{\langle g,K^{-1}g\rangle}.
+\]
+Testing with the lowest eigenfunction of $D$ gives
+$\tau^2\ge c\omega M$. For the reverse inequality put
+$D_1=\Pi^\perp D|_{\mathbf 1^\perp}$ and
+$u=\Pi^\perp D\mathbf 1$. Here $\|u\|\le C_Rd$ by
+$D\mathbf 1=\Gamma_{\kappa,B}-2C_\kappa\mathbf 1$ and $B\le4d$.
+The vector $e=\mathbf 1-D_1^{-1}u$ has norm at most $2$ and
+$De$ is constant. Writing $g=\langle\mathbf 1,g\rangle e+g_1$
+with $g_1\perp\mathbf 1$ gives
+\[
+ \langle g,Dg\rangle\ge -4M|\langle\mathbf 1,g\rangle|^2,\qquad
+ |\langle\mathbf 1,g\rangle|^2\le
+ \langle\mathbf 1,K\mathbf 1\rangle\,\langle g,K^{-1}g\rangle
+ \le C_R\omega\,\langle g,K^{-1}g\rangle .
+\]
+This proves \eqref{fs:rate} by \eqref{fs:m}.
+
+For pointwise estimates first observe that the functions are smooth.
+In the equations
+\[
+ \begin{pmatrix}U_B&\tau^2\\-1&U_B\end{pmatrix}
+ \binom{\xi}{\eta}=\binom{T_\kappa^+\xi}{T_\kappa^-\eta}
+\]
+the determinant $U_B^2+\tau^2$ is strictly positive. Lemma
+\ref{fs:gain} applies by iteration for each fixed $(\kappa,B)$.
+For uniform estimates use the pointwise identity
+\[
+ (Kg)(y)=\Gamma_{\kappa,B}(y)g(y)+
+       \int_I G_\kappa^-(y,z)\bigl(g(y)-g(z)\bigr)\,d\nu(z).
+\]
+At a positive maximum of a real $g$ the integral is at least
+$Nd(g(y)-\int_I g\,d\nu)$, and at a negative minimum the reverse
+inequality holds. At an extremum of largest absolute value in
+$K\eta=\xi$ this gives
+$\|\eta\|_\infty\le C\|\xi\|_\infty/\omega$.
+Thus $\|K\xi\|_\infty=\|2C_\kappa\xi-\tau^2\eta\|_\infty
+\le C_R d\|\xi\|_\infty$ by \eqref{fs:rate} and $M\le2d$.
+At the maximum and minimum of $\xi$, using the bound on
+$\Gamma_{\kappa,B}$ regardless of the sign of the extremum, we get
+\begin{equation}\label{fs:osc}
+ \|\xi-\langle\mathbf 1,\xi\rangle\|_\infty
+             \le (C_R/N)\|\xi\|_\infty,\qquad
+ \|\eta-\langle\mathbf 1,\eta\rangle\|_\infty
+             \le (C_R/(Nd))\|\xi\|_\infty .
+\end{equation}
+Choose $N$ large. Then $\xi\ge\frac12\|\xi\|_\infty$.
+At the minimum of $\eta$ the integral in $K\eta$ is nonpositive,
+so $\eta\ge c\|\xi\|_\infty/\omega$. The claimed sizes follow from
+$\langle\xi,\eta\rangle=1$. In the smoothness argument, rescaling
+the unknowns to $\xi/\sqrt\omega$ and $\sqrt\omega\,\eta$ replaces
+the off-diagonal entries by $\tau^2/\omega$ and $-\omega$. These
+are uniformly bounded, and the determinant remains the same.
+Lemma \ref{fs:gain} now gives the uniform derivative bounds.
+
+The local square root and its inverse are analytic by binomial
+series about a scalar multiple of the identity, using
+$0<c\omega\le K\le C_{\alpha,\rho}(1+B)$. The spectral projection
+argument from Theorem~\ref{fs:band} thus applies to $H$.
+Differentiating $\langle\xi,(D+\tau^2 K^{-1})\xi\rangle=0$
+gives \eqref{fs:Hellmann}, since $(D+\tau^2 K^{-1})\xi=0$.
+Use the pointwise bounds, $\partial_BD=\partial_BK=y$ and
+\eqref{fs:derivatives} to obtain \eqref{fs:B} and \eqref{fs:k}.
+At $B=0$, \eqref{fs:rate} gives an upper bound $Cd$ on $\sigma$
+and a lower bound $cd$ at $\kappa=\kappa_0/2$.
+\end{proof}
+
+\subsection{Projections, long waves and the threshold}
+
+In the remainder of this section the constants may depend on the
+fixed exponent and profile. For $X=(P,Q)$, $Y=(P',Q')$ let
+\[
+ \mathcal E(X)=\langle P,DP\rangle+\langle Q,KQ\rangle,\qquad
+ [X,Y]=\langle P,Q'\rangle+\langle Q,P'\rangle,\qquad
+ S(t)=\exp(t\mathcal A).
+\]
+\begin{proposition}[Frozen evolution]\label{fs:group}
+The group $S$ preserves both forms. In the unstable band put
+\begin{equation}\label{fs:projection}
+ c_\pm(X)=\tfrac12\bigl(\langle\eta,P\rangle
+                 \mp i\tau^{-1}\langle\xi,Q\rangle\bigr),
+ \qquad P_\pm X=c_\pm(X)n_\pm,\qquad P_0=1-P_+-P_-.
+\end{equation}
+These are complementary spectral projections. The energy satisfies
+\begin{equation}\label{fs:energy}
+ \mathcal E(X)=\mathcal E(P_0X)
+       -4\tau^2\operatorname{Re}(\overline{c_+(X)}c_-(X)),
+ \qquad
+ \mathcal E(P_0X)\asymp (1+B)\|P_0X\|^2 .
+\end{equation}
+In particular $\mathcal E\ge0$ on $[n_-,X]=0$ and on $[n_+,X]=0$.
+Uniformly throughout that band,
+\begin{align}
+ &\|P_0\|+\|P_++P_-\|+\|S(t)P_0\|\le C,\qquad
+ \|P_\pm\|\asymp\sqrt{M/\omega}+\sqrt{\omega/M}, \label{fs:projection-size}\\
+ &\|S(t)\|\le C e^{\sigma|t|}
+       \left(1+\min\{\kappa(M+\omega)|t|,
+                     \sqrt{M/\omega}+\sqrt{\omega/M}\}\right).
+                 \label{fs:growing}
+\end{align}
+For $0\le B\le B_1$ with $B_1>0$ sufficiently small,
+$0<\kappa\le\kappa_0/2$, and $F=(F^1,F^2)$, one has
+\begin{align}
+ \sigma&\asymp\kappa\sqrt{B+\kappa^2},\qquad
+ \|P_\pm F\|\le C\bigl((B+\kappa^2)^{-1/2}\|F^1\|+\|F^2\|\bigr),
+                    \label{fs:long}\\
+ \kappa\|S(t)\|&\le C e^{\sigma|t|}
+                    (\kappa+\min\{1,\kappa^2|t|\}). \label{fs:long-group}
+\end{align}
+In the stable region $\kappa>0$, $m\ge0$, for all $B\ge0$,
+\begin{equation}\label{fs:stable}
+ \|S(t)\|\le C\left(1+\min\{\kappa(1+B)|t|,\sqrt{(1+B)/m}\}\right),
+\end{equation}
+where the second entry is $+\infty$ at $m=0$.
+\end{proposition}
+
+\begin{proof}
+Differentiating the two forms and using self-adjointness gives
+conservation. In the unstable case $c_\pm=\pm[n_\mp,X]/(2i\tau)$.
+The two by two system in the proof of Theorem~\ref{fs:mode}
+shows that the sum projection is
+\[
+ (P_++P_-)X=(\langle\eta,P\rangle\xi,\langle\xi,Q\rangle\eta),
+\]
+with the remaining spectral subspace given by
+$\langle\eta,P\rangle=\langle\xi,Q\rangle=0$.
+For $P$ satisfying this orthogonality, \eqref{fs:osc} gives
+$|\langle\mathbf 1,P\rangle|\le C_R\omega\|\Pi^\perp P\|/(Nd)$.
+Likewise $|\langle\mathbf 1,Q\rangle|\le C_R\|\Pi^\perp Q\|/N$.
+As $\omega\le5d$, \eqref{fs:gap} gives coercivity on this
+subspace. The two eigenvectors are null for the energy, orthogonal
+in its sesquilinear form to that subspace, and have mutual pairing
+$-2\tau^2$. This proves \eqref{fs:energy}. Boundedness of the
+sum projection follows from $\|\xi\|\|\eta\|\le C$.
+Conservation gives the bound for $S(t)P_0$. The rank-one norm is
+\[
+ \|P_\pm\|=\frac{\|\xi\|^2+\tau^2\|\eta\|^2}{2\tau},
+\]
+and the two real branches evolve by
+$\cosh(\sigma t)(P_++P_-)+\sinh(\sigma t)(P_+-P_-)$.
+Use $|\sinh z|\le \min(1,|z|)e^{|z|}$ for real $z$ to obtain
+\eqref{fs:growing}. Take $B_1$ so $\kappa_c(B_1)>3\kappa_0/4$.
+In \eqref{fs:long} one has $M\asymp1$, $\omega\asymp B+\kappa^2$
+and $\tau^2\asymp\omega$. Substitution into
+\eqref{fs:projection} and \eqref{fs:growing} gives the long-wave
+estimates.
+
+In the stable region $K\asymp1+B$ in forms. For $B\le B_1$ this
+uses $\kappa\ge\kappa_c(B_1)$, and for $B>B_1$ it uses $K\ge3B/4$.
+Hence $H\ge c m(1+B)$ and $\|H\|\le C(1+B)^2$.
+In the variables of Theorem~\ref{fs:mode}, the evolution has
+diagonal entries $\cos(\kappa t\sqrt H)$ and off-diagonal entries
+$-i\sin(\kappa t\sqrt H)/\sqrt H$ and $-i\sqrt H\sin(\kappa t\sqrt H)$,
+with the continuous value at zero. Conjugating back, the diagonal
+and lower-left blocks are bounded by $C$ and the upper-right block
+by $C(1+B)\min(\kappa |t|,1/\sqrt{m(1+B)})$. This proves
+\eqref{fs:stable}.
+\end{proof}
+
+\begin{corollary}[Two slow frequencies and the selected wave]\label{fs:wave}
+There exist $\kappa_1>0$, $\kappa_2\in[3\kappa_0/4,\kappa_0)$
+and $B_1>0$, reducing $B_1$ from Proposition~\ref{fs:group}
+if necessary, with $\kappa_1<\kappa_2<\kappa_c(B_1)$.
+For $0\le B\le B_1$,
+\[
+ \partial_B(\tau^2)\ge c\quad(0<\kappa\le\kappa_1),\qquad
+ -\partial_B(\tau^2),\ -\partial_\kappa(\tau^2)\asymp1
+      \quad(\kappa_2\le\kappa<\kappa_c(B)).
+\]
+On the latter interval $\tau^2\asymp\kappa_c(B)-\kappa$.
+Extend $\sigma$ by zero to the stable region. For all $\kappa>0$
+and $B\ge0$,
+\begin{equation}\label{fs:variation}
+ \begin{split}
+ |\sigma(\kappa,B)^2-\sigma(\kappa,0)^2|&\le C B\kappa^2,\\
+ \sigma(\kappa,B)&\le \sigma(\kappa,0)+C\min\{B,\kappa\sqrt B\}.
+ \end{split}
+\end{equation}
+For all sufficiently small $\mu>0$ there are exactly two solutions
+of $\tau(\kappa,0)=\mu$. The smaller is comparable to $\mu$.
+The larger is the unique solution $\lambda_f$ in
+$[\kappa_2,\kappa_0)$ and satisfies
+\begin{equation}\label{fs:lambda}
+ \lambda_f=\kappa_0-c_\sharp^{-1}\mu^2+O(\mu^4),\qquad
+ c_\sharp=-\partial_\kappa(\tau^2)(\kappa_0-,0)>0,\qquad
+ h=\sigma(\lambda_f,0)=\lambda_f\mu .
+\end{equation}
+The two-dimensional spectral subspace for the real pair extends
+real analytically across $(\kappa_0,0)$ as a single projection.
+At each positive threshold close to this point the restriction of
+$\mathcal A$ is a single Jordan block of size two at zero.
+\end{corollary}
+
+\begin{proof}
+For small $\kappa,B$, $M\asymp1$ while $\omega$ is small.
+For $\kappa$ close to $\kappa_0$ and $B$ small in the band these
+roles are reversed. Thus \eqref{fs:B} and \eqref{fs:k} give the
+derivative bounds. Moreover for $B=0$ and small $\kappa$,
+$\partial_\kappa(\tau^2)\ge c\kappa-C\kappa^{1+q}\ge c'\kappa$.
+This proves strict increase at the low end. The positive minimum
+on the intervening compact subinterval and \eqref{fs:rate} show
+that exactly two roots exist for small $\mu$. To see
+\eqref{fs:variation}, integrate \eqref{fs:B} up to the first
+stabilizing shear. Continuity of the extended rate follows from
+\eqref{fs:rate}. Taking square roots gives one of the two upper
+bounds. For $\kappa\le\kappa_2$ divide the first bound by
+$\sigma(\kappa,0)\ge c\kappa^2$. For $\kappa\ge\kappa_2$ there is
+no increase at $B\le B_1$, and larger $B$ is handled by boundedness
+of $\sigma$.
+
+At $(\kappa_0,0)$ the lowest eigenvalue of $H$ is zero and simple,
+with the rest separated from zero by the argument of
+Theorem~\ref{fs:mode}. Its negative gives a real analytic signed
+continuation of $\tau^2$. Taylor expansion gives \eqref{fs:lambda}.
+The rank-one spectral projection of $H$ acting on both transformed
+coordinates, conjugated back by the change of variables in that
+theorem, gives the desired projection. In these coordinates the
+matrix on its range is
+$-i\kappa\left(\begin{smallmatrix}0&1\\-\tau^2&0\end{smallmatrix}\right)$,
+including at threshold, proving the last assertion.
+\end{proof}
+
+For $\kappa=\lambda_f$, $B=0$, let
+\begin{equation}\label{fs:graph-mode}
+ f_+=j\xi+i\mu\eta,\qquad e_+=f_+/\|f_+\|_{C^0(E)} .
+\end{equation}
+This eigenfunction is uniformly bounded in every $C^l(E)$, satisfies
+$e_+(-y)=-\overline{e_+(y)}$ and has real part bounded below by a
+positive constant on $I$. Its potential at the origin satisfies
+\begin{equation}\label{fs:sign}
+ (G_{\lambda_f}*(p e_+))(0)
+ =\frac{2}{\|f_+\|_{C^0(E)}}\int_I G_{\lambda_f}(y)\xi(y)\,d\nu(y)
+ \asymp1 .
+\end{equation}
+Indeed $\omega\asymp1$ here, and the kernel is positive and
+bounded above and below on this compact frequency and distance range.
+
+\begin{proposition}[Real resolvents]\label{fs:res}
+Let $\zeta\in\mathbb R$. In the unstable band,
+$\zeta\ne\pm\sigma$,
+\[
+ \|(\zeta-\mathcal A)^{-1}P_0\|
+             \le C(\zeta^2+\kappa^2)^{-1/2}.
+\]
+For all $B\ge0$, $0<\delta\le1$ and $\kappa\ge\kappa_0+\delta$,
+\begin{equation}\label{fs:res-high}
+ \|(\zeta-\mathcal A)^{-1}\|\le
+ C\delta^{-1/2}\bigl(\zeta^2+\delta\kappa^2(1+B)^2\bigr)^{-1/2}.
+\end{equation}
+With $B=0$, $h$ and $\lambda_f$ from \eqref{fs:lambda} and
+$\kappa=|k|\lambda_f$, the following estimates hold both in the
+energy space and for the graph operator on $C^l(E)$,
+for every integer $l\ge0$:
+\begin{equation}\label{fs:res-wave}
+ \|(nh-\mathcal A)^{-1}\|
+ \le
+ \begin{cases}
+ C_l/(nh+|k|), & |k|\ge2,\ n\ge1,\\
+ C_l(1+nh)/(nh)^2\le C'_l/(n\mu^2),& |k|=1,\ n\ge2.
+ \end{cases}
+\end{equation}
+The graph norm estimates apply separately to either sign of $k$.
+\end{proposition}
+
+\begin{proof}
+On the range of $P_0$ conservation and \eqref{fs:energy} make the
+generator skew-adjoint for an equivalent norm. There
+$\|\mathcal A X\|=\kappa\|(DP,KQ)\|\ge c\kappa\|X\|$ by
+Cauchy--Schwarz and \eqref{fs:energy}. The spectral theorem gives
+the first claim, using boundedness of $P_0$. In the high-frequency
+case the energy is between $c\delta(1+B)\|X\|^2$ and
+$C(1+B)\|X\|^2$, while $H\ge c\delta(1+B)^2$.
+This proves \eqref{fs:res-high} in the same way.
+For $|k|\ge2$ we have $\kappa\ge3\kappa_0/2$. For $|k|=1$ the
+sum projection is bounded and $\mathcal A^2=h^2$ on its range.
+There the inverse is $(nh+\mathcal A)/((nh)^2-h^2)$.
+These facts prove \eqref{fs:res-wave} in the energy space.
+
+On graph functions write $(\zeta-\mathcal A)f=F$ as
+\[
+ f=\mathcal M f+g,\qquad
+ \mathcal M f=\frac{i\kappa}{\zeta+i\kappa U_B}\,G_\kappa*(pf),
+ \qquad g=\frac{F}{\zeta+i\kappa U_B}.
+\]
+For $\zeta$ real, the reciprocal multiplier and its derivatives
+through order $l$ are bounded by $C_l/(|\zeta|+\kappa(1+B))$,
+since $|U_B|\ge c(1+B)$ on $E$ and its derivatives are
+$O_l(1+B)$. Hence $\mathcal M$ is uniformly bounded in $C^l$ and
+$\mathcal M^a$ maps the weighted space to $C^l$ for $as>l+1/2$
+by Lemma~\ref{fs:gain}. The identity
+$f=\sum_{j=0}^{a-1}\mathcal M^j g+\mathcal M^a f$ yields the
+claimed bounds, existence and uniqueness in $C^l$.
+\end{proof}
+
+\subsection{Exact linear growth on the square torus}
+
+For a vertical period $\mathsf L>10$, define
+\begin{equation}\label{fs:periodic}
+ U^{\mathsf L}(Y)=\sum_{a\in\mathbb Z} U(Y+a\mathsf L),\qquad
+ G_\kappa^{\mathsf L}(v)=\sum_{a\in\mathbb Z}
+ G_\kappa(v+a\mathsf L)\quad(\kappa>0).
+\end{equation}
+The zero-frequency formula periodizes the \emph{velocity} $U$.
+The series of the unsubtracted kernels $G_0$ would diverge.
+Use these two functions in \eqref{fs:operators} at $B=0$ to define
+$D^{\mathsf L},K^{\mathsf L},\mathcal A^{\mathsf L}$.
+We use periodic extension across the seam.
+Write $b^{\mathsf L}$ for $b$ repeated with period $\mathsf L$,
+and likewise for functions supported on $E$.
+
+\begin{theorem}[A periodic shear with a prescribed slow mode]\label{fs:torus}
+Fix the exponent and profile. For every sufficiently large integer
+$n$ and every sufficiently small $\mu>0$, independently of $n$,
+there is a frequency $\lambda=\lambda_f(n,\mu)$ such that
+\begin{equation}\label{fs:period-choice}
+ \lambda=\kappa_0-c_\sharp^{-1}\mu^2+
+          O(\mu^4+n^{-1-\alpha}),\qquad
+ \delta=\lambda/n,\qquad \mathsf L=2\pi/\delta,\qquad h=\mu\lambda.
+\end{equation}
+At $\kappa=\lambda$, $\mathcal A^{\mathsf L}$ has a simple growing
+eigenvalue $h$ with a graph $e_+^{\mathsf L}$ of supremum norm one.
+It satisfies
+\begin{equation}\label{fs:period-graph}
+ \begin{gathered}
+ e_+^{\mathsf L}(-y)=-\overline{e_+^{\mathsf L}(y)},\qquad
+ \operatorname{Re}e_+^{\mathsf L}\ge c\quad\text{on } I,\qquad
+ \|\operatorname{Re}e_+^{\mathsf L}\|_{C^l(E)}
+ +\mu^{-1}\|\operatorname{Im}e_+^{\mathsf L}\|_{C^l(E)}\le C_l,\\
+ \Psi(0)\asymp1,\qquad
+ \Psi(Y)=\int_E G_\lambda^{\mathsf L}(Y-z)p(z)e_+^{\mathsf L}(z)\,dz .
+ \end{gathered}
+\end{equation}
+At the harmonics $\kappa=|k|\lambda$ the bounds
+\eqref{fs:res-wave} hold for $\mathcal A^{\mathsf L}$ uniformly
+in the period and $\mu$, with the series index in
+\eqref{fs:res-wave} independent of the integer $n$ in
+\eqref{fs:period-choice}.
+
+On $(\mathbb R/2\pi\mathbb Z)^2$, set $Y=x_2/\delta$ and
+$\bar b=\mathsf L^{-1}\int_{\mathbb R} b$. Then
+\begin{equation}\label{fs:period-scalar}
+ \begin{split}
+ \theta_b(x)&=\delta^\alpha (b^{\mathsf L}(Y)-\bar b),\\
+ \theta_1(t,x)&=-2\delta^\alpha e^{ht}
+       \operatorname{Re}\bigl(e^{inx_1}(p e_+^{\mathsf L})^{\mathsf L}(Y)\bigr)
+ \end{split}
+\end{equation}
+are a steady solution and an exact growing solution of the
+linearized scalar equation at this steady state, respectively.
+Both are smooth, real, even under $x\mapsto-x$ and of zero mean.
+Write $u_b,u_1$ for their velocities. At the origin, for real $r$,
+\begin{equation}\label{fs:period-matrix}
+ \nabla(u_b+r u_1(0,\cdot))(0)
+ =\begin{pmatrix}
+ O(\mu|r|)&\beta_0+O(n^{-1-\alpha}+|r|)\\
+ 2r\lambda^2\Psi(0)&O(\mu|r|)
+ \end{pmatrix}.
+\end{equation}
+Thus the sign of the off-diagonal perturbation for $r>0$ agrees
+with the sign of the shear. The sum in \eqref{fs:period-matrix}
+describes a linear perturbation, with no assertion here that
+$\theta_b+r\theta_1$ solves the nonlinear equation.
+\end{theorem}
+
+\begin{proof}
+First we justify \eqref{fs:periodic} and its approximation properties.
+For $|Y|\ge3$, $\int p=0$ and the mean value theorem give
+$|\partial_Y^l U(Y)|\le C_l |Y|^{-q-1-l}$. Thus $U\in L^1$ and its
+transform is $|\zeta|^{-s}\widehat p(\zeta)$, with continuous value
+zero at $\zeta=0$. Integrating the periodization against each
+Fourier character gives exactly the periodic multiplier applied to
+the periodic $p$. For $\kappa>0$, $G_\kappa$ is integrable and
+the same argument gives the periodic multiplier
+$(\kappa^2+\zeta^2)^{-s/2}$ at $\zeta\in(2\pi/\mathsf L)\mathbb Z$.
+In both computations the kernel convolution uses ordinary Lebesgue
+measure on one period. In particular $U^{\mathsf L}$ has mean zero.
+
+For $|Y|\le 3$ the terms in $U^{\mathsf L}-U$ with indices
+$a,-a$ sum to $U(a\mathsf L+Y)-U(a\mathsf L-Y)$ by oddness.
+The derivative bound above yields
+\begin{equation}\label{fs:Uerror}
+ \|U^{\mathsf L}-U\|_{C^l([-3,3])}
+      +\|\mathsf L\partial_{\mathsf L} U^{\mathsf L}\|_{C^l([-3,3])}
+       \le C_l\mathsf L^{-q-2}.
+\end{equation}
+Indeed the zeroth derivative needs the difference in the paired
+terms, and for each positive derivative absolute summation suffices.
+The same argument with $a\mathsf L\,U'$ gives the estimate of the
+period derivative.
+
+Take $\lambda$ in a small closed neighborhood of $\kappa_0$,
+$\mathsf L=2\pi n/\lambda$, $k\ne0$ integral and $\kappa=|k|\lambda$.
+Then
+\begin{equation}\label{fs:period-Gerror}
+ \sum_{j=0}^1\big\|\partial_\lambda^j
+      (G_\kappa^{\mathsf L}-G_\kappa)\big\|_{C^l([-4,4])}
+          \le C_l e^{-c |k|n}.
+\end{equation}
+Only nonzero translates occur in the difference. To see the
+bound, differentiate \eqref{fs:kernels} away from zero. Powers of
+$v/\sqrt t$ and $\kappa\sqrt t$ can be absorbed into a portion of
+the Gaussians, leaving $t^{-l/2}$ for $l$ vertical derivatives
+and a bounded factor for a logarithmic frequency derivative.
+A further portion gives $e^{-c\kappa |v|}$ by the arithmetic-geometric
+mean inequality. Integrating the remaining vertical Gaussian with
+$t^{-1-q/2-l/2}$ costs at most $C_l|v|^{-q-l}$. At
+$v=Y+a\mathsf L$ the differentiated translate also introduces
+$|a|\mathsf L/\lambda$ times one more vertical derivative, covered
+by this bound. Summation gives \eqref{fs:period-Gerror}.
+
+For $|k|=1$, \eqref{fs:Uerror} and \eqref{fs:period-Gerror} give a
+$C^1$ error in $\lambda$ of $O(n^{-q-2})$ in operator norm for
+$D,K$ and therefore for $H$ by uniform positivity of $K$.
+Shrink the neighborhood to $[\kappa_0-r_*,\kappa_0+r_*]$,
+$0<r_*<\kappa_0/4$, so that the signed continuation of $\tau^2$
+from Corollary~\ref{fs:wave} has derivative at most $-c<0$.
+On this neighborhood the lowest eigenvalue remains simple and
+isolated under the perturbation for large $n$. In detail, one
+circle about zero separates this eigenvalue from the rest of
+the spectrum throughout a small enough neighborhood. The resolvent
+identity, its differentiated version and integration around the
+circle give an $O(n^{-q-2})$ error for the rank-one projection in
+$C^1$. The same bound follows for the eigenvalue by normalizing
+the projection of the eigenvector at the central point.
+The negative of this perturbed eigenvalue consequently equals
+$\mu^2$ at exactly one point of the chosen neighborhood, for
+all small enough $\mu$. The mean value theorem and
+\eqref{fs:lambda} give \eqref{fs:period-choice} since $q+2=1+\alpha$.
+
+Use the normalization \eqref{fs:normalization} with the perturbed
+operators and write $\xi^{\mathsf L},\eta^{\mathsf L}$ for the
+result. These vectors converge to the limiting pair of the line
+problem at $(\kappa_0,0)$, with error $O(\mu^2+n^{-q-2})$ in
+$\mathcal H$ by the projection argument. The same estimate holds
+in every fixed $C^l(I)$ with a constant depending on $l$.
+To justify this upgrade, write each pair as $v=\mathcal M v$
+by inverting the pointwise two by two matrix in the proof of
+Theorem~\ref{fs:mode}. Uniform bounds from Lemma~\ref{fs:gain}
+persist under addition of the smooth kernels in
+\eqref{fs:period-Gerror}. On $C^l$, the change of $\mathcal M$
+has norm $O_l(\mu^2+n^{-q-2})$ by \eqref{fs:Uerror},
+\eqref{fs:period-Gerror}, and differentiation in $\kappa$ of the
+line convolution with vertical derivatives put on the source.
+Apply a fixed power $\mathcal M^a$ with $as>l+1/2$ to the
+difference of the pairs, and estimate the difference of the two
+powers on the limiting pair by a telescoping sum. This argument
+also proves $C^l$ convergence of the line pair at threshold.
+Its first component is bounded below by Theorem~\ref{fs:mode}.
+Taking $e_+^{\mathsf L}$ to be the normalized
+$j\xi^{\mathsf L}+i\mu\eta^{\mathsf L}$ now gives
+\eqref{fs:period-graph} as in \eqref{fs:sign}.
+
+The sum projection at the selected frequency stays bounded, and
+the complementary space still has a coercive energy with a
+uniform constant. Indeed both the projection and the energy
+operator converge in norm to their values at the threshold, where
+coercivity on the complementary space follows by continuity from
+\eqref{fs:energy}. A vector in the perturbed complementary space
+differs from its projection on the limiting space by $o(1)$ times
+its norm. For $|k|\ge2$, $\kappa\ge3\kappa_0/2$, so the uniform
+coercivity from \eqref{fs:high} persists by the same kernel bounds.
+The proof of Proposition~\ref{fs:res} applies with these
+estimates and the uniform smoothing bounds just established.
+
+Finally, rescaling $(x_1,x_2)=\delta(X,Y)$ sends a scalar
+$\delta^\alpha W(X,Y)$ on the torus of period $2\pi$
+to $W$ on the torus of period $\mathsf L$. Each nonzero frequency
+is rescaled by $\delta^{-1}$ from the latter to the former. The
+potential and velocity of the original scalar thus acquire factors
+$\delta^2$ and $\delta$, respectively, with no time rescaling.
+The constant mode has velocity zero. In the large coordinates the
+linearized equation is
+\[
+ \partial_t V+U^{\mathsf L}(Y)\partial_X V
+       -p^{\mathsf L}(Y)\partial_X\Lambda^{-s}V=0 .
+\]
+At frequency $\lambda$ the substitution
+$V=e^{ht+i\lambda X}(p e_+^{\mathsf L})^{\mathsf L}(Y)$
+solves it by \eqref{fs:graph} with the periodic kernels.
+The identity also holds off the bands because $p^{\mathsf L}=0$
+there. Flatness of $p$ gives global smoothness.
+Since $\lambda X=nx_1$, taking $-2$ times the real part gives
+\eqref{fs:period-scalar}. The potential of $\theta_1(0,\cdot)$ is
+$-2\delta^2\operatorname{Re}(e^{inx_1}\Psi(Y))$.
+On $|Y|\le1/2$, the kernel stays away from its singularity,
+so $\|\Psi\|_{C^2}\le C$ and $\|\operatorname{Im}\Psi\|_{C^2}
+\le C\mu$. Differentiation twice and \eqref{fs:Uerror} prove
+\eqref{fs:period-matrix}.
+\end{proof}
+
+\begin{corollary}[Counting the unstable scalar modes]\label{fs:count}
+Fix a large $\mathsf L$ and put $\delta=2\pi/\mathsf L$.
+Consider the steady state $\theta_b$ of \eqref{fs:period-scalar}
+at this width, with no frequency tuning. There exists
+$\kappa_{0,\mathsf L}$ such that the linearized \emph{scalar}
+operator on the horizontal Fourier block $m\in\mathbb Z\setminus\{0\}$
+in complex $L^2$ has spectrum off the imaginary axis precisely when
+\[
+                   0<\delta|m|<\kappa_{0,\mathsf L}.
+\]
+In that case the off-axis spectrum consists of one simple real pair.
+The positive eigenvalue is comparable to $(\delta|m|)^2$ for
+$\delta|m|\le\kappa_0/2$, uniformly for large $\mathsf L$.
+The real span of all exponentially growing eigenmodes on the torus
+therefore has dimension $2(\lceil\kappa_{0,\mathsf L}/\delta\rceil-1)$.
+In fact, with $v_0$ the positive unit null vector of $D_{\kappa_0,0}$,
+$M_1=\int_{\mathbb R}zp(z)\,dz$ and $\zeta_{\rm R}$ the Riemann zeta
+function, one has
+\begin{equation}\label{fs:period-shift}
+ \begin{split}
+ \kappa_{0,\mathsf L}
+ &=\kappa_0+c_{\rm per}\mathsf L^{-q-2}+O(\mathsf L^{-q-4}),\\
+ c_{\rm per}
+ &=\frac{2dq(q+1)M_1\zeta_{\rm R}(q+2)
+               \langle v_0,yv_0\rangle}
+              {\partial_\kappa m(\kappa_0,0)}>0 .
+ \end{split}
+\end{equation}
+In the last denominator $m(\cdot,\cdot)$ denotes the spectral
+infimum in Theorem~\ref{fs:band}.
+\end{corollary}
+
+\begin{proof}
+Let $\kappa\ge\delta$ initially be continuous. For $|v|\le3$ the
+noncentral translates of $G_\kappa$ have sum $O(\mathsf L^{-q})$,
+since the bound from the heat integral for each translate is
+$C(|a|\mathsf L)^{-q}e^{-c\kappa|a|\mathsf L}$ and
+$\kappa\mathsf L\ge2\pi$. The sum is even and its second derivative
+is $O(\mathsf L^{-q-2})$ by the same calculation. Its difference
+at $y-z$ and $y+z$ is therefore $O(\mathsf L^{-q-2})$.
+Together with \eqref{fs:Uerror} this yields
+\[
+ \|D^{\mathsf L}-D\|\le C\mathsf L^{-q},\qquad
+ \|K^{\mathsf L}-K\|\le C\mathsf L^{-q-2}.
+\]
+In particular $K^{\mathsf L}\ge c\min(1,\kappa^2)$,
+$\langle\mathbf 1,K^{\mathsf L}\mathbf 1\rangle\le C\kappa^2$
+for $\kappa\le\kappa_0/2$, and the restriction in forms of
+$D^{\mathsf L}$ to $\mathbf 1^\perp$ remains strictly positive.
+The lowest spectral point of $D^{\mathsf L}$ is strictly negative
+below a fixed neighborhood of $\kappa_0$, and strictly positive above
+it, by Theorem~\ref{fs:band}. In that neighborhood it has a unique
+simple zero, since the perturbation is $C^1$ small in $\kappa$ by
+\eqref{fs:Uerror} and exponential decay of the noncentral translates
+at fixed $\mathsf L$. The spectral and quotient arguments of
+Theorem~\ref{fs:mode} now apply. In the indicated low range the
+negative spectral point stays bounded away from zero, giving the
+claimed size of the positive eigenvalue.
+
+To locate the zero, for $x>6$ Taylor expansion and oddness of $p$
+give
+\[
+ U'(x)=-d q(q+1)M_1 x^{-q-2}+O(x^{-q-4}).
+\]
+Since $U'''(x)=O(x^{-q-4})$, pairing the translates in
+\eqref{fs:periodic} gives, on $I$,
+\[
+ U^{\mathsf L}(y)-U(y)
+   =-2dq(q+1)M_1\zeta_{\rm R}(q+2)y\,\mathsf L^{-q-2}
+     +O(\mathsf L^{-q-4}).
+\]
+At the cutoff the other kernel perturbations are exponentially small.
+The perturbed zero differs from $\kappa_0$ by $O(\mathsf L^{-q-2})$
+by the derivative lower bound. Expand the isolated simple eigenvalue
+to first order in the change of the operator. Its linear part is the
+expectation in $v_0$, and the remainder is quadratic by the resolvent
+expansion. This proves \eqref{fs:period-shift}.
+
+Finally take $m>0$, $\kappa=\delta m$. Write $\mathcal G$ for
+convolution by $G_\kappa^{\mathsf L}$ on the vertical circle and
+$\mathcal J f=p^{\mathsf L} f$ for the map extending graph components
+on $E$ by multiplication and then zero. For
+$\operatorname{Re}z\ne0$ set
+\[
+ \mathcal R_z V=
+  \left.\frac{i\kappa\,\mathcal G V}{z+i\kappa U^{\mathsf L}}\right|_E .
+\]
+These maps are bounded between the weighted graph space and ordinary
+$L^2$ in the indicated directions. Factoring out the invertible
+multiplication by $z+i\kappa U^{\mathsf L}$, the resolvent equations
+for the scalar and graph operators involve $1-\mathcal J\mathcal R_z$
+and $1-\mathcal R_z\mathcal J$, respectively. Their invertibility
+is equivalent by
+\[
+ (1-\mathcal J\mathcal R_z)^{-1}
+  =1+\mathcal J(1-\mathcal R_z\mathcal J)^{-1}\mathcal R_z
+\]
+and its converse. The identity carries the simple graph resolvent
+pole to a pole of order at most one with residue of rank at most one,
+since $\mathcal R_z$ and both multiplication factors are holomorphic
+there. The map $\mathcal J$ is injective and intertwines the two
+generators. Thus the scalar eigenvalue is present and its residue
+has rank one. The eigenvectors are smooth by the smoothing argument at
+fixed positive $\kappa$.
+The negative blocks are the complex conjugates and the zero block
+has vanishing generator. Counting the positive integers strictly
+below the cutoff gives the stated dimension.
+\end{proof}

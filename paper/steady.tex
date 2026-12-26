@@ -1,0 +1,524 @@
+% Jianuo Xu. CC BY 4.0.
+\section{Steady periodic strips with a hyperbolic point in a plateau}
+\label{ss:sec}
+
+The zero eigenvalue at the periodic threshold also gives stationary
+solutions. We show that the expansion exponent at the origin is a
+sharp global upper bound for the exponential rate of the derivative
+of their flow. The estimates hold for both time directions. They
+apply to the steady field itself and to passive transport by it.
+
+\begin{theorem}\label{ss:steady}
+Fix $1<\alpha<2$ and the profile $b$ of Section~\ref{fs:sec}.
+For all sufficiently large integers $n$ and $0<r\le r_*$ there
+are $\lambda=\lambda_n(r)$, $\delta=\lambda/n$ and a smooth real
+steady solution $\theta_r$ of mean zero of the unforced equation
+on $(\mathbb R/2\pi\mathbb Z)^2$. The constant $r_*>0$ is
+independent of $n$. The function $\lambda_n$ is real analytic and
+even near zero, with
+\begin{equation}\label{ss:parameters}
+ \lambda_n(0)=\kappa_0+O(n^{-1-\alpha}),\qquad
+ \lambda_n(r)=\lambda_n(0)+O(r^2).
+\end{equation}
+The scalar is even in each coordinate with horizontal period $2\pi/n$,
+is constant on $|z_2|\le 3\delta/4$, and differs from the steady
+strip $\theta_b$ in \eqref{fs:period-scalar} at this $\delta$ by at
+most $C_m r\delta^{\alpha-m}$ in $C^m$ for every integer $m\ge0$.
+
+Let $u_r=J\nabla\Lambda^{\alpha-2}\theta_r$ and let $\Phi_t$ be
+its flow. The origin is a stagnation point and
+\begin{equation}\label{ss:matrix}
+ \nabla u_r(0)=
+ \begin{pmatrix}0&a_r\\r b_r&0\end{pmatrix},\qquad
+ a_r=\beta_0+O(n^{-1-\alpha}+r),\quad b_r\asymp1,\qquad
+ \sigma_r=\sqrt{r a_r b_r}\asymp\sqrt r .
+\end{equation}
+There are constants $c>0$ and $C_m<\infty$, independent of $n,r,t$,
+such that, with
+\[
+ \mathcal W(t,z)=\sigma_r |t|
+   -c\sqrt r\int_{\min(0,t)}^{\max(0,t)}
+               (1-\cos(n(\Phi_u(z))_1))\,du ,
+\]
+one has for all $z$, all real $t$ and all integers $m\ge1$,
+\begin{equation}\label{ss:flow}
+ \|D^m\Phi_t(z)\|\le C_m\delta^{1-m}r^{-m/2}
+                           \exp(m\mathcal W(t,z)).
+\end{equation}
+In particular for each fixed member of the family
+\[
+ \lim_{|t|\to\infty}\frac{\log\sup_z\|D\Phi_t(z)\|}{|t|}
+  =\sigma_r,\qquad
+  |D\Phi_t(0)e_1|\ge\cosh(\sigma_r t).
+\]
+The same solution is smooth for every time.
+\end{theorem}
+
+\subsection{Bifurcation from the neutral mode}
+
+Use $X=z_1/\delta$, $Y=z_2/\delta$, $x=\lambda X=nz_1$ and
+$\mathsf L=2\pi n/\lambda$. The scaled scalar $W$ is as in
+\eqref{nl:profile}, extended periodically with period $\mathsf L$
+in $Y$. Its graph is $Y=y+Z(x,y)$ with $Z$ even in $x$, odd in
+$y$, and of zero horizontal mean for every $y$. Under these symmetries
+$W$ and its potential are even in each coordinate.
+By Lemma~\ref{nl:level}, it suffices that the potential on each graph
+be independent of $x$. Let $I=E_+$, extend $g(x,\cdot)$ from $I$ evenly
+to $E$, and write $Z=jg$. The nonlinear equation is
+\begin{equation}\label{ss:F}
+ F(\lambda,g)=
+  \left.P_{\ne0}\mathcal D^{\rm per}(jg)\right|_I=0,
+\end{equation}
+where $P_{\ne0}$ deletes the horizontal mean. Vanishing on the other
+band follows from the symmetries. All integer horizontal harmonics
+in $x$ are admissible because $\lambda\mathsf L=2\pi n$.
+
+Fix a positive number $\beta$. Use the real Banach space $\mathcal X$
+of even functions of $x$ on $I$ with norm
+\[
+ \left\|\sum_{k\ge1}g_k(y)\cos(kx)\right\|_{\mathcal X}
+   =\sum_{k\ge1} e^{2\beta k}
+             \big((1+k)\|g_k\|_\infty+\|g_k'\|_\infty\big)
+\]
+and zero mean. This is the first-order norm of Section~\ref{nl:sec}
+on this symmetry class up to equivalent weights.
+
+\paragraph{Analyticity with the period constraint.}
+The map in \eqref{ss:F} is real analytic near $(\kappa_0,0)$,
+with a common neighborhood and bounds for all large $n$.
+For clarity, the period and the frequency vary together here. Set
+$u=\lambda r_{\rm hor}$ in the horizontal integration defining the
+potential, so its limits are $-\pi n,\pi n$ and the phases are
+$e^{-iku}$. Including the Jacobian, the kernel for the Taylor forms
+is
+\[
+ \mathcal K_\lambda(u,v)=
+ \lambda^{\alpha-1} n^{-\alpha}
+              G_{\mathbb T^2}(u/n,\lambda v/n).
+\]
+For complex $\lambda$ in a sufficiently small disc about $\kappa_0$,
+real $|v|\le3$ and $|u|\le\pi n$, this kernel obeys
+\begin{equation}\label{ss:analytic}
+ \frac{|\partial_v^{a-1}\mathcal K_\lambda(u,v)|}{a!}
+       \le C_0^a |(u,v)|^{-\alpha-a+1}\qquad(a\ge1,\ (u,v)\ne0).
+\end{equation}
+Indeed on $|w-v|\le c_0|(u,v)|$ the singular term is a multiple
+of $\lambda^{\alpha-1}(u^2+\lambda^2 w^2)^{-\alpha/2}$.
+Its denominator before taking the power has real part at least
+$c|(u,v)|^2$. The regular term is $O(n^{-\alpha})$ on the same
+disc, using the analytic remainder at unit scale in the proof of
+\eqref{nl:E}, with $c_0$ small and $n$ large. Apply Cauchy's estimate.
+The horizontal mean of the potential at $g=0$ drops out of $F$.
+For all positive orders, \eqref{ss:analytic} and the proof of
+\eqref{nl:free}--\eqref{nl:total} give norm-convergent multilinear
+series in $\mathcal X$ and the same bounds for small complex
+changes of $\lambda$. This proves the claimed analytic dependence
+by uniform convergence, with all powers of the parameter estimated
+on a smaller disc.
+
+\paragraph{The simple crossing.}
+Write $F(\lambda,g)=-\mathcal B_\lambda g+\mathcal N_\lambda(g)$
+where $\mathcal N$ starts at order two. On the $k$-th cosine
+coefficient,
+\[
+ \mathcal B_{\lambda,k}=
+ U^{\mathsf L}-T^{+,\mathsf L}_{k\lambda}
+      =D_{k\lambda,0}^{\mathsf L}\qquad(k\ge1).
+\]
+Indeed $p(jg)=\rho g$ on $E$, so the linearized potential uses the
+even kernel. Put $\lambda_*=\lambda_n(0)$ equal to the zero of the
+periodic crossing constructed in the proof of Theorem~\ref{fs:torus}
+at $\mu=0$, and $\mathsf L_*=2\pi n/\lambda_*$. Let $v_*$ be the
+positive unit null function of $\mathcal B_{\lambda_*,1}$ on
+$\mathcal H=L^2(I,\nu)$. The periodic perturbation estimates
+\eqref{fs:Uerror} and \eqref{fs:period-Gerror} hold also in one
+$\lambda$ derivative. Thus the simple eigenvalue and its derivative
+converge to those in Theorem~\ref{fs:band} near $\kappa_0$.
+In particular
+\begin{equation}\label{ss:slope}
+ \langle v_*,(\partial_\lambda\mathcal B_{\lambda,1})_{\lambda_*}
+          v_*\rangle\ge c>0 .
+\end{equation}
+The same regularity and convergence argument as in the proof of
+\eqref{fs:period-graph} gives $v_*\ge c$ and
+$\|v_*\|_{C^m}\le C_m$ for each $m$. The restriction to $v_*^\perp$
+is uniformly positive in forms, and so are all the blocks $k\ge2$.
+
+Let $V(x,y)=v_*(y)\cos x$, $\ell(g)=\langle v_*,g_1\rangle$ and
+$\mathcal P g=V\ell(g)$. Define
+$\mathcal R=(\mathcal B_{\lambda_*}|_{\ker\ell})^{-1}(1-\mathcal P)$
+coefficient by coefficient. This map is uniformly bounded on
+$\mathcal X$. In fact the $L^2(\nu)$ bound on each block lifts to
+a $C^m(I)$ bound with constant $C_m$ independent of $k,n$, by
+writing $\mathcal B_{\lambda_*,k}g_k=h_k$ as
+$g_k=(U^{\mathsf L_*})^{-1}(T^{+,\mathsf L_*}_{k\lambda_*}g_k+h_k)$
+and iterating as in Proposition~\ref{fs:res}. Here $h_k$ already
+incorporates the complementary projection. Apply the $C^0$ bound
+to the term with weight $1+k$ and the $C^1$ bound to the derivative.
+
+\paragraph{Solving the complementary and scalar equations.}
+Write $g=-r V+w$ with $\ell(w)=0$. The complementary equation is
+\begin{equation}\label{ss:iteration}
+ w=\mathcal R\big((\mathcal B_{\lambda_*}-\mathcal B_\lambda)
+                    (-rV+w)+\mathcal N_\lambda(-rV+w)\big).
+\end{equation}
+For $|\lambda-\lambda_*|,|r|$ sufficiently small this is a contraction
+on a fixed small ball about zero in $\ker\ell$, by the uniform
+bounds just proved and $\mathcal N_\lambda'(0)=0$. Iteration from
+zero gives a real analytic $w(\lambda,r)$ with
+$\|w\|_{\mathcal X}\le C|r|(|\lambda-\lambda_*|+|r|)$.
+The remaining equation is
+\[
+ \mathcal H_*(\lambda,r)=
+ r^{-1}\ell\big(F(\lambda,-rV+w(\lambda,r))\big)=0.
+\]
+The quotient is analytic across $r=0$ since $w(\lambda,0)=0$.
+At $(\lambda_*,0)$ it vanishes and its $\lambda$ derivative equals
+the left side of \eqref{ss:slope}, because
+$\partial_r w(\lambda_*,0)=0$ and $\ell\mathcal B_{\lambda_*}=0$.
+The scalar implicit function theorem gives $\lambda=\lambda_n(r)$.
+The existence interval and bounds for the first two derivatives
+are uniform in $n$ by \eqref{ss:slope} and the uniform analytic
+bounds, which also follow for $w$ by the same complex contraction.
+Translation $x\mapsto x+\pi$ preserves the symmetry space, commutes
+with the equations and changes the sign of the first coefficient.
+Uniqueness gives $\lambda_n(-r)=\lambda_n(r)$, proving
+\eqref{ss:parameters} and $\|w\|_{\mathcal X}\le Cr^2$.
+
+\paragraph{All vertical derivatives at one amplitude.}
+We verify that this branch is smooth without decreasing $r_*$
+at each order. For a series $f$ write
+\[
+ [f]_{m,\gamma}=\sum_{k\ge1}e^{\gamma k}
+                         \|\partial_y^m f_k\|_{C^0(I)}.
+\]
+For every $m\ge1$, $\gamma>0$,
+\begin{equation}\label{ss:top-inverse}
+ [\mathcal R f]_{m,\gamma}
+     \le C[f]_{m,\gamma}+C_m\sum_{i<m}[f]_{i,\gamma},
+\end{equation}
+with the first constant independent of $m$. To see this,
+differentiate the equation for $g_k$ above, moving all convolution
+derivatives onto the even extension of $\rho g_k$. The new leading
+term is the convolution of $\rho g_k^{(m)}$ on $I$ and its
+reflected copy with sign $(-1)^m$. For $|y-z|<\varepsilon_1$
+the integral of the absolute kernel against the bounded density is
+at most $C\varepsilon_1^{2-\alpha}$. Choose $\varepsilon_1$ so that
+this part is absorbed by the lower bound on $U^{\mathsf L_*}$.
+On the remaining region integrate by parts once, including the
+boundary contributions at distance $\varepsilon_1$. This costs only
+$C_m\|g_k\|_{C^{m-1}}$ by the differentiated kernel bounds away
+from zero. The derivatives of the rank-one subtracted term at $k=1$
+are bounded by $C_m\|f_1\|_{C^0}$. The lower-order inverse estimates
+prove \eqref{ss:top-inverse}.
+
+Let $w^{(a)}$ be the iterates of \eqref{ss:iteration} from zero at
+$\lambda_n(r)$, and set $g^{(a)}=-rV+w^{(a)}$.
+They satisfy $\|g^{(a)}\|_{\mathcal X}\le C|r|$ and
+$\|w^{(a)}\|_{\mathcal X}\le Cr^2$ uniformly.
+For $m\ge1$ put $\gamma_m=\beta(1+1/m)$. We claim
+\begin{equation}\label{ss:wj}
+ [w^{(a)}]_{m,\gamma_m}\le C_m r^2\qquad(a\ge0).
+\end{equation}
+The case $m=1$ is proved. Suppose it holds through $m-1$.
+In $\partial_y^m\mathcal N_\lambda(g^{(a)})$, move derivatives to
+$p$ and to the inputs by common vertical translation as in
+Lemma~\ref{nl:one}. In each term of degree $j\ge2$ with all $m$
+derivatives on one input, that input is the free factor of
+\eqref{nl:free}. The total bound at radius $\gamma_m$ for these
+terms is
+\[
+ \sum_{j\ge2} j C_0^j(C|r|)^{j-1}[g^{(a)}]_{m,\gamma_m}
+ \le C'|r|[g^{(a)}]_{m,\gamma_m},
+\]
+where $C'$ is independent of $m$. In the remaining terms take an
+input with the largest number of derivatives as the free factor.
+If $m\ge3$, every other differentiated input has at most $m-2$
+vertical derivatives. Its extra first-order norm is covered by
+the induction hypothesis, using $\gamma_{m-1}-\gamma_m>0$ for
+a horizontal derivative. Undifferentiated inputs keep the uniform
+first-order bound. For $m=2$ the only exceptional split is $(1,1)$.
+With the first differentiated input free, one needs a second
+vertical derivative of the other input or a horizontal derivative
+of its first derivative. The former gives an extra
+$C|r|[g^{(a)}]_{2,\gamma_2}$, with the sum over input choices
+bounded by the corresponding series with $2j^2$ in place of $j$.
+The latter uses the radius gap. All lower-order terms together cost
+$C_m r^2$, since at most $m$ factors use order-dependent constants
+and sums of polynomials in $j$ against $(C_0 C|r|)^j$ converge.
+The linear difference in \eqref{ss:iteration} has leading bound
+$C|\lambda-\lambda_*|[g^{(a)}]_{m,\gamma_m}$ by the Cauchy estimate
+in $\lambda$ for \eqref{ss:analytic}, and lower-order cost $C_m r^2$.
+The same estimates through order $m-1$ bound the lower terms in
+\eqref{ss:top-inverse}. Hence
+\[
+ [w^{(a+1)}]_{m,\gamma_m}\le C_m r^2+
+                C'' |r| [w^{(a)}]_{m,\gamma_m}
+\]
+with $C''$ independent of $m$. These estimates applied successively
+also justify differentiability of the iterates, by convergence of
+the differentiated multilinear sums. Taking $C'' r_*\le1/2$
+proves \eqref{ss:wj}. Compactness on $I$ for each coefficient using
+one additional derivative, and the positive horizontal radius,
+pass the bounds to the limit. In particular, on the two bands,
+\begin{equation}\label{ss:profile}
+ Z_r(x,y)=-r j(y)v_*(|y|)\cos x+O_{C^m}(r^2)
+                  \quad\text{for every }m .
+\end{equation}
+
+\subsection{Velocity of the steady solutions}
+
+Let $W_r$ be the scaled profile reconstructed from $Z_r$.
+By \eqref{ss:F} and the graph identity \eqref{nl:graph}, $W_r$
+is steady for the periodic velocity with no exterior field.
+It is smooth by \eqref{ss:profile} and flatness of the density at
+the endpoints. Its average equals that of $b^{\mathsf L}$, since
+the horizontal mean of the displacement of each label is zero.
+Thus $\theta_r(z)=\delta^\alpha(W_r(z/\delta)-\bar b)$, with
+$\bar b$ as in \eqref{fs:period-scalar}, solves the original
+equation. Inversion of the graphs gives
+$\|W_r-b^{\mathsf L}\|_{C^m}\le C_m r$ and the claimed estimates
+for the physical scalar.
+
+Write $\psi_r=\Lambda^{-s}W_r$ in the scaled coordinates, with
+zero constant mode, $s=2-\alpha$, and let $\psi_b$ be the potential
+of the flat strip at the same period. Uniformly in the large
+period, for $|Y|\le\mathsf L/2$ and $l\ge0$,
+\begin{equation}\label{ss:potential}
+ |\nabla^l\psi_b(Y)|+
+ r^{-1}|\nabla^l(\psi_r-\psi_b)(X,Y)|
+       \le C_l (1+|Y|)^{-q-l}.
+\end{equation}
+For $|Y|\le3$ transfer the derivatives to the sources, which are
+supported on $|Y|\le5/4$ in the central cell. The kernel in that
+range is bounded in absolute value by
+$C|(X,Y)|^{-\alpha}+C\mathsf L^{-\alpha}$ in the central cell,
+with bounded integral over each strip of fixed height since
+$1<\alpha<2$. For $|Y|>3$ differentiate the kernel instead.
+Its $l$-th derivatives are bounded by
+$C_l\,\operatorname{dist}((X,Y),\mathsf L\mathbb Z^2)^{-\alpha-l}$
+by scaling and smoothness off the pole. The vertical distance to
+the support modulo $\mathsf L$ is comparable to $|Y|$, giving
+\eqref{ss:potential} by horizontal integration.
+
+In the inner plateau $|Y|\le1/2$ expand the potential more precisely:
+\begin{equation}\label{ss:core}
+ \psi_r(X,Y)=\psi_b(Y)-r A(Y)\cos(\lambda X)+r^2 E_r(\lambda X,Y),
+ \qquad
+ A(Y)=\int_E G_{\lambda_*}^{\mathsf L_*}(Y-y)
+                      \rho(y)v_*(|y|)\,dy .
+\end{equation}
+Here $E_r$ is even in each variable with all its derivatives bounded
+uniformly. Indeed the change in scalar to first order is
+$-r\rho(Y)v_*(|Y|)\cos(\lambda X)$ by \eqref{ss:profile}.
+The remainder is $O_{C^l}(r^2)$ by smooth graph inversion, or one
+can integrate the potential directly between the displaced and flat
+interfaces. Replacing the kernel in the leading coefficient by its
+value at $\lambda_*$ uses \eqref{ss:parameters} and
+\eqref{fs:period-Gerror} away from the origin. The angular argument
+$\lambda X$ stays unchanged. The coefficient $A$ is even and
+$A(0)\asymp1$ by positivity of $v_*$ and \eqref{fs:kernels}.
+
+The physical velocity is $\delta J\nabla\psi_r(z/\delta)$.
+Evenness gives stagnation at the origin and zero diagonal entries
+of its derivative there. The remaining entries in \eqref{ss:matrix}
+are
+\[
+ a_r=-\partial_Y^2\psi_r(0,0)=(U^{\mathsf L})'(0)+O(r),\qquad
+ b_r=r^{-1}\partial_X^2\psi_r(0,0)=\lambda_*^2 A(0)+O(r).
+\]
+This proves \eqref{ss:matrix} by \eqref{fs:shear} and \eqref{fs:Uerror}.
+
+\subsection{A global flow estimate at the central exponent}
+
+Use variables $(X,Z)=(z_1/\delta,z_2/(\delta\sqrt r))$ and time
+$\tau=\sqrt r\,t$ in this subsection. Here $Z$ denotes a scaled
+vertical coordinate, distinct from the graph $Z_r$. The flow in
+these variables has vector field
+\[
+ \mathfrak v(X,Z)=
+ \left(-r^{-1/2}\partial_Y\psi_r(X,Y),
+            r^{-1}\partial_X\psi_r(X,Y)\right),\qquad Y=\sqrt r\,Z .
+\]
+From \eqref{ss:potential} its derivatives of positive order are
+uniformly bounded. For the first component of the flat part, at
+least one vertical derivative must be taken to obtain a nonzero
+term, and this supplies $\sqrt r$. Write
+$\gamma_r=\sigma_r/\sqrt r=\sqrt{a_r b_r}\asymp1$ and
+$\mathfrak d(X)=1-\cos(\lambda X)$.
+
+\paragraph{Trajectories near the central line.}
+For $|Y|\le\eta$ with $\eta>0$ fixed sufficiently small,
+\eqref{ss:core} gives
+\begin{equation}\label{ss:jac}
+ D\mathfrak v=
+ \begin{pmatrix}0&a_r\\ b_r\cos(\lambda X)&0\end{pmatrix}
+                 +O\big(Y^2+r\mathfrak d(X)\big).
+\end{equation}
+For the upper-right entry use evenness in $Y$ and subtract the
+value at the origin. The $X$ dependence of this entry is $O(r)$
+in $C^2$ and even. For the lower-left entry the leading cosine is
+exact at $Y=0$ up to an $O(r)$ correction. After subtracting the
+actual value at zero times the cosine, that correction vanishes
+to second order at each $\lambda X\in 2\pi\mathbb Z$. The diagonal
+entries are bounded by $C\sqrt r |Y||\sin(\lambda X)|$ by the two
+reflections. These facts imply \eqref{ss:jac}.
+
+Conjugate the variational equation by
+$\operatorname{diag}(1,\sqrt{a_r/b_r})$. The symmetric part of
+the leading matrix has norm
+$\gamma_r(1+\cos(\lambda X))/2$. The conjugating matrices and
+their inverses are bounded. For either time direction the upper
+bound for the logarithmic derivative of the conjugated length,
+per unit elapsed scaled time, is therefore
+\begin{equation}\label{ss:log}
+      \gamma_r-c_1\mathfrak d(X)+C r Z^2
+\end{equation}
+with $c_1>0$ uniform if $r_*$ is small.
+
+The last term can be absorbed after integration. Indeed
+$\mathfrak v_2\sin(\lambda X)\ge0$ by \eqref{ss:core}, since
+$A(Y)\ge c$ there and the derivative of the even periodic
+remainder vanishes at $\lambda X\in\pi\mathbb Z$.
+Also $cZ^2\le Z\mathfrak v_1\le C Z^2$ by \eqref{fs:shear},
+\eqref{fs:Uerror}, \eqref{ss:core} and evenness in $Y$. Along a
+trajectory in the region, in forward time,
+\[
+ \frac{d}{d\tau}(Z\sin(\lambda X))
+   =\mathfrak v_2\sin(\lambda X)+
+                      \lambda Z\mathfrak v_1\cos(\lambda X)
+   \ge c Z^2-C Z^2\mathfrak d(X).
+\]
+On any time interval $J$ spent entirely in this region it follows that
+\[
+ r\int_J Z^2\,d\tau
+ \le C\eta\sqrt r+C\eta^2\int_J\mathfrak d(X)\,d\tau .
+\]
+This inequality is independent of which endpoint of $J$ is the
+initial time. Fix $\eta$ small enough to absorb the last term
+in the integral of \eqref{ss:log}. Thus the derivative in the
+scaled coordinates satisfies
+\begin{equation}\label{ss:first}
+ \|D\widetilde\Phi_J\|\le C
+     \exp\left(\gamma_r|J|-c\int_J\mathfrak d(X)\,d\tau\right)
+\end{equation}
+for the flow map between the endpoints in either order.
+
+\paragraph{Other trajectories.}
+Use $|Y|$ for the distance to zero on the vertical circle.
+Take a fixed large $R>3$ with $3R<\mathsf L/2$ by choosing the
+minimum $n$ large. On $|Y|\ge R$, \eqref{ss:potential} gives
+$\|D\mathfrak v\|\le C R^{-q-2}\le\gamma_r/2$
+for $R$ large, since the flat potential depends only on $Y$.
+This implies \eqref{ss:first}, after reducing $c$ so that
+$2c\le\gamma_r/2$.
+
+Consider next $\eta/8\le|Y|\le3R$. Here
+$|\partial_Y\psi_r|\ge c_{\eta,R}>0$. Indeed $U(Y)>0$ for
+$Y>0$ by the strict decrease of $G_0$ in distance, and its
+periodization converges locally to $U$ by the argument of
+\eqref{fs:Uerror}. Use the coordinates
+$(X,H)$ with $H=\psi_r(X,Y)/\sqrt r$. The derivative of this
+coordinate change from $(X,Z)$ and its inverse are bounded by
+\eqref{ss:potential}. In these coordinates $H$ is constant and
+$X'=\mathfrak v_1(X,Z(X,H))=:V(X,H)$ has absolute value
+comparable to $1/\sqrt r$. Also
+$|\partial_H V|=|\partial_Y^2\psi_r/\partial_Y\psi_r|\le C_{\eta,R}$.
+For variations at fixed $H$, the scalar variational multiplier between
+two times is the ratio of the final and initial values of $V$,
+as is seen by differentiating $V$ along the trajectory.
+Variation of constants now bounds the full derivative by
+$C_{\eta,R}(1+|J|)$. Thus \eqref{ss:first} holds also on such
+intervals, since its exponent is at least $\gamma_r|J|/2$.
+
+There is no loss from repeated transitions between regions. Each
+trajectory stays in one of the three overlapping regions for all
+time. To prove this, note that the flat potential is strictly
+decreasing for $0<Y<\mathsf L/2$. For $0<Y\le2$ this follows
+from $U(Y)>0$, $U'(0)>0$ and convergence in $C^1$ with the odd
+symmetry. For $2\le Y<\mathsf L/2$ use the pairing
+\[
+ U^{\mathsf L}(Y)=\sum_{j\ge0}
+ \left(U(j\mathsf L+Y)-U((j+1)\mathsf L-Y)\right)>0.
+\]
+Here $U$ is strictly decreasing on $[2,\infty)$ by
+\eqref{fs:kernels} and the odd density. Differences of flat
+potential values between any two distinct fixed nonnegative
+heights up to $3R$ have a positive lower bound for large $n$.
+Since $\|\psi_r-\psi_b\|_\infty\le Cr$ and $\psi_r$ is conserved,
+trajectories with initial $|Y|\le\eta/4$ stay in $|Y|\le\eta$,
+those with initial $|Y|\ge2R$ stay in $|Y|\ge R$, and the
+remaining trajectories stay in $\eta/8\le|Y|\le3R$.
+Thus \eqref{ss:first} holds on the whole torus.
+
+\paragraph{Higher derivatives.}
+For a trajectory let $W(J)$ denote the exponent in
+\eqref{ss:first}. It is additive on adjacent time intervals and
+$W(J)\ge c_2|J|$ with $c_2>0$. By induction the order $m$
+derivative of the scaled flow is bounded by $C_m e^{mW(J)}$.
+Indeed the inhomogeneous terms in the order $m\ge2$ variational
+equation are products of lower derivatives of total order $m$
+with bounded derivatives of $\mathfrak v$. Parameterize the path
+by elapsed scaled time $u$ and split $J$ into the elapsed and
+remaining intervals $J_u,J^u$. Variation of constants bounds the
+order $m$ derivative by
+\[
+ C_m\int_0^{|J|} e^{W(J^u)+m W(J_u)}\,du
+ \le C_m e^{mW(J)}\int_0^{|J|}
+                 e^{-(m-1)c_2(|J|-u)}\,du .
+\]
+This proves the induction for either time direction. Returning
+to physical coordinates costs one factor $\delta$ on the output
+and at most $(\delta\sqrt r)^{-1}$ for each input, which proves
+\eqref{ss:flow}. At zero the derivative is the exponential of the
+constant matrix in \eqref{ss:matrix}. Its first diagonal entry is
+$\cosh(\sigma_r t)$, proving the last assertions of
+Theorem~\ref{ss:steady}.\hfill$\square$
+
+\subsection{Sharpness at each order}
+
+\begin{corollary}\label{ss:lower}
+For every integer $m\ge1$ there are constants $T_m,c_m>0$
+independent of $n,r$ such that
+\[
+ \sup_z\|D^m\Phi_t(z)\|\ge c_m\delta^{1-m}r^{-m/2}
+                            \exp(m\sigma_r|t|)
+                  \qquad(\sqrt r\,|t|\ge T_m).
+\]
+\end{corollary}
+\begin{proof}
+Work on the lift in the scaled variables $(X,Z)$ and put
+$T=\sqrt r\,|t|$, $\gamma=\gamma_r$, $P=2\pi/\lambda$.
+Fix $B>0$. For $T$ sufficiently large in terms of $B$, a trajectory
+from $(0,Z_0)$, $0\le Z_0\le B e^{-\gamma T}$, cannot reach either
+line $X=\pm P$ by elapsed scaled time $T$ in either direction.
+Indeed it stays in the inner region. There the stream function at
+$X=0$ decreases strictly with $|Y|$, as
+$Z\mathfrak v_1\ge cZ^2$. Thus at a crossing at elapsed time
+$u\le T$ one has $|Z(u)|=Z_0$ by conservation and periodicity.
+The endpoints are within $Z_0$ of the distinct equilibria
+$(0,0)$ and $(\pm P,0)$, respectively. Flowing from each endpoint
+to the midpoint of the time interval and using the global bound
+\eqref{ss:first}, that midpoint is within
+$C e^{\gamma u/2} Z_0\le CB e^{-\gamma T/2}$ of each equilibrium.
+This contradicts their uniform separation.
+
+For a fixed time direction let $F(w)$ denote the lifted first
+coordinate at elapsed time $T$ from $(0,e^{-\gamma T}w)$.
+On $[0,B]$ one has $|F|\le P$, whereas by \eqref{ss:matrix}
+\[
+ |F'(0)|=e^{-\gamma T}\sqrt{a_r/b_r}\sinh(\gamma T)\ge c .
+\]
+For $m\ge2$ the Taylor polynomial of degree $m-1$ at zero,
+rescaled to $[0,1]$, has derivative at zero bounded by a constant
+times its supremum norm by finite-dimensional norm equivalence.
+The Taylor remainder therefore gives
+\[
+ |F'(0)|\le C_m\left(P/B+B^{m-1}\|F^{(m)}\|_\infty\right).
+\]
+Take $B=B_m$ large enough, then $T\ge T_m$, to get
+$\|F^{(m)}\|_\infty\ge c_m$. For $m=1$ this already holds.
+Undoing the scaling gives exactly the claimed factor
+$\delta(\delta\sqrt r)^{-m} e^{m\gamma T}$ from the $m$-th
+vertical derivative of the first output.
+\end{proof}

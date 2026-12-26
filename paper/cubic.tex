@@ -1,0 +1,218 @@
+% Jianuo Xu. CC BY 4.0.
+\subsection{A sharp differential inequality}\label{cu:sec}
+
+There is a quantitative version of the continuation test which
+uses both the angular factor and the ordering of the multiplier.
+All results of this subsection are independent of the construction
+of a singular solution.
+
+\begin{theorem}\label{cu:rate}
+Let $1<\alpha<2$. For every smooth solution and $1\le s\le 6$,
+\begin{equation}\label{cu:tame}
+ \left|\frac{d}{dt}E_s(\theta)\right|
+       \le s A_\alpha(\theta) E_s(\theta).
+\end{equation}
+Write $a_k=\widehat\theta(k)$, $W_k=(1+|k|^2)^s$, and define
+\[
+ D_s=\sum_{p\wedge q=0}|p|^\alpha|a_p|W_q|a_q|^2,\qquad
+ A_s^\perp=A_\alpha-D_s/E_s
+\]
+with $A_s^\perp=0$ for the zero field. In fact
+\begin{equation}\label{cu:angular}
+ |E_s'|\le s A_s^\perp E_s=s(A_\alpha E_s-D_s).
+\end{equation}
+The inequality in \eqref{cu:tame} is strict for nonconstant fields.
+For $\alpha<s\le6$, the inequality $|E_s'|+B D_s\le C A_\alpha E_s$
+holds at interior times for all smooth mean-zero solutions if and
+only if $C\ge s$ and $B\le C$.
+\end{theorem}
+
+\begin{proof}
+In \eqref{lt:cyc} take $W_k=(1+|k|^2)^s$. We use the notation
+$x,y,z$ for the ordered lengths, excluding zero. Write $w=|p\wedge q|$ and let
+\[
+ t=x/y,\qquad c=\frac{p\cdot q}{xy},\qquad h=\frac{|p\wedge q|}{xy},
+ \qquad U=z/y,\qquad v=U-1,\qquad d=U^2-1.
+\]
+Then $0<t\le1$, $0\le v\le t$, $h^2+c^2=1$, and $d=t(t+2c)$.
+Since $U\ge u=((1+z^2)/(1+y^2))^{1/2}$ and
+$M_p-M_q\le(1-t)x^{\alpha-2}$ by monotonicity of the positive power $\alpha-1$, we have for $s>0$
+\[
+ \frac{|p\wedge q|(M_p-M_q)(W_r-W_q)}
+ {x^\alpha\sqrt{W_q W_r}}
+ \le \frac{(1-t)h}{t}(U^s-U^{-s}).
+\]
+This vanishes at $d=0$. For $U>1$, convexity in $s\ge0$
+reduces the desired upper bound $s$ for $0<s\le6$ to $s=6$.
+By Cauchy--Schwarz, $h\le\sqrt2-c$. Complete a square to obtain
+\[
+\begin{aligned}
+ \frac{(1-t)h d}{t}
+ &\le\frac d2\left(\frac{2\sqrt2+d}{t}-\frac d{t^2}
+                   -2\sqrt2+1-t\right)\\
+ &=\frac{(2\sqrt2+d)^2}{8}-\frac{(2\sqrt2-1+t)d}{2}
+       -\frac{(2d/t-2\sqrt2-d)^2}{8}\\
+ &\le 1-\frac d5+\frac{d^2}{8}-\frac{vd}2
+ = A(v),\qquad A(v)=1-\frac{2v}5-\frac{7v^2}{10}+\frac{v^4}8 .
+\end{aligned}
+\]
+The last inequality uses $t\ge v,\sqrt2\ge7/5$ after expanding the
+constant and linear terms in $d$. Hence it suffices to bound
+$A(v)(U^{12}-1)\le6dU^6$. The following is an exact polynomial identity
+obtained by expanding $U=1+v$ and $d=2v+v^2$ and inserting powers of $v+(1-v)=1$.
+\[
+ 40(6dU^6-A(v)(U^{12}-1))
+  =v^2\sum_{j=0}^{14} b_j v^j(1-v)^{14-j},
+\]
+where the coefficients in ascending order are
+{\small\[
+\begin{aligned}
+(b_j)={}&(672,10640,75936,320260,877174,1607204,1938759,1432520,\\
+  &586584,382864,873727,1149836,792198,283716,41985).
+\end{aligned}
+\]}
+All terms in the sum are nonnegative. This proves the required bound.
+
+The two products inside the brackets of \eqref{lt:cyc} have opposite
+weak signs. The second has absolute value after multiplication
+by $w$ at most $(2-\alpha)x^\alpha W_q$, by the bound on
+$M_q-M_r$ in the proof of Theorem~\ref{lt:local}. Thus the maximum
+of the two bounds suffices. Use
+\[
+ 2\sqrt{W_qW_r}|a_qa_r|\le W_q|a_q|^2+W_r|a_r|^2.
+\]
+Summing over each of the three choices of lowest frequency cancels
+the factor $1/3$ in \eqref{lt:cyc}. Smoothness justifies absolute
+summation. For a resonant triple the determinants
+$p\wedge q,q\wedge r,r\wedge p$ coincide. We may omit all collinear
+triples before applying the estimate. Each of the six resulting
+separated sums then equals $A_\alpha E_s-D_s$. This proves
+\eqref{cu:angular} and the sufficiency of the conditions on $B,C$.
+For any nonzero mode $p$ with $a_p\ne0$ the term $q=p$ contributes
+strictly positively to $D_s$. A single cosine is stationary with
+$D_s=A_\alpha E_s>0$, forcing $B\le C$.
+
+For sharpness fix an integer $J\ge2$ and $s>\alpha$. Put
+$p=(1,0)$ and $q_j=(N+j,N)$, $1\le j\le J$. Give the modes
+$\pm p$ coefficient one and the modes $\pm q_j$ coefficient
+$a=N^{-(\alpha+s)/2}$, setting all other coefficients to zero.
+These data admit smooth solutions on a positive interval by
+Theorem~\ref{lt:local}. In \eqref{lt:cyc}, the only nonzero
+terms arise from $(p,q_j,-q_{j+1})$, $j<J$, their negatives and
+permutations. Indeed the second coordinates force one low and
+two opposite high rows unless all three modes are low, which
+cannot occur. For each of these triples $w=N$ and
+\[
+ \frac{W_{q_{j+1}}}{W_{q_j}}=1+\frac{s}{N}+O_J(N^{-2}),
+ \qquad M_p-M_{q_j}=1+o(1),\qquad
+ N|M_{q_{j+1}}-M_{q_j}|=o(1).
+\]
+The signed coefficient including $p\wedge q_j$ but before
+division by three is $(s+o(1))W_{q_1}$. All twelve orderings
+including sign reversal contribute equally. Hence, for fixed $J$,
+\[
+ E_s'(0)\sim4s(J-1)a^2W_{q_1},\quad
+ E_s(\theta(0))\sim2Ja^2W_{q_1},\quad A_\alpha(\theta(0))\to2 .
+\]
+For fixed $J$ the low modes contribute $O(1)$ to $D_s$, since
+they are parallel only to each other among the supported modes.
+The high modes contribute at most
+$O_J(N^\alpha a) E_s=o(E_s)$. Thus $D_s/(A_\alpha E_s)\to0$.
+A bound at interior times extends to zero by continuity, since all
+series and the differentiated energy series converge uniformly
+on compact intervals of smoothness. Letting $N$ and then $J$ tend
+to infinity gives $C\ge s$.
+\end{proof}
+
+\begin{corollary}\label{cu:cost}
+Suppose a smooth solution has finite lifespan $T_*$. Fix
+$1+\alpha<s\le 6$ and set $Y_s(t)=\|\theta(t)\|_{H^s}$,
+$B_{s,\alpha}=(\sum_k(1+|k|^2)^{\alpha-s})^{1/2}$.
+For $0\le t<T_*$ one has
+\begin{align}
+ 1&\le \tfrac s2 B_{s,\alpha}(T_*-t)Y_s(t),\label{cu:lower}\\
+ \log\frac1{T_*-t}&\le
+ \log\left(\tfrac s2 B_{s,\alpha}Y_s(0)\right)
+ +\tfrac s2\int_0^t A_s^\perp(r)\,dr .\label{cu:work}
+\end{align}
+Suppose $0\le h<1+\alpha$ and $Y_h(t)\le M$ up to $T_*$.
+Set $\sigma=(1+\alpha-h)/(s-h)$. Then
+\begin{equation}\label{cu:interp}
+ 1\le C_{\alpha,s,h} M^{1-\sigma}(T_*-t)Y_s(t)^\sigma .
+\end{equation}
+Writing $X=\log(1/(T_*-t))$, we have
+\begin{equation}\label{cu:end}
+ \int_0^t A_s^\perp(r)\,dr\ge\frac{2X}{s\sigma}-C_{\alpha,s,h,M,f},
+ \qquad
+ \limsup_{t\uparrow T_*}(T_*-t)A_s^\perp(t)\ge\frac{2}{s\sigma}.
+\end{equation}
+In particular $h=0$ always gives the coefficient $2/(1+\alpha)$.
+For $s=3$ and uniformly bounded kinetic energy one can take
+$h=\alpha-1$, which gives $(4-\alpha)/3$.
+\end{corollary}
+
+\begin{proof}
+The norm $Y_0$ is a positive constant since the zero solution is
+global and the scalar square integral is conserved. All quantities
+are continuous on each compact interval of smoothness. By
+\eqref{cu:angular},
+\[
+ |(\log Y_s)'|\le\tfrac s2 A_s^\perp\le\tfrac s2 A_\alpha .
+\]
+Cauchy--Schwarz gives $A_\alpha\le B_{s,\alpha}Y_s$. The derivative
+of $1/Y_s$ is thus at least $-sB_{s,\alpha}/2$. By \eqref{lt:div}
+the reciprocal tends to zero, giving \eqref{cu:lower}.
+Integration of the logarithmic inequality gives \eqref{cu:work}.
+
+Split the sum for $A_\alpha$ at $R\ge1$. Cauchy--Schwarz on each
+part and counting lattice points in dyadic annuli give
+\[
+ A_\alpha\le C_{\alpha,s,h}
+ \big(R^{1+\alpha-h}Y_h+R^{1+\alpha-s}Y_s\big).
+\]
+With $R=(Y_s/Y_h)^{1/(s-h)}$ this becomes
+$A_\alpha\le C_{\alpha,s,h}M^{1-\sigma}Y_s^\sigma$.
+Integrate the lower bound for $(Y_s^{-\sigma})'$ to $T_*$
+to obtain \eqref{cu:interp}.
+Use the logarithmic inequality once more to get
+\eqref{cu:end}, since a smaller upper bound for
+$(T_*-t)A_s^\perp(t)$ throughout a terminal interval would
+contradict the integral bound. The two stated choices of $h$ use
+conservation of $Y_0$ and the velocity multiplier, respectively.
+\end{proof}
+
+\begin{corollary}[Critical norm on a smooth trajectory]\label{cu:critical}
+With $X$ as in Corollary~\ref{cu:cost}, for all sufficiently large $X$,
+\begin{equation}\label{cu:sqrt}
+ \int_0^t\|\theta(r)\|_{H^{1+\alpha}}\,dr
+ \ge \frac{4}{\sqrt{2\pi}}\sqrt{\frac{2-\alpha}{3(1+\alpha)}}\,
+       \sqrt X - C_{\alpha,f}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Put $Y=Y_3$, $\delta=2-\alpha$ and $F=\log(e+Y)$. Split at
+$R=(e+Y)^{1/\delta}$. On the high frequencies the contribution
+to $A_\alpha$ is at most $C_\alpha R^{-\delta}Y\le C_\alpha$.
+On the low frequencies use Cauchy--Schwarz with $Y_{1+\alpha}$,
+and use
+\[
+ \sum_{0<|k|\le R}|k|^{2\alpha}(1+|k|^2)^{-1-\alpha}
+ \le\sum_{0<|k|\le R}|k|^{-2}
+ \le 2\pi\log R+C .
+\]
+Indeed, replacing $|k|^{-2}$ for $|k|\ge2$ by its integral on
+the unit square about $k$ costs $O(|k|^{-3})$, a summable error.
+Thus for some $C_0>0$,
+\[
+ \frac{d}{dt}\sqrt{F+C_0}
+ \le \frac34\sqrt{2\pi/\delta}\,Y_{1+\alpha}+C_\alpha
+\]
+by Theorem~\ref{cu:rate}. Apply \eqref{cu:interp} with $h=0$ to
+get $F\ge 3X/(1+\alpha)-C_{\alpha,f}$. Integration gives
+\eqref{cu:sqrt}, absorbing the finite $C_\alpha T_*$ into the
+additive constant.
+\end{proof}
+
+The optimal coefficient in Theorem~\ref{cu:rate} concerns
+instantaneous derivatives. We do not know if the lower bounds
+in \eqref{cu:end} or \eqref{cu:sqrt} are attained by singular solutions.

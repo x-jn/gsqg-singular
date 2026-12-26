@@ -1,0 +1,170 @@
+% Jianuo Xu. CC BY 4.0.
+% Requires amsmath, amssymb and the theorem environment.
+% The only external label used here is lt:local.
+% Lean: GsqgSingular.RateExample.log_power_iff, abs_log_power,
+% necessary_log, no_sublog, relative_at_time, no_prefactor_at_time.
+% The exact six-mode computation is RateExample.rate_eq.
+% The two-sided time criterion is GsqgSingular.realize_slice_iff.
+\section{The sharp logarithmic cost at the inactive endpoint}\label{ls:sec}
+
+The nonlinearity vanishes at $\alpha=2$. For a related long-time
+analysis using a regularized multiplier see \cite{CJNO}. We ask how much of this
+cancellation survives in the instantaneous growth of a Sobolev norm.
+The answer depends on the separation of the interacting frequencies.
+
+Use Fourier coefficients normalized by the area of the torus. For a
+real mean-zero field $f$ write $a_k=\widehat f(k)$ and set
+\[
+ W_k=(1+|k|^2)^m,\qquad L(x)=1+\log(1+x^2),\qquad
+ A_\alpha(f)=\sum_{k\ne0}|k|^\alpha |a_k| .
+\]
+For a radial weight $B$ define
+\[
+ E_{m,B}(f)=\sum_k B(|k|)W_k|a_k|^2,\qquad E_m=E_{m,1}.
+\]
+We use $E_{m,B}$ only when the series converges absolutely.
+For $B=L^\gamma$ with any real $\gamma$ this holds for every
+smooth $f$, since $1\le L(x)\le 1+x^2$.
+
+\begin{theorem}\label{ls:sharp}
+Fix an integer $m\ge2$ and times $0<t<S$. For $\gamma\in\mathbb R$,
+there is a constant $C>0$ such that
+\begin{equation}\label{ls:target}
+ \frac{d}{dt}E_m(\theta(t))
+ \le C(2-\alpha) A_\alpha(\theta(t)) E_{m,L^\gamma}(\theta(t))
+\end{equation}
+for all $\alpha$ sufficiently close to $2$ from below and every
+smooth real mean-zero solution on $[0,S]$ if and only if $\gamma\ge1$.
+For $\gamma\ge1$ one may take $C=4^m$ on $1<\alpha\le2$, with
+the absolute value of the derivative on the left.
+
+More generally, the estimate with $C L^\gamma$ replaced by a fixed
+radial weight $B(x)=o(\log x)$ is impossible, even if required only
+when $E_{m,B}$ converges absolutely at the specified time.
+\end{theorem}
+
+\begin{proof}
+Write $\delta=2-\alpha$ and $M_k=|k|^{-\delta}$ for $k\ne0$,
+with $M_0=0$. For $p+q+r=0$ let $p\wedge q=p_1q_2-p_2q_1$ and put
+\[
+ \mathcal C(p,q,r)=(p\wedge q)
+ \big[(W_r-W_q)(M_p-M_q)+(W_q-W_p)(M_r-M_q)\big].
+\]
+For $a_k=\widehat{\theta(t)}(k)$ the equation gives
+$\dot a_k=\sum_{p+q=k}(p\wedge q)M_p a_p a_q$.
+Averaging over the six permutations gives
+\begin{equation}\label{ls:cycle}
+ \frac{d}{dt} E_m(\theta(t))
+ =\frac13\sum_{p+q+r=0}\mathcal C(p,q,r)\,
+       \operatorname{Re}(a_p a_q a_r).
+\end{equation}
+Indeed $\overline{a_{p+q}}=a_r$, and the sum of the six coefficients
+$(p\wedge q)M_p W_r$ is $\mathcal C(p,q,r)$. The factor $2$ from
+differentiating the squared norm gives $2/6$. Joint smoothness on
+the compact interval gives rapid decay of both $a$ and $\dot a$
+uniformly in time, justifying differentiation and rearrangement.
+
+\paragraph{Upper bound.}
+The coefficient is symmetric and vanishes if any frequency is zero.
+Order the lengths as $1\le x=|p|\le y=|q|\le z=|r|$. Since
+$z-y\le x$ and $z\le2y$, one has
+\[
+ 0\le W_r-W_q\le(4^m-1)\frac{x}{y}W_q.
+\]
+In fact $d=(1+z^2)/(1+y^2)$ satisfies $1\le d\le4$ and
+$d-1\le3x/y$. Sum the geometric series for $d^m-1$.
+Also,
+\[
+ 0\le M_p-M_q\le\delta x^{-\delta}\log(y/x),\qquad
+ 0\le M_q-M_r\le\delta x y^{-1-\delta}.
+\]
+Using $|p\wedge q|\le xy$ yields
+\[
+ |\mathcal C(p,q,r)|\le
+ \delta x^\alpha W_q\big[1+(4^m-1)\log(y/x)\big]
+ \le\delta 4^m x^\alpha W_q L(y).
+\]
+Put $b_k=|k|^\alpha |a_k|$ and $c_k=L(|k|)W_k|a_k|^2$.
+Since $2W_q L(y)|a_q a_r|\le c_q+c_r$, at any ordering we have
+\[
+ |\mathcal C(p,q,r)a_p a_q a_r|
+ \le\frac{\delta 4^m}{2}\sum_{\rm cyc} b_p(c_q+c_r).
+\]
+Each of the six products sums to $A_\alpha E_{m,L}$ on the resonance
+plane. This proves the absolute bound by \eqref{ls:cycle}, since
+$L^\gamma\ge L$ for $\gamma\ge1$.
+
+\paragraph{Testing a prescribed interior time.}
+Every smooth real mean-zero field $f$ occurs up to a positive amplitude
+factor at the chosen time $t$ of a solution smooth on $[0,S]$.
+Indeed, Theorem~\ref{lt:local} gives forward solutions from $f$ and
+$-f$ on a common positive interval. Negating the scalar and reversing
+time in the second solution gives the backward solution from $f$.
+To see joint smoothness across the joining time, restart the backward
+trajectory at its left endpoint. Theorem~\ref{lt:local} extends the
+resulting solution strictly beyond the regular joining time, and
+uniqueness identifies it on the overlap with the forward solution.
+This gives a smooth solution $F$ on $[-h,h]$ with $F(0)=f$ for some
+$h>0$. For sufficiently small $a>0$, the function
+$\theta(s)=a F(a(s-t))$ solves the equation throughout $[0,S]$ and
+has $\theta(t)=af$. Its initial mean is zero by incompressibility.
+Both sides of the proposed estimate scale by $a^3$.
+Consequently we can test the cubic expression in \eqref{ls:cycle}
+at $f$ itself, even for an estimate restricted to this one pair $t,S$.
+
+\paragraph{A test at each scale.}
+For an integer $n\ge1$ take
+\[
+ p=(1,0),\qquad q=(n,n),\qquad r=-p-q,\qquad
+ y=\sqrt2\,n,\qquad z=\sqrt{2n^2+2n+1}.
+\]
+Let $f$ have coefficients $1$ at $\pm p$ and
+$b=W_q^{-1/2}$ at $\pm q,\pm r$, with all others zero.
+Since $m\ge2$, $b y^2\le1$ and $z\le2y$. Thus
+\[
+ \begin{aligned}
+ A_\alpha(f)&=2\big(1+b(y^\alpha+z^\alpha)\big)\le12,\\
+ E_m(f)&=2(2^m+1+W_r/W_q)\le H_m:=2(2^m+1+4^m).
+ \end{aligned}
+\]
+A repeated pair of parallel inputs gives zero determinant.
+For one frequency from each of the three pairs, linear independence
+of $p,q$ forces all three signs to agree. The two signs and six
+permutations in \eqref{ls:cycle} therefore give exactly
+$4b^2\mathcal C(p,q,r)$ at $f$.
+
+Here $p\wedge q=n$. Bernoulli's inequality and
+$n(2n+1)\ge1+2n^2$ give
+\[
+ n(W_r-W_q)\ge m W_q,\qquad
+ n(M_q-M_r)\le\delta y^{-\delta}\le\delta .
+\]
+Fix $n$ first and take $\alpha<2$ sufficiently close to $2$ that
+$\delta\log y\le1$. For $0\le u\le1$ we have
+$1-e^{-u}\ge u/(1+u)\ge u/2$. Hence
+\[
+ 4b^2\mathcal C(p,q,r)\ge \delta(2m\log y-4).
+\]
+If an estimate with radial weight $B$ holds for all exponents close
+enough to $2$ from below, we can choose $\alpha$ in this range as well.
+Cancelling $\delta>0$ gives, for every $n\ge1$,
+\begin{equation}\label{ls:necessary}
+ 2m\log y-4\le12 H_m\max\{0,B(1),B(y),B(z)\}.
+\end{equation}
+Both $y$ and $z$ lie in $[n,3n]$. Thus $B(x)=o(\log x)$ contradicts
+\eqref{ls:necessary} as $n\to\infty$, without any monotonicity
+assumption. This applies to $B=C L^\gamma$ whenever $\gamma<1$.
+\end{proof}
+
+The same calculation explains the failure of every vanishing
+prefactor for the unweighted energy. Fix $1<\alpha<2$ first and then
+take $n$ arbitrarily large with $y^{-\delta}\le1/4$. Now
+$M_p-M_q\ge3/4$ and $n(M_q-M_r)\le1/4$, so that
+$4b^2\mathcal C(p,q,r)\ge 3m-1\ge2m$.
+After the time placement above, the resulting smooth solution satisfies
+\[
+ \frac{d}{dt} E_m(\theta(t))>
+ \frac{m}{12H_m} A_\alpha(\theta(t)) E_m(\theta(t)).
+\]
+The data here depend on the exponent and frequency.
+The estimate concerns the instantaneous rate at one time.

@@ -1,0 +1,564 @@
+% Jianuo Xu. CC BY 4.0.
+% Frames and exterior fields adapted from Silvestre and Xu
+% (5315524442723829cee65b04dccfa85617ac1f0a).
+\section{A global comparison profile for a moving strip}\label{gb:sec}
+
+We use the moving strip frame of \cite[Section~6]{Xu}, based on
+\cite{Silvestre}. Our comparison on the whole torus has two
+parts. A transported transverse coordinate controls the self-interaction
+of a long unmodulated strip. The localized wave changes this profile only
+in a central box. We use a local energy estimate only between
+fields whose velocities have already been bounded.
+
+Fix a moving strip $j\ge2$, let $p=j-1$, and write $g=g_p$,
+$R=g(T)$, $\delta=w/g$, $a=a_j=H(w/R)^\alpha$ and
+$\nu=a\delta^{-\alpha}$. Throughout this section $1<\alpha<2$,
+$q=\alpha-1$, $\beta=2-\alpha$,
+\[
+ w=e^{-l^{9/10}},\qquad D=e^{(\alpha/100)\sqrt l},\quad
+ d=D^{1-q/20},\qquad R_b=DQ^{1000},\qquad M_a=Q^{C_M}.
+\]
+Choose the bump in the definition of the strip profile $b$ and the
+cutoff $\eta_0$ of \eqref{ep:base} of Gevrey class two. For instance one can
+rescale the product of $e^{-1/t}{\bf1}_{t>0}$ and
+$e^{-1/(1-t)}{\bf1}_{t<1}$ to a prescribed interval. Integrals,
+products and fixed dilations preserve the derivative bounds
+$C^{m+1}(m!)^2$. The bounds for the exponential at zero follow from
+Cauchy's inequality on the circle of radius $t/2$ and
+$\sup_{t>0}t^{-m}e^{-c/t}\le c^{-m}m!$.
+Use $0\le\eta_0\le1$, even, with
+\[
+ \eta_0=1\text{ on }[-.6,.6],\qquad
+ \operatorname{supp}\eta_0\subset[-.9,.9].
+\]
+The initial value of the
+unmodulated strip in physical coordinates is
+\begin{equation}\label{gb:initial}
+ B^0(z)=\eta_0(z_1/(wR_b)) b(z_2/w),
+\end{equation}
+extended periodically from the central period cell.
+
+Fix $C_M\ge8$. Work on a prefix $[0,T']$ with $0<T'\le T$,
+under the hypotheses of Section~\ref{os:sec}, including
+\eqref{ot:stretch} for the prescribed frames on $[0,T]$,
+\eqref{os:plateau} and the stated profile expansions on the
+prefix, and $|a q_j+\theta_{>j}|\le2a$. All actual scalar fields
+are even and continuous in time into $C^\infty$ on the whole
+torus on this prefix. Their smooth norms may be arbitrarily large.
+Every lower threshold on $l$ in this section can depend on $C_M$
+and the fixed parameters, uniformly in $T'$ and in these histories.
+We use $K=K_{\delta d}^{O}$ for the compact physical kernel and $K_d$
+for the corresponding scaled kernel. Let $V_{\rm ext}$ be the actual
+exterior field in \eqref{os:ext}, namely
+\[
+ V_{\rm ext}=U_{\le p}+(\mathcal U-K)(a q_j+\theta_{>j}).
+\]
+This odd divergence-free field is continuous in time into
+$C^\infty$ at fixed scales, by differentiating the potential
+convolutions on the inputs. We construct the global profile only
+after the smooth histories have been supplied. The map choosing
+the initial data uses \eqref{gb:initial} and the local packet.
+
+\subsection{Test directions along the exterior flow}
+
+Write $\Phi_{t,u}$ for the map from time $t$ to time $u$ of
+$V_{\rm ext}$, and $\mathcal S(t)=\Phi_{0,t}(\operatorname{supp} B^0)$.
+By Lemma~\ref{os:high}, the initial radius in units of $w$ and
+the integral of $|V_{\rm f}|/\delta$ are bounded in sum by
+$2R_b+TQ^C$. Proposition~\ref{os:trajectories} therefore puts
+the whole support in the tube $\mathcal P_p(t)$ and gives
+\eqref{os:support}. Put
+\[
+ h=\exp(l^{1/3}),\qquad Y_t(z)=(\Phi_{t,0}z)_2/w .
+\]
+Only $dY_t$ will be used. This one-form is independent of the
+choice of a local lift. Its pullback by $\Phi_{s,t}$ equals $dY_s$.
+
+For $z,z'\in\mathcal S(t)$ with $|z-z'|\le2h\delta(t)$,
+\begin{equation}\label{gb:geometry}
+ \delta(t)|dY_t(z)|\le Q^5,\qquad
+ \delta(t)|dY_t(z)-dY_t(z')|\le e^{-c\sqrt l}.
+\end{equation}
+In fact, the backward first variation from $t$ to $s\le t$
+has norm at most $Q^5\delta(s)/\delta(t)$ by \eqref{os:propbound},
+and $\delta(0)=w$. For the second estimate take the two backward
+paths in the central lift of the tube. The bound \eqref{os:support}
+ensures that their final difference is the short lift, even at
+$p=1$ since $l^6\ll\mathsf L$.
+Their difference solves the linear equation with $DV_{\rm ext}$
+averaged on the joining segment, which stays in the convex lifted
+tube. Thus the distance at $s$ is at most $2hQ^5\delta(s)$.
+By \eqref{os:gevrey} the coefficient matrices along the two paths
+differ by at most $h Q^C e^{-\tilde c\sqrt l}$. The variation of
+constants formula for the difference of the first variations
+places this error between two backward propagators with product
+of norms at most $Q^{10}w/\delta(t)$. Integrating for at most
+$T\le Q$ and dividing by $w$ proves \eqref{gb:geometry}.
+
+Let $P(s,u)$ run over the propagators of
+Proposition~\ref{os:prop}, from $u$ to $s$. Define
+\begin{equation}\label{gb:future}
+ E_t=\bigcup_{t\le u\le T',\,P} P(t,u)\delta(u)\overline B(0,1),
+ \qquad
+ \mathcal V_t(z)=hE_t\cap\{v:|dY_t(z)v|\le1\}.
+\end{equation}
+These sets are balanced, meaning they are invariant under sign
+change and contraction towards zero. The inclusion of $u=t$ and
+\eqref{os:propbound} give
+$\delta(t)\overline B(0,1)\subset E_t\subset
+Q^5\delta(t)\overline B(0,1)$. Concatenating at $t$ with a support
+trajectory on $[s,t]$ gives $D\Phi_{t,s}(z)E_t\subset E_s$.
+Consequently, for $z\in\mathcal S(t)$,
+\begin{equation}\label{gb:contract}
+ \begin{gathered}
+ Q^{-5}\delta(t)\overline B(0,1)\subset \mathcal V_t(z)
+       \subset hQ^5\delta(t)\overline B(0,1),\\
+ D\Phi_{t,s}(z)\mathcal V_t(z)\subset \mathcal V_s(\Phi_{t,s}z) \qquad (s\le t).
+ \end{gathered}
+\end{equation}
+For the points in \eqref{gb:geometry} we also have
+\begin{equation}\label{gb:parallel}
+ \mathcal V_t(z)\subset (1+\epsilon_l)\mathcal V_t(z'),\qquad
+ \epsilon_l=e^{-c_2\sqrt l}.
+\end{equation}
+Indeed, pairing $dY_t(z')-dY_t(z)$ with a test vector costs at most
+$hQ^5 e^{-c\sqrt l}$. The set $E_t$ is independent of the base point.
+
+\subsection{Transport and self-interaction}
+
+Write $V=V_{\rm ext}$. All functions tested below are smooth in
+space. We need only orders $m\le Q^{C_M+1}$. In particular
+$\log m=O_{C_M}((\log L)^2)=o(l^{1/3})$ for $m\ge1$.
+Define
+\[
+ [f]_{k,t}=\sup_{z\in\mathcal S(t),\,v_i\in \mathcal V_t(z)}
+              |D^k f(z)[v_1,\dots,v_k]|,\qquad
+ \|f\|_{m,t}=\max_{0\le k\le m}\frac{[f]_{k,t}}{A^k(k!)^\sigma},
+ \quad A=Q^{C_{\rm a}},\quad \sigma=4.
+\]
+We may take $C_{\rm a}=7$, independently of $C_M$.
+For scalar inputs supported in $\mathcal S(t)$, this controls ordinary derivatives
+on the whole torus by the first inclusion in \eqref{gb:contract}. In particular a fixed
+low derivative costs $\delta^{-k}Q^{C_k}$. By \eqref{gb:contract} and $Y_0=z_2/w$,
+at time zero a test vector has vertical component of length at most $w$
+and horizontal component of length at most $hQ^5w$. Since $R_b\gg
+hQ^5$, the Gevrey-two bounds on the two factors of $B^0$ give
+$\|B^0\|_{m,0}\le1$.
+
+First, for $f$ supported in $\mathcal S(u)$, $u\le t$,
+\begin{equation}\label{gb:propagate}
+      \|f\circ\Phi_{t,u}\|_{m,t}\le 2\|f\|_{m,u}.
+\end{equation}
+Here is a direct jet estimate. Write $F(s)=f\circ\Phi_{s,u}$.
+Propagate any $k$ test vectors at $z\in\mathcal S(t)$ back along
+$x(s)=\Phi_{t,s}z$ by $v_i'=DV(s,x(s))v_i$.
+They stay in $\mathcal V_s(x(s))$ by \eqref{gb:contract}. Differentiating the equation
+$(\partial_s+V\cdot\nabla)F=0$ gives
+\[
+ \frac{d}{ds}D^kF(s,x(s))[v_1,\ldots,v_k]
+  =-\sum_{I\subseteq\{1,\ldots,k\},\ |I|\ge2}
+   D^{k-|I|+1}F[D^{|I|}V[v_I],v_{I^c}].
+\]
+Terms with one derivative on the drift cancel against $v_i'$.
+For $r=|I|\ge2$, \eqref{os:gevrey} and the two ball bounds in \eqref{gb:contract} give
+$D^rV[v_I]\in e^{-c_2\sqrt l(r-1)}\mathcal V_s(x(s))$. The norm
+denominators increase with the order. With
+$M=\sup_{u\le s\le t}\|F(s)\|_{m,s}$, finite by smoothness at
+fixed scales, integrate this identity from $u$ to each endpoint
+in the interval to get
+\[
+ M\le\|f\|_{m,u}+
+ TM\sum_{r=2}^m m^r e^{-c_2\sqrt l(r-1)}\le\|f\|_{m,u}+M/2 .
+\]
+The last inequality holds uniformly up to the allowed order. This
+proves \eqref{gb:propagate}.
+
+Second, define the dimensionless potential and bracket at each fixed time,
+with $O=O_j(t)$, by
+\[
+ \mathcal P_t f(z)=\int_{\mathbb R^2}G_d(O^t X) f(z-\delta X)\,dX,
+ \qquad
+ \mathcal B_t(f,g)=\delta^2 J\nabla\mathcal P_t f\cdot\nabla g .
+\]
+Thus $aKf\cdot\nabla g=\nu\mathcal B_t(f,g)$ for the physical
+kernel $K$, by homogeneity of $G$ and the two spatial derivatives.
+For $f,g$ supported in $\mathcal S(t)$ one has
+\begin{equation}\label{gb:power}
+ [\mathcal P_t f]_{k,t}
+   \le C h^{2-\alpha} A^k(k!)^\sigma \|f\|_{m,t}
+                          \qquad(1\le k\le m),
+\end{equation}
+\begin{equation}\label{gb:bracket}
+ \|\mathcal B_t(f,g)\|_{m-1,t}
+   \le C Q^C h^{1-\alpha} A^2m^{2\sigma}
+                 \|f\|_{m,t}\|g\|_{m,t} \qquad(m\ge1).
+\end{equation}
+
+To prove \eqref{gb:power}, split the kernel in $X$ using a radial Gevrey-two cutoff
+equal to one on $|X|\le h$, zero for $|X|\ge2h$. Here $2h<d/2$.
+The near kernel has $L^1$ norm at most $Ch^{2-\alpha}$.
+Pass the derivatives to $f$ at fixed $X$. Wherever its derivatives
+are nonzero, $z-\delta X\in\mathcal S(t)$, so \eqref{gb:parallel}
+costs at most $(1+\epsilon_l)^k\le2$. The far kernel $G^{\rm f}$
+satisfies
+\[
+     \|D^k G^{\rm f}\|_1
+          \le C^{k+1}(k!)^2 h^{2-\alpha-k}\qquad (k\ge1).
+\]
+This follows by the cutoff product rule on annuli of sizes $h,d$
+and integration of $r^{1-\alpha-k}$ over $r\ge h$. The latter
+integral is finite at $k=1$ since $\alpha>1$.
+Integrate by parts on the far term. Each direction costs at most
+$hQ^5$ in the $X$ variable, canceled in its power of $h$ by
+one kernel derivative. Taking $C_{\rm a}$ large proves \eqref{gb:power}. No estimate
+for the zeroth derivative of the far potential is needed.
+
+For the determinant in \eqref{gb:bracket}, at any fixed $z$ take orthogonal unit
+vectors $e_T,e_N$ with $dY_t(z)e_T=0$. Both
+\[
+       h\delta e_T,\qquad
+       \delta e_N/(1+\delta|dY_t(z)|)
+\]
+belong to $\mathcal V_t(z)$. Thus for any two covectors $\xi,\zeta$,
+\[
+ \delta^2|\det(\xi,\zeta)|
+   \le 2(1+\delta|dY_t|)h^{-1}
+           \sup_{v\in \mathcal V_t(z)}|\xi(v)|\sup_{v\in \mathcal V_t(z)}|\zeta(v)|.
+\]
+Use this inequality \emph{after} differentiating the bracket in constant
+directions. Each term pairs two covectors, obtained by freezing all
+but the last slot in derivatives of orders $r+1,k-r+1$ of the two
+factors. For $k\le m-1$ gain $C Q^C/h$ by \eqref{gb:geometry}, then use \eqref{gb:power}.
+The two extra derivative weights cost at most $A^2m^{2\sigma}$.
+The remaining sum is bounded by
+$\sum_{r=0}^k\binom{k}{r}^{1-\sigma}\le C$.
+This proves \eqref{gb:bracket} and shows the exact use of the exponent
+$(2-\alpha)-1=1-\alpha<0$.
+
+\subsection{Finite expansions of the global unmodulated profile}
+
+For a physical function write
+\[
+ |f|_{m,\delta}=\max_{|\gamma|\le m}
+          \delta^{|\gamma|}\|\partial^\gamma f\|_\infty.
+\]
+We use spatial derivatives only in this notation.
+\begin{proposition}\label{gb:bare}
+For all sufficiently large $l$ there is a spatially smooth even
+profile $B$ with $B(0)=B^0$, continuous in time with all
+spatial derivatives and $C^1$ in time, such that
+\begin{gather}
+ \operatorname{supp}B(t)\subset\mathcal S(t),\qquad
+ |B(t)|_{40,\delta(t)}\le Q^{C_{\rm b}},\label{gb:regular}\\
+ \left|\partial_t B+(V_{\rm ext}+a KB)\cdot\nabla B
+          \right|_{40,\delta(t)}\le e^{-50000M_a}.
+ \label{gb:residual}
+\end{gather}
+Here $C_{\rm b}$ is independent of $C_M$. On any open set where
+$B^0$ is constant, $B(t)$ takes that same value on the image of
+the set under $\Phi_{0,t}$.
+\end{proposition}
+
+\begin{proof}
+Set $n=\lceil M_a\rceil$, $m_*=41+n$, and write
+$T_{t,u}f=f\circ\Phi_{t,u}$. Recursively set
+\[
+ \begin{split}
+ B_0(t)&=T_{t,0}B^0,\\
+ B_i(t)&=-\int_0^t \nu(u) T_{t,u}
+          \sum_{r+s=i-1}\mathcal B_u(B_r(u),B_s(u))\,du
+                         \qquad(1\le i\le n).
+ \end{split}
+\]
+All time integrations are of ordinary smooth spatial functions
+with continuous time dependence at fixed scales. The bracket
+vanishes off the support of the second argument. Induction gives
+$\operatorname{supp} B_i(t)\subset\mathcal S(t)$. On the advected image
+of any open set where $B^0$ is constant, $B_i=0$ for $i\ge1$,
+since the second argument is spatially constant there. Oddness of
+the drift and evenness of the potential give evenness of every
+coefficient.
+
+For $b_i=\sup_{0\le t\le T'}\|B_i(t)\|_{m_*-i,t}$, \eqref{gb:propagate} and \eqref{gb:bracket}
+give $b_0\le2$ and
+\[
+ b_i\le P\sum_{r+s=i-1} b_r b_s,\qquad
+ P=C Q^C(1+T) H A^2m_*^{2\sigma}h^{-q}
+        \le e^{-q l^{1/3}/2}.
+\]
+The last inequality holds for fixed $C_M$ once $l$ is large.
+There is no regularity requirement on the time variation of the norms.
+One estimates the integral tested at each fixed endpoint with the
+uniform bounds on the integrands. The Catalan recursion, using $\frac1{i+1}\binom{2i}{i}\le4^i$, gives
+$b_i\le2(8P)^i$.
+
+Put $B=\sum_{i=0}^n B_i$. Its order-41 norm stays bounded by four.
+Its residual in the bare equation is exactly
+\[
+  (\partial_t+V\cdot\nabla)B+a K B\cdot\nabla B
+      =\nu\sum_{0\le r,s\le n,\ r+s\ge n}\mathcal B_t(B_r,B_s).
+\]
+By \eqref{gb:bracket} the order-40 norm is at most
+$4P(n+1)^2(8P)^n$. Converting to ordinary derivatives scaled by
+$\delta(t)$ costs at most $Q^{C_{40}}$, independently of $C_M$.
+This yields the required $e^{-50000M_a}$ residual, because
+$-\log(8P)\to\infty$, and gives the scaled low derivatives
+$Q^{C_{40}}$.
+\end{proof}
+
+\subsection{Central comparison of the two unmodulated profiles}
+
+Let $Z=(X,Y)$, put $\bar B(t,Z)=B(t,\delta O Z)$ with periodic
+lifting, and assume that on the prefix the prescribed exterior
+field $V_0$ in the strip equations is
+\begin{equation}\label{gb:extension}
+ V_0(t,Z)=\delta^{-1}O^t
+       (V_{\rm ext}(t,\delta O Z)-M_p(t)\delta O Z)
+        \qquad(|X|,|Y|\le 2R_b)
+\end{equation}
+and satisfies (H3). Let $W_b$ be the slow profile of
+Corollary~\ref{ep:slow}. In particular $W_b(0)=b$ and its
+spatial derivatives through order forty are bounded by a fixed
+constant for large $l$.
+
+\begin{lemma}\label{gb:central}
+On the prefix, for all sufficiently large $l$ and $C_M\ge8$,
+\[
+ \begin{split}
+ \bar B(t,Z)&=1\qquad(|X|\le4D,\ |Y|\le1/2),\\
+ \|\bar B(t)-W_b(t)\|_{C^{12}(\{|Z|_\infty\le4D\})}
+       &\le e^{-15000M_a}.
+ \end{split}
+\]
+\end{lemma}
+\begin{proof}
+For the first statement follow the $V_{\rm ext}$ trajectory
+backwards. In the strip variables it obeys
+$\dot X=2\chi X+b_*Y+(V_0)_1$ and $\dot Y=(V_0)_2$ as long as
+it is in the box of \eqref{gb:extension}. There the change of $Y$
+is at most $T C_V D^{-q/2}<1/10$. The variation of constants
+formula for $X$, with $g(u)^2/g(t)^2\le4$ for $u\le t$, gives
+$|X(u)|\le16D+C T(1+H_p)<R_b/2$. These strict bounds continue
+the trajectory in the box back to time zero. The initial point
+lies in the open plateau of $B^0$, so Proposition~\ref{gb:bare}
+applies.
+
+For the comparison let $e=\bar B-W_b$. The residual estimate
+\eqref{gb:residual}, transformed to the
+strip variables, and the slow equation \eqref{ep:sloweq} give
+on $|X|,|Y|\le R_b$
+\begin{equation}\label{gb:local}
+ \big(\mathcal A+(V_0+\nu K_d\bar B)\cdot\nabla\big)e
+     =-\nu(K_d e)\cdot\nabla W_b+\mathcal R,\qquad
+ |\mathcal R|\le e^{-49000M_a}.
+\end{equation}
+Here $\zeta=1$ wherever $\nabla W_b\ne0$.
+Indeed $\delta'/\delta=-\chi$ and
+$O'=(J\mathbf e\cdot M_p \mathbf e)JO$ for $\mathbf e=Oe_1$. Subtracting $M_p z$ from the physical
+velocity gives $\mathcal A$ for the remaining affine drift,
+and $\delta^{-1}O^t a(K B)(\delta O Z)=\nu K_d\bar B(Z)$ by
+scaling. Here $K_d$ is applied on the plane. Its compact kernel
+samples only the central period cell in this calculation since
+$\delta R_b\le2wR_b=o(1)$. The residual bound follows from
+\eqref{gb:residual} and \eqref{ep:v0}, the latter needed only
+where $\nabla W_b\ne0$. The velocity in the transport term here
+has the known bound
+\[
+ \|K_d\bar B\|_\infty\le C\|\bar B\|_{C_b^1}\le Q^C .
+\]
+Indeed subtract the value at the center for distances below
+one. At greater distances the absolute kernel integral is bounded
+uniformly since $\alpha>1$.
+
+Define
+\[
+ B_*(t)=g(t)^2/R^2+Q^3\int_t^T g(t)^2/g(u)^2\,du,\qquad
+ \Omega_\xi(t)=\{|X|\le B_*(t)\xi,\ |Y|\le\xi\}.
+\]
+Thus $B_*'=2\chi B_*-Q^3$ and $1\le B_*\le Q^4$.
+For the lower bound differentiate $(B_*-1)/g^2$ and use
+$2|\chi|<Q^3$. Let $n=\lceil 10000 M_a\rceil$,
+$\Delta=D/n$ and $\xi_i=6D-i\Delta$, $0\le i\le n$.
+Let $\phi_i$ be a product of two fixed smooth nonincreasing
+cutoff functions valued in $[0,1]$, one on $(-\infty,0]$ and
+zero on $[1/2,\infty)$, applied to
+$(|X|/B_*-\xi_i)/\Delta$ and $(|Y|-\xi_i)/\Delta$.
+We have $\mathcal A\phi_i\le0$. In fact where the horizontal
+factor varies and the other factor is positive,
+\[
+ \mathcal A(|X|/B_*)=
+ B_*^{-1}\big(Q^3 |X|/B_*+\operatorname{sgn}(X)b_*Y\big)\ge0 .
+\]
+Moreover $|\nabla\phi_i|\le C/\Delta$,
+$\phi_i=1$ on $\Omega_{\xi_i}$ and the entire closed
+$d$-neighborhood of its support in the maximum norm is in
+$\Omega_{\xi_{i-1}}$ for $i\ge1$, since $nd/D=o(1)$.
+All these boxes lie in $|Z|_\infty\le R_b/2$.
+
+For $E_i=\delta^2\int_{\Omega_{\xi_i}}e^2$ we claim
+\[
+ E_i(t)\le e^{-90000M_a}
+       +Q^4\int_0^t E_{i-1}(u)\,du,\qquad 1\le i\le n.
+\]
+Indeed the transport derivative of $\delta^2\int\phi_i e^2$
+has no volume term since $(\delta^2)'=-2\chi\delta^2$.
+The part with the derivative of the cutoff is bounded above by
+$CQ^C E_{i-1}/\Delta\le E_{i-1}$. For the principal value term
+use oddness on symmetric truncations to get
+\[
+ \begin{split}
+ 2\int \phi_i e\,\nabla W_b\cdot K_d e
+   &=\iint e(Z)e(Z')\,k_d(Z-Z')\cdot
+                      (\mathfrak a(Z)-\mathfrak a(Z'))\,dZ'\,dZ,
+ \\
+ \mathfrak a&=\phi_i\nabla W_b .
+ \end{split}
+\]
+Both arguments are in $\Omega_{\xi_{i-1}}$ wherever the integrand
+is nonzero. The integrable majorant for the coefficient is
+$C\min(1,|Z-Z'|)|Z-Z'|^{-1-\alpha}$, since the Lipschitz norm
+of $\mathfrak a$ is bounded. Convolution bounds this term by
+$C\delta^{-2}E_{i-1}$. The residual contributes at most
+$E_{i-1}+C e^{-98000M_a}$ after multiplying by $\delta^2$, since
+the physical areas are bounded. At time zero the cutoff supports
+lie in $|X|\le B_*(0)(6D+\Delta/2)<R_b/2$. Thus
+\eqref{gb:initial} and $W_b(0)=b$ give zero initial energy.
+Using $\nu\le4H\le4Q^{25/9}$ in the coefficient of $E_{i-1}$
+and integrating from zero proves the claim.
+
+We have $\sup_t E_0\le Q^C$. Iteration now gives
+\[
+ E_n(t)\le e^{-90000M_a} e^{Q^4 T}
+             +Q^C (Q^4 T)^n/n!\le e^{-80000M_a}.
+\]
+We used $Q^4T=o(M_a)$ and $n!\ge(n/e)^n$.
+Since $\delta^{-1}\le e^{Cl}$, the unweighted $L^2$ norm on
+$|Z|_\infty\le5D$ is at most $e^{-39000M_a}$.
+On any ball of radius two centered in $|Z|_\infty\le4D$ the
+$C^{40}$ bound from Proposition~\ref{gb:bare} and the slow
+profile is at most $Q^C$. After multiplication by a smooth local
+cutoff, interpolation from $L^2$ to $H^{40}$ gives the asserted
+estimate by $H^{14}(\mathbb R^2)\subset C_b^{12}(\mathbb R^2)$.
+\end{proof}
+
+\subsection{Joining the local wave to the global profile}
+
+Assume also that the actual younger scalar $\theta_{>j}$ is
+supported in the physical image of
+$\{|X|\le Q^{C_p},\ |Y|\le l^{-30}\}$ and that its scaled version
+$\vartheta=\delta^{-\alpha}\theta_{>j}(t,\delta O Z)$, extended
+by zero from the central period cell, is the input of
+Lemma~\ref{ep:field}. Here the smooth younger scalar is supported
+strictly inside the cell. Hence $V_1=K_d\vartheta$ is defined on
+the entire plane, including the support of its input. In the
+central box the physical $K\theta_{>j}$ becomes $V_1$ after scaling
+the velocity by $\delta^{-1}O^t$. On the torus its support is
+contained in the physical image of $|Z|_\infty\le Q^{C_p}+2d$.
+On $|Y|\ge1/3$ the derivatives of $V_1$ through any fixed
+order are bounded by $C_m\|\vartheta\|_1$, by the distance from
+the input. This assertion about derivatives is used only away
+from the support of the younger scalar.
+
+\begin{proposition}[Global profile]\label{gb:glue}
+Under the preceding assumptions let $W$ be the local wave of
+Corollary~\ref{ep:inner}, and take the initial datum $q^0$ of
+Lemma~\ref{ep:glue} with the same cutoff as in \eqref{gb:initial},
+extended periodically from the central cell.
+With the added term extended by zero from the central cell, put
+\begin{equation}\label{gb:profile}
+ G_j(t,\delta O Z)=\bar B(t,Z)
+       +W(t,Z)-W_b(t,Z).
+\end{equation}
+The profile is even, continuous in time through eight spatial
+derivatives, and piecewise continuously differentiable in time
+through six spatial derivatives. It satisfies
+\begin{gather}
+ |G_j(t)|_{8,\delta(t)}\le Q^{C_G},\qquad
+ |G_j(0)-q^0|_{8,w}\le e^{-90M_a},\label{gb:gnorm}\\
+ \left|\partial_t G_j+
+  (V_{\rm ext}+aK G_j+K\theta_{>j})\cdot\nabla G_j
+                  \right|_{6,\delta(t)}\le e^{-80M_a}.
+       \label{gb:gres}
+\end{gather}
+The constant $C_G$ is independent of $C_M$. In particular
+the initial and residual errors are at most $e^{-40M_a}$ also
+in the normalized spatial $H^6$ norm
+$(\sum_{|\gamma|\le6}\delta^{2|\gamma|-2}\|\partial^\gamma f\|_2^2)^{1/2}$.
+Furthermore
+\begin{equation}\label{gb:gcenter}
+ \begin{split}
+ G_j(t,\delta O Z)&=1\qquad (|X|\le 2D,\ |Y|\le1/2),\\
+ \|G_j(t,\delta O\,\cdot)-W(t)\|_{C^8(|Z|_\infty\le2D)}
+         &\le e^{-100M_a}.
+ \end{split}
+\end{equation}
+The support of $G_j$ stays within the bounds \eqref{os:support}
+in the preceding frame and has distance at least $\delta_i/10$
+from the complement of every older plateau rectangle in
+\eqref{os:plateau}, $i<j$.
+\end{proposition}
+
+\begin{proof}
+By \eqref{ep:compact}, the added term is supported in
+$|X|\le R_{\rm out}/2<D$, $|Y|\le5/4$.
+For this term \eqref{os:support} follows directly from
+\eqref{os:separation}, since multiplying $\delta_j/\delta_p$
+by $2D$ still gives $o(e^{-(7/10)l^{9/10}})$.
+For $B$ use Proposition~\ref{os:trajectories} on
+$\mathcal S(t)$ as in the proof of \eqref{gb:geometry}. This gives
+the asserted margin for $i=p$,
+and for $i<p$ use \eqref{os:separation} again. The trace
+match on the entire plane in Corollary~\ref{ep:inner} gives a
+continuous global profile at the joining time. The remaining
+regularity and the size bound follow from that corollary and
+Proposition~\ref{gb:bare}. Since $W_b(0)=b$, the initial estimate
+is \eqref{ep:match} on the central period.
+
+On the box $|Z|_\infty\le3D$ set
+\[
+ J_*=\bar B-W_b,
+ \qquad G_j(t,\delta O Z)=W+J_*.
+\]
+By Lemma~\ref{gb:central},
+\[
+ \|J_*\|_{C^8(|Z|_\infty\le3D)}\le e^{-400M_a},\qquad
+ J_*=0\quad\text{if } |Y|\le1/2
+                 \text{ in this box}.
+\]
+This proves \eqref{gb:gcenter}. For a spatial function $f$
+on a box, the $C^m$ norm of $K_d f$ on the box inset by $d$
+is bounded by $C_m$ times the $C^{m+1}$ norm of $f$ on the
+original box. Indeed one may differentiate on the input and
+subtract the center value at distances below one as in the
+local form of \eqref{ep:pv}.
+
+On $|Z|_\infty\le 2D$, set $v=W-W_b$ and write
+\[
+ \mathfrak R(F)=\mathcal A F+(V_0+\nu K_dF)\cdot\nabla F,\qquad
+ \mathfrak R_1(F)=\mathfrak R(F)+V_1\cdot\nabla F .
+\]
+Expanding the scaled residual on either side of the joining time gives
+\[
+ \begin{aligned}
+ \mathfrak R_1(\bar B+v)
+  &=\mathfrak R(\bar B)+\mathfrak R_1(W)-\mathfrak R(W_b)\\
+  &\quad +(V_1+\nu K_d v)\cdot\nabla J_*+
+                    \nu(K_d J_*)\cdot\nabla v .
+ \end{aligned}
+\]
+The first three terms have $C^6$ norm at most $e^{-240M_a}$
+each by \eqref{gb:residual}, Corollary~\ref{ep:inner} and
+\eqref{ep:sloweq} with \eqref{ep:v0}, respectively.
+In particular $\mathfrak R(W_b)=(V_0-V_0^\sharp)\cdot\nabla W_b$.
+For the last two terms the local kernel bound only enlarges the
+box by $d<D$. Derivatives of $V_1$ enter only where $|Y|\ge1/2$
+because $J_*$ vanishes on the central band. By the estimates
+above, the full residual has $C^6$ norm at most $e^{-150M_a}$.
+Outside the physical image of the box the
+correction to $B$ and its compact kernel velocity vanish,
+as does $K\theta_{>j}$. Hence \eqref{gb:residual} gives the
+remaining estimate. The fixed-order rotation factors are
+bounded, and passage from the supremum norm to the normalized
+spatial Sobolev norm costs at most $C\delta^{-1}\le e^{Cl}$.
+This proves \eqref{gb:gres} and its stated consequences.
+\end{proof}

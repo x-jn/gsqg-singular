@@ -1,0 +1,61 @@
+% Jianuo Xu. Original material licensed under CC BY 4.0.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=24mm,headheight=14pt,headsep=12pt,footskip=23pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{23,46,64}
+\definecolor{accent}{RGB}{12,90,100}
+\usepackage{fancyhdr}
+\usepackage[unicode,colorlinks,linkcolor=accent,citecolor=accent,urlcolor=accent]{hyperref}
+\hypersetup{pdftitle={A cascade for the singular generalized SQG equation on the torus},
+ pdfauthor={Jianuo Xu},pdfsubject={Unforced active scalars with a positive-order velocity},
+ pdfkeywords={gSQG, torus, finite time, active scalar, singular velocity}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Jianuo Xu}
+\fancyhead[R]{\small\itshape\color{ink}Singular generalized SQG on the torus}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.2pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\emergencystretch=2em
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\raggedbottom
+\begin{document}
+\input{intro}
+\input{local}
+\input{cubic}
+\input{critical}
+\input{frozen}
+\input{nonlinear}
+\input{evolution}
+\input{selection}
+\input{strip}
+\input{earlypacket}
+\input{latepacket}
+\input{early}
+\input{oldsupport}
+\input{globalbare}
+\input{globalclosure}
+\input{limit}
+\input{offcenter}
+\input{terminalflow}
+\input{conclusion}
+\appendix
+\input{logsharp}
+\input{steady}
+\input{equimeasurable}
+\input{references}
+\end{document}

@@ -1,0 +1,882 @@
+% Jianuo Xu. CC BY 4.0. Adapted from Section 4 of Xu's paper on 0<alpha<1
+% (x-jn/gsqg-blowup, 5315524442723829cee65b04dccfa85617ac1f0a).
+\section{A choice of solutions for moving horizontal frequencies}\label{ev:sec}
+
+We use the decreasing quadratic form from Xu's work on
+$0<\alpha<1$ \cite[Section~4]{Xu}. Three changes are useful here. The last interval is
+compared with the equation at zero imposed shear, even when the actual
+shear stays positive. Thus the frequency partition is independent of the
+exterior flow. Prescribing one scalar at the final time constructs the
+principal wave as well as the forced corrections. Finally the vertical
+estimates use the positive smoothing order $2-\alpha$ of the potential.
+They allow one difference to be estimated without a derivative in the nonlinear
+estimates by assigning a fixed \emph{total} order to the two space
+variables.
+
+We first work at a single nonzero frequency. For the moving strip
+the resulting equations will only be solved at a finite set of
+horizontal frequencies, with no truncation in the vertical variable.
+The first strip uses all frequencies of its horizontal lattice.
+In both constructions the operator at a fixed frequency is the
+one with the full vertical line kernel.
+
+\subsection{Time scales and change of variables}
+
+Fix $1<\alpha<2$ and the profile of Section~\ref{fs:sec},
+writing $\phi=\varphi$. For $L$ large
+and $0<c_0\le 1$ put
+\begin{equation}\label{ev:scales}
+\begin{gathered}
+ Q=\exp((\log L)^2),\qquad \mu=L^{-40},\qquad
+ \lambda_f=\lambda_f(\mu),\qquad h=\lambda_f\mu,\qquad
+ S=c_0 L/h,\qquad s_e=-S,\\
+ r_0=L^{-78},\qquad r(s)=r_0e^{hs},\qquad r_e=r(s_e),\qquad
+ I=[s_0,s_e],\qquad J=[s_e,0].
+\end{gathered}
+\end{equation}
+We take the root from Corollary~\ref{fs:wave}, so
+$\sigma(\lambda_f,0)=h$, $\kappa_0-\lambda_f\asymp\mu^2$,
+$\lambda_f\ge 3\kappa_0/4$. All large-scale statements below hold for
+fixed $c_0$. The constants may depend on the profile and $\alpha$,
+and those in powers of $Q$ may also depend on $C_\Lambda$ below.
+Constants for derivative estimates may depend on the derivative order.
+We assume that $\lambda,B$ are real Lipschitz functions satisfying
+\begin{equation}\label{ev:lambda}
+\begin{gathered}
+ -Q^2\le s_0<-2S,\qquad \lambda(0)=\lambda_f,\quad B\ge0,\quad
+ \lambda_s\le0,\quad B_s\le-Q^{-3},\\
+ \lambda+B+|\lambda_s|+|B_s|\le Q^{C_\Lambda}
+       \quad\text{on }[s_0,0],\qquad
+ |\lambda-\lambda_f|+B\le Q^{-1/2}\quad\text{on }[-2S,0].
+\end{gathered}
+\end{equation}
+Conditions on derivatives are almost everywhere. In particular
+$\lambda\ge\lambda_f$. The first, periodic strip uses a separate
+constant-coefficient version.
+
+\begin{lemma}[Clock in a stretching frame]\label{ev:clock}
+Suppose $L=l^{5/4}$, $H=QH_p$, $1\le H_p\le H\le Q^3$,
+$0<T\le L^{40}$, $g(0)=1$, $g'=\chi g$, $g(T)=R$ and $g>0$.
+Assume that $g(u)\le l g(t)$ for $0\le u\le t\le T$,
+$|\log g|\le C l$ and that, on $[T-\tau l^{40}/H_p,T]\subset[0,T]$,
+\[
+ c H_p l^{-39}\le\chi\le C H_p l^{-39},\qquad
+ c H_p\le b_*\le C H_p,\qquad
+ |b_0-b_*|\le 2e^{-l^{1/10}},\qquad |b'_0|\le C H_p^2 l^{-78}.
+\]
+Here $c,C,\tau>0$ are fixed, $\chi,b_*$ are continuous and $b_0$ is
+Lipschitz on the last interval. Define
+\[
+ \lambda=\lambda_f R^2/g^2,\qquad \nu=H(g/R)^\alpha,\qquad
+ s(t)=-\int_t^T\nu(u)\,du,\qquad A_1\ge 2010/\alpha
+\]
+with $A_1$ fixed. There is a unique $t_0$ in the last interval at
+which $\lambda=Q^{A_1}$. Then
+\[
+ \int_0^{t_0}\nu\,dt\le Q^{-1000},\qquad
+ s_0=s(t_0),\qquad B=b_0/\nu,\qquad C_\Lambda=2A_1+3
+\]
+give \eqref{ev:lambda} on $[s_0,0]$. Also $\nu^{-1}\le Q^{A_1}$ there,
+$|b_*/\nu-B|\le 2Q^{A_1}e^{-l^{1/10}}$ and $b_*/\nu\le C'Q^{-1}$
+on $[-2S,0]$.
+\end{lemma}
+
+\begin{proof}
+We have $\lambda_t=-2\chi\lambda$, $\nu=H(\lambda_f/\lambda)^{\alpha/2}$
+and $\lambda(t)\le l^2\lambda(u)$ for $u\le t$.
+On the last interval $\lambda$ decreases strictly from at least
+$\lambda_f e^{2c\tau l}$ to $\lambda_f$. Thus $t_0$ exists and
+$T-t_0\le (2cH_p)^{-1} l^{39}\log(Q^{A_1}/\lambda_f)\le Q^{1/2}/H_p$.
+For $t\le t_0$, $\lambda(t)\ge l^{-2}Q^{A_1}$, so
+$\nu(t)\le C'Hl^\alpha Q^{-\alpha A_1/2}\le Q^{-1001}$. Since
+$T\le Q$, this proves the early integral bound.
+On $[t_0,T]$ we have $\nu\le H$ and
+$\nu^{-1}\le H^{-1}\lambda_f^{-\alpha/2}Q^{\alpha A_1/2}\le Q^{A_1}$
+for large $L$, using $\alpha<2$. In particular the clock has a
+Lipschitz inverse there, and $|s_0|\le H(T-t_0)\le Q^2$.
+
+In this clock $\eta=-\lambda_s/\lambda=2\chi/\nu$ and
+$B_s=B(b'_0/(b_0\nu)-\alpha\eta/2)$. Since $b_0\ge cH_p/2$,
+$|b'_0/(b_0\nu)|\le C'l^{-39}\eta$. Thus
+$-B_s\ge\alpha\eta B/4\ge c' Q^{-2}l^{-39}\ge Q^{-3}$.
+Also $B+\eta\le C'Q^{-1+\alpha A_1/2}\le Q^{A_1}$, giving the
+stated power bounds. Until $\lambda$ first doubles going backwards
+from $s=0$, both $\eta$ and $b_*/\nu$ are at most $C'/Q$. Hence the
+doubling takes more than $2S$ units of $s$-time, and
+$|\lambda-\lambda_f|+B\le C'(1+S)/Q\le Q^{-1/2}$ on $[-2S,0]$.
+The shear comparison follows from the bound for $\nu^{-1}$.
+\end{proof}
+
+\subsection{One terminal constraint}
+
+Let $\mathsf H=\mathcal H\oplus\mathcal H$ with
+$\mathcal H=L^2(E_+,\phi^2dy)$. Write $X=(P,\mathsf Q)$ and
+extend both components evenly to $E$. Its graph is
+$f=(\operatorname{sgn}y)P+\mathsf Q$. The map $\iota$ taking $f$
+to $X$ restricts its odd and even parts to $E_+$ in this order. Thus
+$\tau(f):=\|\phi f\|_{L^2(E)}=\sqrt2\,\|X\|$. At $k>0$ set
+$\kappa=\lambda(s)k$. The graph equation and the energy-space equation
+are
+\begin{equation}\label{ev:equation}
+ f_s=i\kappa(-U_B f+G_\kappa*(pf)+N),\qquad
+ X_s=A(s)X+F,\qquad F=i\kappa\iota N .
+\end{equation}
+Here $U_B=U+By$, $A(s)=\mathcal A_{\kappa,B}$ from
+\eqref{fs:operators}. Equivalently, with $X^\flat=(\mathsf Q,P)=\mathcal J X$
+and $H_s=\operatorname{diag}(D_{\kappa,B},K_{\kappa,B})$,
+\[
+ A(s)=-i\kappa\mathcal JH_s,\qquad E_s(X)=\langle X,H_s X\rangle,\qquad
+ [Y,X]=\langle\mathcal JY,X\rangle .
+\]
+The first slot is antilinear. For each fixed $k>0$ these operators are
+bounded and Lipschitz in time. In particular the propagator
+$\Phi(s,u)$ exists in both directions, and $L^1$ sources give unique
+absolutely continuous solutions with prescribed value at one time.
+Indeed the generator is norm continuous, so successive integration
+converges by the exponential series.
+
+For homogeneous $Y$ and arbitrary $X$ in \eqref{ev:equation},
+\begin{equation}\label{ev:mon}
+ \frac{d}{ds}[Y,X]=[Y,F],\qquad
+ \frac{d}{ds}E_s(X)\le -b\|X\|^2+
+                   2\operatorname{Re}\langle H_sX,F\rangle ,
+ \qquad b=Q^{-3}/2 .
+\end{equation}
+In fact $\mathcal JA$ and $H_sA$ are skew-adjoint. By
+Lemma~\ref{fs:forms} each block of $\partial_s H_s$ is the sum
+of $B_s y$ and a nonpositive operator, since $\kappa_s\le0$.
+Use $y\ge 3/4$ on $E_+$. This is where monotonicity is needed.
+
+\begin{lemma}[Bound on the selected solution]\label{ev:hyper}
+Let $s_0\le a<t\le0$ and choose a nonzero terminal vector $Y_t$ with
+$[Y_t,Y_t]=0$ and $E_t\ge0$ on $\{[Y_t,X]=0\}$. Set
+$Y(s)=\Phi(s,t)Y_t$, choose $N_*\ge1$ bounding $\|A(s)\|,\|H_s\|$
+on $[a,t]$ and put $R_*=1+2N_*^2/b$. Then
+\[
+ E_s\big|_{\{[Y(s),X]=0\}}\ge0,\qquad
+ \|\Phi(u,s)X\|\le\sqrt{R_*}\|X\|\quad
+ (a\le s\le u\le t,\ [Y(s),X]=0).
+\]
+In particular $\|Y(u)\|\le\sqrt{R_*}\|Y(s)\|$.
+For $F\in L^1([a,t],\mathsf H)$ prescribe $[Y_t,X(t)]=y_t$ and choose
+\begin{equation}\label{ev:init}
+ y(s)=y_t-\int_s^t[Y(u),F(u)]\,du,\qquad
+ X(a)=\frac{y(a)}{\|Y(a)\|^2}Y(a)^\flat .
+\end{equation}
+This is the initial value of smallest norm satisfying the constraint.
+The resulting solution satisfies
+\begin{equation}\label{ev:bound}
+ \sup_{[a,t]}\|X\|
+ \le 6R_*^{3/2}\left(\frac{|y_t|}{\|Y_t\|}
+                       +\int_a^t\|F(u)\|\,du\right).
+\end{equation}
+The estimate has no additional factor depending on the interval length.
+\end{lemma}
+
+\begin{proof}
+By \eqref{ev:mon} the hyperplanes are transported into each other.
+Nonnegativity at $t$ therefore implies nonnegativity earlier.
+Define $Z=\|X\|^2+2N_*E_s(X)/b$. Then
+\[
+ Z\le R_*\|X\|^2,\qquad Z'\le2R_*\|X\|\|F\|.
+\]
+For a homogeneous orbit in the hyperplanes $Z\ge\|X\|^2$ throughout,
+which proves the forward estimate, including that for $Y$.
+The latter never vanishes by uniqueness. The bracket identity gives
+$[Y,X]=y$, and orthogonal projection gives the minimum in
+\eqref{ev:init}. Denote the parenthesis in \eqref{ev:bound} by
+$\beta_*$. Put $a_s=|y(s)|/\|Y(s)\|$. Cauchy--Schwarz and the forward
+estimate for $Y$ give $a_s\le\min(\|X(s)\|,\sqrt{R_*}\beta_*)$.
+Subtracting the orthogonal component of length $a_s$ normal to the
+hyperplane and expanding the form gives
+$E_s(X)\ge-3N_*a_s\|X\|$.
+With $U_*=\sup_{[a,t]}\|X\|$ we have
+$Z(a)\le R_*^2\beta_*^2$ and
+\[
+ U_*^2\le R_*^2\beta_*^2+
+           (3R_*^{3/2}+2R_*)\beta_*U_* .
+\]
+Since $R_*\ge1$, the positive quadratic root is bounded by
+$6R_*^{3/2}\beta_*$. This also gives $U_*=0$ for zero data.
+\end{proof}
+
+\subsection{Freezing the late interval at zero shear}
+
+For $0<k\le7/2$ write
+\[
+ \kappa_f=\lambda_f k,\quad A_f=\mathcal A_{\kappa_f,0},\quad
+ S_f(t)=e^{tA_f},\qquad \sigma_*=\sigma(\kappa_f,0),
+ \qquad \mathfrak U=\{0<k\le7/2:\ \sigma_*\ge h\}.
+\]
+As usual the growth rate is zero on the stable side. Denote by $\mathcal P$
+the growing projection $P_+$ at $(\kappa_f,0)$ on $\mathfrak U$,
+and set $\mathcal P=0$ outside $\mathfrak U$. For
+$G=(G^1,G^2)\in\mathsf H$ put
+\[
+ \|G\|_*=(1+\kappa_f^{-1})\|G^1\|+\|G^2\|,\quad
+ \mathfrak T=\{k:\ ||k|-1|\le\mu\},\quad
+ \mathfrak c(k)=
+ \begin{cases}
+ L^2\mu^{-2}& k\in\mathfrak T,\\
+ L\mu^{-3/2}& k\notin\mathfrak T,\quad |k|\le7/2,\\
+ L\mu^{-1}& |k|>7/2.
+ \end{cases}
+\]
+On $J_a=[a,0]\subset[-2S,0]$ consider the right inverse
+\begin{equation}\label{ev:frozen}
+ (\mathcal T_a G)(s)=
+   \int_a^s S_f(s-u)(1-\mathcal P)G(u)\,du
+     -\int_s^0 S_f(s-u)\mathcal P G(u)\,du .
+\end{equation}
+On the same interval let $\|G\|_{*,r}=\operatorname*{ess\,sup}\|G(s)\|_*/r(s)$
+and use $\|\cdot\|_r$ for the corresponding unstarred norm.
+
+\begin{lemma}\label{ev:short}
+Uniformly for $0<k\le7/2$ and $-2S\le a<0$,
+\[
+ \|\mathcal T_a G\|_r\le C\mathfrak c(k)\|G\|_{*,r},\qquad
+ \|(A(s)-A_f)X\|_*\le C Q^{-1/2}\|X\| \quad (s\in J_a).
+\]
+For $k\notin\mathfrak U$ in this range,
+$\|S_f(t)\|\le C(1+t)e^{ht}$ for $0\le t\le2S$.
+\end{lemma}
+
+\begin{proof}
+In the long-wave range $\kappa_f\le\kappa_0/2$, Proposition~\ref{fs:group}
+bounds $P_\pm G$ by $C\|G\|_*$ and the centre evolution by $C\|G\|$.
+For $k\in\mathfrak U$ the backward exponential divided by the weight
+is $e^{-(\sigma_*-h)(u-s)}\le1$. For $k\notin\mathfrak U$ the forward
+one gives $e^{-(h-\sigma_*)(s-u)}\le1$. In either case the cost is at
+most $C S$. For an unweighted input in the latter case use
+$\|P_\pm\|\le C/\kappa_f$ and
+\[
+ S_f(t)(P_++P_-)
+ =\cosh(\sigma_*t)(P_++P_-)+\sinh(\sigma_*t)(P_+-P_-).
+\]
+Here $P_++P_-$ is bounded and $\sigma_*\le C\kappa_f$, so the
+unstarred growth estimate follows.
+
+For $\kappa_0/2<\kappa_f<\kappa_0$ put $\delta=\kappa_0-\kappa_f$.
+We have $\sigma_*^2\asymp\delta$ and $\|P_\pm\|\le C\delta^{-1/2}$.
+When $k\in\mathfrak U$, $\delta\ge c\mu^2$ and hence the cost is at
+most $CS\mu^{-1}$. Off $\mathfrak T$ one has $k<1-\mu$ and
+$\delta\ge c\mu$, reducing the cost to $CS\mu^{-1/2}$. In the other
+case $\sigma_*<h$ implies $\delta\le C\mu^2$, so
+$|k-1|\le C\mu^2\le\mu$. The combined projection formula above and
+the bounded centre give $C(1+t)e^{ht}$ forward, with integral cost
+$C(1+S)^2$ after weighting.
+
+On the stable side near $\kappa_0$, the group bound is
+$C(1+\min(t,(\kappa_f-\kappa_0)^{-1/2}))$ for $t\ge0$, with the
+minimum equal to $t$ at equality, by Proposition~\ref{fs:group}
+and Corollary~\ref{fs:wave}. Integrating against $e^{-ht}$ costs
+$C h^{-2}$, or $C\mu^{-1/2}h^{-1}$ off $\mathfrak T$ since
+$k>1+\mu$ there and $\kappa_f-\kappa_0\ge c\mu$. Away from the
+threshold on the stable side the uniform group bound costs $C/h$.
+
+For the perturbation estimate, \eqref{fs:kernels} gives
+\[
+ |G_\kappa(v)|+|\kappa\partial_\kappa G_\kappa(v)|
+       \le C |v|^{1-\alpha}\qquad (v\ne0,\ \kappa>0).
+\]
+Indeed differentiating the heat exponential introduces a polynomial
+in its argument which is absorbed by halving the exponential rate.
+The majorant is locally integrable and the profile is bounded.
+Schur's estimate gives bounded operators for
+$\partial_\kappa(\kappa D_{\kappa,B})$ and
+$\partial_\kappa(\kappa K_{\kappa,B})$ when $0\le B\le1$.
+The two components of the difference are therefore at most
+$C\kappa_f(|\lambda-\lambda_f|+B)\|X\|$. This proves the starred
+estimate including arbitrarily small $k$.
+\end{proof}
+
+For $0<k\le 7/2$ use \eqref{ev:init} with $a=s_0$, $y_t=0$ and
+\begin{equation}\label{ev:terminal}
+ \begin{cases}
+ t=0,\quad Y_t=n_-(\kappa_f,0) & (k\in\mathfrak U),\\
+ t=s_e,\quad Y_t=(0,i\mathbf1) & (k\notin\mathfrak U).
+ \end{cases}
+\end{equation}
+In the second case continue the solution forward from $s_e$.
+Both vectors are isotropic for $[\cdot,\cdot]$. In the second case
+the hyperplane is $\int_{E_+}P\phi^2\,dy=0$ in graph components, so
+Lemma~\ref{fs:forms} applies. In the first case the hyperplane is
+$\ker P_+$ and the frozen energy at $(\kappa_f,0)$ is nonnegative
+there by Proposition~\ref{fs:group}. The terminal energy adds
+$B(0)y\ge0$ to each diagonal block. Thus Lemma~\ref{ev:hyper} applies
+to the \emph{actual} equation in both cases. The partition in
+\eqref{ev:terminal} does not depend on $\lambda(\cdot),B(\cdot)$
+or $s_0$.
+
+For $k>7/2$ prescribe $X(s_0)=0$. Denote the solution by $\mathcal V_k F$.
+Use the conjugate choice at negative frequencies and put zero output
+at $k=0$ for horizontal derivative sources. On $\mathsf H$ the real
+subspace on which $P$ and $i\mathsf Q$ are real
+is invariant. Its bracket is purely imaginary and $iX^\flat$
+again belongs to it. Since the vectors in \eqref{ev:terminal}
+belong to this subspace, the selection preserves the symmetry
+$f(-y)=-\overline{f(y)}$ of a positive-frequency graph.
+
+\begin{proposition}[Two-interval bounds]\label{ev:select}
+For $0<k\le7/2$ put $n_I=\operatorname*{ess\,sup}_I\|F\|$,
+$n_J=\operatorname*{ess\,sup}_J r^{-1}\|F\|_*$. With some fixed $C_*$,
+$X=\mathcal V_kF$ satisfies
+\begin{align}
+ \|X(s)\|&\le Q^{C_*}(n_I+n_J r_e) &&(s\in I),\label{ev:I}\\
+ \|X(s)\|&\le C\mathfrak c(k)n_Jr(s)
+       +Q^{C_*}\big(n_Jr_e+n_I r(s)/r_e\big) &&(s\in J).\label{ev:J}
+\end{align}
+For $k>7/2$ the forward propagator has norm at most $Q^{C_*}$
+on the whole interval and at most $C$ on $J$.
+\end{proposition}
+
+\begin{proof}
+For $0<k\le7/2$ the bound $|G_\kappa(v)|\le C|v|^{1-\alpha}$ gives
+$\|A(s)\|+\|H_s\|\le C(1+\kappa)(1+B)\le Q^C$ even at arbitrarily
+small $k$. All losses in Lemma~\ref{ev:hyper} are powers of $Q$.
+On $J$ solve
+\[
+ X_J=\mathcal T_{s_e}(F+(A-A_f)X_J)
+\]
+in the norm $\|\cdot\|_r$. By Lemma~\ref{ev:short} the contraction
+constant is at most $C\mathfrak c(k) Q^{-1/2}\le1/2$, and
+$\|X_J(s)\|\le C\mathfrak c(k)n_Jr(s)$.
+
+If $k\notin\mathfrak U$, Lemma~\ref{ev:hyper} gives the bound
+$Q^C n_I$ on $I$ because $|I|\le Q^2$. Since $X_J(s_e)=0$,
+$X-X_J$ solves the homogeneous problem on $J$ with initial value
+$X(s_e)$. Duhamel's formula with $S_f$ and the same contraction bound
+give $\|X-X_J\|_r\le C(1+S)\|X(s_e)\|/r_e$.
+
+If $k\in\mathfrak U$, then $P_+X_J(0)=0$ and
+$[Y,X-X_J]$ vanishes on $J$. In particular,
+\[
+ |[Y(s_e),X(s_e)]|/\|Y(s_e)\|\le\|X_J(s_e)\|.
+\]
+On $I$ the
+initial condition \eqref{ev:init} is unchanged when the end time
+is replaced by $s_e$ with this prescribed bracket. The transported
+hyperplane and Lemma~\ref{ev:hyper} give \eqref{ev:I}. On $J$,
+$X-X_J$ grows by at most $Q^C$ by the homogeneous estimate in that
+lemma, giving \eqref{ev:J}.
+
+Finally if $k>7/2$ then $\kappa\ge2\kappa_0$ and
+$c(1+B)\|X\|^2\le E_s(X)\le C(1+B)\|X\|^2$ by the frozen
+coercivity bounds. Equation~\eqref{ev:mon} gives
+$\|\Phi(s,u)\|^2\le C(1+B(u))/(1+B(s))$ for $u\le s$.
+\end{proof}
+
+\subsection{Recovery of vertical derivatives and the principal wave}
+
+Put $\beta=2-\alpha\in(0,1)$ and, at one frequency, define
+\[
+ L_0(f)=\tau(f),\qquad L_j(f)=\sum_{i=0}^{j-1}
+                      \|\partial_y^if\|_\infty\quad(j\ge1).
+\]
+For every integer $j\ge0$ and $0<\delta\le1$, the following estimate
+is uniform in $\kappa>0$.
+\begin{equation}\label{ev:cut}
+ \|\partial_y^j(G_\kappa*(pf))\|_\infty
+ \le C_j\left(\delta^\beta\|\partial_y^jf\|_\infty+
+                \delta^{\beta-1}L_j(f)\right).
+\end{equation}
+To see this, use a smooth cutoff equal to one on $|v|\le\delta$
+and zero on $|v|\ge2\delta$. The near kernel has $L^1$ norm at most
+$C\delta^\beta$ and all derivatives can be put on $pf$, extended by
+zero since $p$ is flat. For $j=0$ the remaining kernel is bounded by
+$C\delta^{\beta-1}$, and $\|pf\|_1\le\sqrt2\,\tau(f)$. For $j\ge1$
+put one derivative on the remaining kernel. Its $L^1$ norm after
+differentiation is at most $C\delta^{\beta-1}$, including the cutoff
+term, by $|G_\kappa'(v)|\le C|v|^{\beta-2}$ from the heat formula.
+Put the other $j-1$ derivatives on $pf$. This avoids integrating
+$G_\kappa'$ across zero.
+
+The graph generator on $C^m(E)$ is bounded and norm continuous in
+$(\kappa,B)$ for $\kappa>0$, by moving derivatives to the $C^m$
+zero extension of $pf$ and using dominated convergence.
+For data and integrable sources in this Banach space its solution
+represents the energy solution by uniqueness. Differentiating the
+graph equation $j$ times and removing the phase from the real
+multiplication operator $-\kappa U_B$ gives, for $s\ge u$,
+\begin{equation}\label{ev:jets}
+\begin{split}
+ \|\partial_y^j f(s)\|_\infty
+ &\le \|\partial_y^j f(u)\|_\infty+
+ \int_u^s \kappa(v)\left[\|\partial_y^jN(v)\|_\infty
+                 + C_j\delta^\beta\|\partial_y^jf(v)\|_\infty\right.\\
+ &\hspace{42mm}\left.{}+
+          C_j(1+B(v)+\delta^{\beta-1})L_j(f(v))\right]\,dv .
+\end{split}
+\end{equation}
+The same bound holds backwards with the two integration limits
+exchanged. Whenever $\kappa+B$ and the interval length are bounded
+by a power of a parameter $P_*\ge2$, this inequality controls
+$\sup\|f\|_{C^m}$ by a power of $P_*$ times the sum of the initial
+$C^m$ norm, $\sup\tau(f)$ and $\int\kappa\|N\|_{C^m}$. Indeed take
+$\delta$ a sufficiently small reciprocal power of $P_*$ so that
+$C_j\delta^\beta\int\kappa\le1/2$ for all $j\le m$, absorb the same
+derivative and induct on $j$. A nondecreasing positive time weight
+can divide the norms in this forward estimate, by bounding the
+earlier weight by the later one.
+
+\begin{lemma}[Initial graphs]\label{ev:trace}
+At $0<k\le7/2$, every initial value in the line spanned by
+$Y(s_0)^\flat$ in \eqref{ev:terminal} has a smooth graph satisfying
+$\|f(s_0)\|_{C^m}\le Q^{C_m}\|X(s_0)\|$. The constant in the
+exponent may depend on $m$ but is independent of $k$.
+At zero frozen shear the graph of any element of the growing
+or decaying line satisfies $\|f\|_{C^m}\le C_m\|X\|$.
+\end{lemma}
+
+\begin{proof}
+The latter graphs are smooth by the frozen mode construction.
+For uniformity, their equations at zero imposed shear read
+$(U\mp i\sigma_*/\kappa_f)f=G_{\kappa_f}*(pf)$.
+Since $|U|\ge c>0$ on $E$, apply \eqref{ev:cut} to the equation
+and then to each differentiated equation. Use $\delta$ sufficiently
+small at the fixed order to absorb the top derivative. This gives
+the uniform bound for the frozen lines used here. The other
+terminal vector $(0,i\mathbf1)$ has constant graph. Apply
+\eqref{ev:jets} backwards with $P_*=Q$ using
+$\|Y(u)\|\le Q^C\|Y(s_0)\|$ for $u\ge s_0$ up to the terminal time,
+by Lemma~\ref{ev:hyper}. Taking the flat operation multiplies the
+graph by $\operatorname{sgn} y$ and preserves its norm on the
+two components.
+\end{proof}
+
+\begin{proposition}[Principal wave]\label{ev:wave}
+At $k=1$ let $e_+$ be the growing graph at $(\lambda_f,0)$,
+normalized in $C^0(E)$ with the sign from the frozen construction,
+and let $X_1=\iota(-e_+)$. There is a homogeneous solution
+$\ell$ with initial value in the line of Lemma~\ref{ev:trace}
+and $P_+\ell(0)=r_0X_1$. It is unique under these constraints.
+Its graph $\widehat\ell$ obeys the reflection symmetry, and for
+each fixed $m$, for sufficiently large $L$,
+\begin{equation}\label{ev:wavebounds}
+ \|\widehat\ell(s)\|_{C^m}
+       \le Q^{C_m}r_e\quad(s\in I),\qquad
+ \|\widehat\ell(s)+r(s)e_+\|_{C^m}
+       \le Q^{-1/4}r(s)\quad(s\in J).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The equality $\sigma_*=h$ puts $k=1$ in the first branch of
+\eqref{ev:terminal}. Apply \eqref{ev:init} with $F=0$ and
+$y_t=[n_-,r_0X_1]$. Since $\ker P_+$ is precisely the kernel of
+this bracket functional, this gives the specified solution and
+uniqueness. The bracket is purely imaginary on the invariant real
+space, so $\ell$ has the stated symmetry.
+
+Set $a=-2S$. On $J_a$ solve
+\[
+ Z=rX_1+\mathcal T_a\big((A-A_f)Z\big).
+\]
+As before the map is a contraction and
+$\|Z(s)-r(s)X_1\|\le C\mathfrak c(1)Q^{-1/2}r(s)\le Q^{-1/3}r(s)$.
+The solution is homogeneous for the moving operator with the same
+terminal bracket as $\ell$. Hence $[Y,\ell-Z]=0$ on $J_a$.
+On $[s_0,a]$ the bracket prescribed for $\ell$ at $a$ divided by
+$\|Y(a)\|$ has modulus at most $\|Z(a)\|\le C r(a)$. From
+Lemma~\ref{ev:hyper} on the two intervals,
+\[
+ \|\ell\|\le Q^C r(a)\quad(s_0\le s\le a),\qquad
+ \|\ell-Z\|\le Q^C r(a)\quad(a\le s\le0).
+\]
+In particular $\sup_I\|\ell\|\le Q^C r_e$.
+Lemma~\ref{ev:trace} and \eqref{ev:jets} with parameter $Q$ give
+the early graph bound, including the stronger $Q^{C_m}r(a)$ bound
+at $a$ by restriction to the first interval.
+
+On $J_a$, the difference $\ell-rX_1$ satisfies the moving equation
+with source $(A-A_f)rX_1$. Its graph norm in $C^m$ is at most
+$C_m Q^{-1/2}r(s)$, by the kernel derivative estimate in the proof
+of Lemma~\ref{ev:short} with derivatives transferred to $pe_+$,
+and the uniform bounds for $e_+$. Here $\kappa$ is bounded above
+and away from zero. Apply \eqref{ev:jets} with parameter $L$ on
+$[a,s]$ for each $s\in J$. The difference graph is bounded by
+\[
+ C_m L^{C_m}\big(Q^{-1/3}r(s)+Q^{C_m}r(a)\big)
+       \le Q^{-1/4}r(s),
+\]
+since $r(a)/r(s)\le e^{-c_0 L}$. This proves \eqref{ev:wavebounds}.
+\end{proof}
+
+\begin{corollary}[Minimum logarithmic gain]\label{ev:gain}
+Fix $c_0\in(0,1]$ and $C_\Lambda\ge3$. Let $\mathfrak A_L$ be the
+class of triples $(s_0,\lambda,B)$ satisfying \eqref{ev:lambda}.
+For the principal wave selected in Proposition~\ref{ev:wave},
+\[
+ \lim_{L\to\infty}\inf_{\mathfrak A_L}
+  \frac1L\log\frac{\|\ell(0)\|}{\|\ell(s_0)\|}=2c_0 .
+\]
+More precisely, for any fixed $\gamma\ge2$, the choices
+\[
+ s_0=-\gamma S-1,\qquad \lambda(s)=\lambda_f,\qquad
+ B(s)=Q^{-3}(1-s)
+\]
+belong to $\mathfrak A_L$ for all large $L$ and give
+\begin{equation}\label{ev:affine}
+ \frac{\|\ell(0)\|}{\|\ell(s_0)\|}
+   =(1+O(Q^{-1/4}))\,\|P_+\|e^{h|s_0|}.
+\end{equation}
+The infimum here is over the coefficient class. No assertion of
+realizability by a periodic exterior flow is needed. The limit is
+unchanged if $B>0$ is required on the entire closed interval, since
+the affine examples satisfy this condition.
+\end{corollary}
+\begin{proof}
+The normalization in \eqref{fs:graph-mode} gives
+$\|X_1\|\asymp1$. Thus \eqref{ev:wavebounds} at zero gives
+$\|\ell(0)\|=r_0\|X_1\|(1+O(Q^{-1/4}))$, and uniqueness for the
+initial value problem gives $\ell(s_0)\ne0$. The stronger bound
+at the start of the preceding proof gives
+$\|\ell(s_0)\|\le Q^C r_0 e^{-2c_0L}$. This proves the uniform
+lower estimate since $\log Q=o(L)$.
+
+For the displayed choices, $|s_0|=O_\gamma(L^{41})$, so all the
+inequalities in \eqref{ev:lambda} follow for large $L$. Take
+$Y(0)=n_-$ as in \eqref{ev:terminal}. Write
+$V(t)=e^{-ht}Y(-t)$ for $0\le t\le |s_0|$.
+Since $A_f n_-=-h n_-$, the frozen solution for $V$ is constant.
+By \eqref{fs:growing} we have
+$\|e^{-ht}S_f(-t)\|\le C\mu^{-1}$ for $t\ge0$. The generator
+perturbation has norm at most $C Q^{-3}(1+t)$. Duhamel's formula gives
+\[
+ \|V-Y(0)\|_\infty
+ \le C\mu^{-1} Q^{-3}(1+|s_0|)^2\,\|V\|_\infty
+ \le Q^{-2}\|V\|_\infty .
+\]
+Consequently $\|Y(s_0)\|=(1+O(Q^{-2}))e^{h|s_0|}\|Y(0)\|$.
+The minimum norm identity \eqref{ev:init} and the rank-one formula
+for the projection give
+\[
+ \|\ell(s_0)\|=r_0\,\frac{|[Y(0),X_1]|}{\|Y(s_0)\|},\qquad
+ \|P_+\|=\frac{\|X_1\|\,\|Y(0)\|}{|[Y(0),X_1]|}.
+\]
+This proves \eqref{ev:affine}. Taking $\gamma=2$ and using
+$1\le\|P_+\|\le C\mu^{-1}$ yields the matching upper estimate.
+\end{proof}
+
+\subsection{Weighted estimates of fixed total order}
+
+Use counting measure $\mathfrak m$ on $\mathcal L=B_x^{-1}\mathbb Z$
+with $B_x$ a positive integer. The Fourier coefficient of a function
+of period $2\pi B_x$ uses the normalized integral over one period.
+Write
+\begin{equation}\label{ev:cutoff}
+ m_K(k)=\min(|k|,K),\qquad
+ \widehat{\mathcal P_{\le K}N}(k)=\mathbf1_{\{|k|\le K\}}\widehat N(k).
+\end{equation}
+Here $K\ge4$ is finite for a moving strip and $K=\infty$ for
+the first strip, in which case $B_x=N_1$. In particular the first
+strip uses $m_\infty(k)=|k|$. We will take $K=M_a^2$ in the
+moving construction. The norm estimates for the linear choice are
+independent of both the mesh and the finite cap. Products and sources
+are measured on the whole lattice. Only the input to the linear
+choice is projected.
+
+Fix an integer $M\ge1$. Let $\rho_0=\lambda_f/16$. The radius
+$\rho(s)$ on $[-Q^2,0]$ starts at $\rho_0$ and is continuous
+piecewise affine, with slopes $-\rho_0/(4Q^2)$ before $s_e$ and
+$-\rho_0/(4S)$ on $J$. Thus $\rho_0/2\le\rho\le\rho_0$.
+Let $r_J=0$ before $s_e$ and $r_J=r$ on $J$. For
+$0\le j\le M$ use
+\begin{equation}\label{ev:weights}
+\begin{gathered}
+ d_0=\lceil 4+2/(2-\alpha)\rceil,\qquad \omega_e=Q^{C_6}r_e,\qquad
+ w_v=r_J+\omega_e,\qquad
+ w_j=\mu^{-d_0(1+j)}r_J+Q^{(1+j)C_7}r_e,\\
+ \varpi(k)=L^{-5}\quad(k\in\mathfrak T),\qquad
+ \varpi(k)=1\quad(k\notin\mathfrak T).
+\end{gathered}
+\end{equation}
+Choose $C_6>C_*+1$ and then $C_7$ sufficiently large depending on
+$C_6,M,C_\Lambda,\alpha$ and the profile. Both can be enlarged before
+fixing $L$. The weights are nondecreasing. On $J$ we have
+\begin{equation}\label{ev:wratio}
+ w_v^2\le4r_0r,\qquad w_M^2\le4\mu^{-2d_0(1+M)}r_0r,\qquad
+ \frac{w_v}{w_0}\le\mu^{d_0},\qquad
+ \frac{w_i}{w_j}\le\mu^{d_0}\quad(i<j).
+\end{equation}
+Indeed $Q^C r_e/r_0\to0$ for any fixed $C$, and $Q^{C_6-C_7}\le
+\mu^{d_0}$ for $C_7>C_6$. The estimates with $w_j$ on the left
+half include $s_e$ up to a factor two.
+
+Write $\langle k\rangle=1+|k|$ and $f(s,k)$ for a graph coefficient.
+Take the suprema on the actual clock interval. We specify below
+when constant extensions to $s<s_0$ are useful.
+\begin{equation}\label{ev:norm}
+\begin{aligned}
+ f^v(k)&=\sup_s\frac{e^{\rho(s)m_K(k)}\langle k\rangle^M\tau(f(s,k))}
+                                   {w_v(s)},\\
+ f^j(k)&=\sup_s\frac{e^{\rho(s)m_K(k)}\langle k\rangle^{M-j}
+                              \|\partial_y^j f(s,k)\|_\infty}{w_j(s)},\\
+ \|f\|_{\mathcal Z}&=
+ \sum_{k\in\mathcal L}\left(\varpi(k) f^v(k)+\sum_{j=0}^M f^j(k)\right).
+\end{aligned}
+\end{equation}
+Losing one horizontal power for each vertical derivative in
+\eqref{ev:norm} keeps the total derivative order fixed.
+At fixed scales the norm is equivalent to the sum over the lattice
+of the time suprema of the vertical derivatives with factors
+$\langle k\rangle^{M-j}e^{\rho(s)m_K(k)}$. It gives a Banach space
+of continuous $C^M(E)$ coefficient paths. Indeed at each frequency
+the path norm is equivalent to the uniform $C^M$ norm, and the
+complete space is their $\ell^1$ sum. At a fixed finite cap,
+constant extension to the left defines a bounded map into the
+corresponding space on $[-Q^2,0]$, possibly with a scale-dependent
+norm. The estimates below use the actual intervals. For the
+\emph{selected output}, the extension has only bounded frequencies
+and costs a uniform constant.
+
+For a graph source $N$ in \eqref{ev:equation} let the nonnegative
+numbers $a,a^j,a_I$ at every $k\in\mathcal L$ satisfy the bounds
+\begin{equation}\label{ev:source}
+\begin{aligned}
+ e^{\rho m_K(k)}\langle k\rangle^M\tau(N)
+       &\le r_0 r\, a &&(s\in J),\\
+ e^{\rho m_K(k)}\langle k\rangle^{M-j}\|\partial_y^j N\|_\infty
+       &\le r_0 w_j\,a^j &&(s\in J,\ 0\le j\le M),\\
+ e^{\rho m_K(k)}\sum_{j=0}^M\langle k\rangle^{M-j}
+                 \|\partial_y^j N\|_\infty
+       &\le \omega_e a_I &&(s\in I).
+\end{aligned}
+\end{equation}
+For measurable sources essential suprema in time suffice.
+The bounds include the potential at $k=0$, needed when solving
+for a horizontal primitive. The horizontal derivative has zero
+output there. The tails of $G$ are integrable along horizontal lines
+for $\alpha>1$, so no singular scalar arises from this frequency.
+
+For the \emph{first strip}, replace $[s_0,0]$ by $[-T,0]$,
+$T=L^{40}$, use $\lambda=\lambda_f$, $B=0$, and only the late
+bounds in \eqref{ev:source}. Set
+\[
+ J=[-T,0],\qquad \rho(s)=\rho_0(1-(s+T)/(2T)),\qquad
+ w_v=r_0,\qquad w_j=\mu^{-d_0(1+j)}r_0 .
+\]
+In the first source bound use $r_0^2$ in place of $r_0r$.
+Here $r\asymp r_0$, and we use \eqref{ev:frozen} with $a=-T$
+for $0<k\le7/2$ and the forward integral for $k>7/2$.
+The number $a_I$ is zero. These definitions work on every
+lattice $N_1^{-1}\mathbb Z$, with constants independent of $N_1$.
+
+\begin{theorem}[Weighted linear step]\label{ev:linear}
+For $0<|k|\le K$ take $f$ to be the selected solution of
+\eqref{ev:equation} with $F=i\lambda k\,\iota N$ and the conjugate
+generator for $k<0$. Set $f=0$ at $k=0$ and $|k|>K$.
+Thus the differentiated source is $\lambda\partial_x\mathcal P_{\le K}N$.
+For both strips, with $S'=S$ in the moving case and $S'=T$
+in the first case, there exists a fixed $C_8$ such that
+\begin{align}
+ f^v&\le C\mathfrak c(k)r_0 a+Q^{C_8}a_I,\label{ev:lv}\\
+ f^j&\le\mu\Big(f^v+\sum_{i<j}f^i\Big)
+                   +C S' r_0 a^j+Q^{C_8}a_I\quad(0\le j\le M).
+                   \label{ev:lj}
+\end{align}
+Consequently
+\begin{equation}\label{ev:linn}
+ \|f\|_{\mathcal Z}
+ \le C\sum_{k\in\mathcal L}\left[
+ \big(L^{-1}\mathbf1_{\mathfrak T}(k)
+       +L^{-17}\mathbf1_{\mathcal L\setminus\mathfrak T}(k)\big)a
+       + L^{-37}\sum_{j=0}^M a^j+Q^{C_8}a_I\right].
+\end{equation}
+The initial graphs vanish for $|k|>7/2$. For each integer $m\ge0$
+their $C^m$ norms are bounded by $Q^{C_m}\omega_e f^v(k)$ in
+the moving case and $C_m r_0 f^v(k)$ in the first case.
+For $0<|k|\le Q^{-1}$ on a moving strip one also has
+\begin{equation}\label{ev:tiny}
+ \|f(s_0,k)\|_{C^m(E)}
+     \le Q^{C_m}|k|\omega_e a_I(k).
+\end{equation}
+The constants in the initial estimates for order $m$ require
+no source derivatives beyond the fixed total order $M$.
+\end{theorem}
+
+\begin{proof}
+Only $0<|k|\le K$ needs to be considered. Take $k>0$ there,
+so $m_K(k)=k$. For $s\in J$ we have
+\begin{equation}\label{ev:absorb}
+ \int_{\inf J}^s \lambda(u)k\,
+       e^{-(\rho(u)-\rho(s))k}\,du\le C S'.
+\end{equation}
+Indeed $\lambda\le 2\lambda_f$ on the late interval and the
+negative slope of $\rho$ has magnitude at least $\rho_0/(4S')$.
+The corresponding integral on $I$ is at most $Q^C$, also when
+the final weight is evaluated later. All these estimates are
+independent of the selected frequency. The estimate for
+$\lambda k$ would not be uniform for $k>K$ with the capped
+exponential. We never apply it in that range.
+
+For $0<k\le7/2$ the exponential and polynomial frequency weights
+are bounded. On $J$, $\|F\|_*\le C\tau(N)$ and hence
+$n_J\le C r_0 a$. On $I$, $n_I\le Q^C\omega_e a_I$.
+Apply Proposition~\ref{ev:select} and divide by $w_v$.
+The term $Q^{C_*}n_J r_e$ is covered by $\omega_e n_J$,
+and $Q^{C_*}n_Ir(s)/r_e$ divided by $w_v$ costs a fixed
+power of $Q$ times $a_I$. In the first case use
+Lemma~\ref{ev:short} on $[-T,0]$ and $r\asymp r_0$
+(the interval lies in $[-2S,0]$ for large $L$).
+For $k>7/2$, the forward propagator bounds and
+\eqref{ev:absorb} directly give \eqref{ev:lv}. On $J$ the
+late source at $u\le s$ has weight at most $r_0w_v(s)$, and
+the early source costs at most $Q^C\omega_e a_I$ with the
+frequency weights. The frozen high-frequency propagator is
+uniformly bounded by coercivity. The constant extension does
+not change the high frequencies, which vanish at the left end.
+At bounded frequencies its weight changes by at most a constant.
+
+For the initial graphs in the moving case use
+Lemma~\ref{ev:trace} and $w_v(s_0)=\omega_e$. In the first case
+the only possible nonzero initial value belongs to the growing
+eigenspace by \eqref{ev:frozen}, giving the stated bound.
+For \eqref{ev:tiny}, the bound $\|A_f\|\le Ck<h$ at
+$0<k\le Q^{-1}$ follows from the integrable kernel majorant in
+Lemma~\ref{ev:short}. The constraint of \eqref{ev:terminal} is then
+at $s_e$. On $I$ the source has energy norm at most
+$Q^C k\omega_e a_I(k)$. Apply Lemma~\ref{ev:hyper} on $I$, whose
+length is bounded by $Q^2$, and then Lemma~\ref{ev:trace} to get
+\eqref{ev:tiny}. This factor of $k$ avoids a loss of $B_x$ when
+dividing the selected initial value by $ik$.
+
+Set
+\[
+ H_j(s)=e^{\rho(s)k}\langle k\rangle^{M-j}
+                 \|\partial_y^j f(s,k)\|_\infty .
+\]
+In the moving case we claim
+\begin{equation}\label{ev:earlyjet}
+ \sup_{s\le s_e} H_j(s)\le Q^{C'}\omega_e(f^v+a_I)
+ \qquad(0\le j\le M).
+\end{equation}
+Here $C'$ depends on $M,C_\Lambda,\alpha$ and the profile,
+independently of $C_6,C_7$. Apply \eqref{ev:jets} from $s_0$
+on $I$, multiplying by the frequency weights. In every integral
+a factor $e^{-(\rho(u)-\rho(s))k}$ remains. The lower order terms
+use $\langle k\rangle^{M-j}\le\langle k\rangle^{M-i}$ for
+$i<j$, or the energy bound for $j=0$. The integral factor is
+$Q^C$ by the early analogue of \eqref{ev:absorb}. Choose
+$\delta=Q^{-C''}$ so that the coefficient of $\sup_I H_j$ from
+$\delta^\beta$ is at most $1/2$ for all $j\le M$.
+Induction from $j=0$ proves \eqref{ev:earlyjet}, including the
+constant extensions as before.
+
+On $J$, apply \eqref{ev:jets} from its left endpoint, multiply
+by the frequency weights and divide by $w_j(s)$. The term from
+that endpoint in the moving case is at most
+$Q^{C'+C_6-C_7}(f^v+a_I)$ by \eqref{ev:earlyjet}.
+In the first case it is at most $C(M)\mu^{d_0}f^v$ since only
+bounded frequencies have nonzero initial values.
+With $D_j=\sup_J H_j/w_j$, the integral terms are bounded by
+\[
+ C(M) S'\left(r_0 a^j+\delta^\beta D_j+
+     \delta^{\beta-1}\mu^{d_0}
+                   \big(f^v+\sum_{i<j} f^i\big)\right).
+\]
+This uses \eqref{ev:wratio} at the earlier time, the monotonicity
+of $w_j$, \eqref{ev:absorb}, and the boundedness of $B$ there.
+Choose $\delta=(4C(M) S')^{-1/\beta}$, increasing $C(M)$ if
+necessary. Then
+\[
+ C(M) S'\delta^{\beta-1}\mu^{d_0}
+ \le C'(M) (S')^{1/\beta}\mu^{d_0}=o(\mu),
+\]
+since $S'\le CL^{41}$ and $40d_0>40+41/\beta$.
+First take $C_7>C'+C_6+1$, then $L$ large. Absorbing $D_j/4$
+and using the early estimate divided by $w_j$ proves
+\eqref{ev:lj}. All bounds also hold at negative frequencies
+by conjugation.
+
+Finally $\mu=o(\varpi)$ uniformly. Sum \eqref{ev:lj} and use
+\eqref{ev:lv}. On $\mathfrak T$ the factor
+$\varpi\mathfrak c r_0=L^{-5}L^2L^{80}L^{-78}=L^{-1}$,
+off $\mathfrak T$ it is at most $L^{-17}$, and
+$S'r_0\le C L^{-37}$. This proves \eqref{ev:linn}.
+\end{proof}
+
+\begin{lemma}[Dependence on the exterior data]\label{ev:cont}
+Fix the scales, lattice and truncation. Suppose that $s_0$
+converges, the constantly extended coefficients $\lambda,B$ converge
+uniformly and at each $0<|k|\le K$ the sources extended by zero
+to the left converge in $L^1_s C^M(E)$. The moving outputs
+converge with constant left extensions in
+$C([-Q^2,0],C^M(E))$ at each frequency and in the norm
+\eqref{ev:norm} on this common interval. Their initial values
+converge in every $C^m(E)$ coefficient norm, with the sum over
+the whole initial support. The statements hold also for the
+principal wave at $k=1$.
+
+For the first strip, convergence of the source differences to zero
+in the sum on the right of \eqref{ev:linn} implies convergence in
+$\mathcal Z$ and the corresponding all-order initial convergence.
+\end{lemma}
+
+\begin{proof}
+The frequency sets and terminal data of \eqref{ev:terminal} are
+fixed as the exterior data vary. On $[-Q^2,0]$ multiply the
+generator by the indicator of $[s_0,0]$. At a fixed positive
+frequency these generators converge in $L^1$ in operator norm on
+$C^m(E)$ for every $m$. Indeed the generator is continuous on
+the compact parameter range by the argument before \eqref{ev:jets},
+and the indicators converge in $L^1$. The homogeneous backward
+paths $Y$ in the terminal choice therefore converge uniformly
+in every $C^m(E)$ by the integral equation and Gronwall's
+inequality. Their values at the moving initial times converge
+to the nonzero value of the limiting path. The scalar in
+\eqref{ev:init} converges already by the source convergence at
+order zero. Multiplication by $Y(s_0)^\flat$ gives all-order
+initial convergence. The initial values at $k>7/2$ are identically
+zero. The forward integral equation now gives convergence in
+$C^M(E)$ uniformly in time, including the constant extensions.
+The principal wave uses a fixed nonzero terminal scalar and zero
+source. For negative frequencies use conjugation. Only finitely
+many equations occur and the weights are bounded at fixed scales,
+so summation preserves convergence.
+
+On the first strip the operator is fixed, hence \eqref{ev:linn}
+applies directly to differences. For every fixed $a,m$ the initial
+sum with factors $\langle k\rangle^a$ is at most
+$C_{a,m}r_0 L^5$ times the $\mathcal Z$ norm of the output
+difference, by Theorem~\ref{ev:linear}. This gives the assertion
+without any dependence on the number of lattice points in a
+bounded frequency band.
+\end{proof}
+
+For later use, let $\|N\|_{\mathcal Y}$ denote the sum on the
+right of \eqref{ev:linn}, without the leading constant, using the
+least controls in \eqref{ev:source}. For continuous coefficient
+paths on the moving strip, writing
+$A_{M,1}$ as in \eqref{nl:mass}, we have
+\begin{equation}\label{ev:discard}
+ \sum_{|k|>K}\sup_{s_0\le s\le0}
+              A_{M,1}(k,\widehat N(s,k))
+       \le Q^C e^{-\rho_0 K/2}\|N\|_{\mathcal Y}.
+\end{equation}
+Indeed $\rho\ge\rho_0/2$. On $J$ sum the bounds with $a^j$
+and use $\sup_J r_0w_M\le Q^C$, paying $L^{37}$ for their source
+weight. On $I$ use the bound with $a_I$ instead. The estimate
+concerns the ordinary total-order norm. It gives no small factor
+on the projected tail in the capped norm itself.
+
+\begin{corollary}[Smaller analytic radius]\label{ev:thin}
+Both versions of Theorem~\ref{ev:linear} allow
+$\rho_0=\lambda_f/(16P_*)$ with $1\le P_*\le L^{20}$.
+Use $P_* L\mu^{-1}$ as the value of $\mathfrak c(k)$ for
+$|k|>7/2$, replace $S'$ by $P_*S'$ in \eqref{ev:lj} and
+$L^{-37}$ by $P_*L^{-37}$ in \eqref{ev:linn}. In particular
+$P_*=L$ costs one power in the derivative estimate and leaves
+the two displayed energy coefficients in \eqref{ev:linn}
+unchanged.
+\end{corollary}
+
+\begin{proof}
+The bound in \eqref{ev:absorb} becomes $CP_*S'$ and its early
+counterpart still costs at most $Q^C$. Use
+$\delta=(4C(M)P_*S')^{-1/\beta}$ in the late derivative estimate.
+The absorption works since $P_*S'\le C L^{61}$ and
+$40d_0>40+61/\beta$. On bounded frequencies the exponentials
+remain bounded above and below by fixed constants. At high
+frequencies $P_* L\mu^{-1}r_0\le L^{-17}$, as claimed.
+\end{proof}

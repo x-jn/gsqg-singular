@@ -1,0 +1,92 @@
+% Jianuo Xu. CC BY 4.0.
+\begin{proposition}[Strain at a scalar maximum]\label{lm:disk}
+Let $1<\alpha<2$, let $f$ be real, smooth and periodic, and put
+$u=J\nabla\Lambda^{\alpha-2}f$. At a global maximum $x$ of $f$ set
+$M=Du(x)$ and $Z=\Lambda^\alpha f(x)=-\operatorname{curl}u(x)$.
+For every Euclidean unit vector $e$, write $\chi=e\cdot Me$ and
+$\omega=Je\cdot Me$. Then
+\[
+  \chi^2+(\omega+Z/2)^2
+       \le \left(\frac{2+\alpha}{2\alpha}Z\right)^2,
+  \qquad
+  \frac Z2\le \|M\|_{2\to 2}\le (1+1/\alpha)Z .
+\]
+In particular all three conclusions of \eqref{lm:order} hold with
+$Z(t)$ replaced by the norm of the full velocity derivative at zero.
+\end{proposition}
+
+\begin{proof}
+Use the periodic lift and put
+$N_\alpha=\int_{\mathbb R^2}(1-\cos z_1)|z|^{-2-\alpha}\,dz$.
+The compensated velocity kernel gives
+\[
+ u(x)=-\frac{1}{\alpha N_\alpha}\int_{\mathbb R^2}
+  (f(x-z)-f(x))\frac{Jz}{|z|^{2+\alpha}}\,dz .
+\]
+Differentiate the scalar difference. Its derivative is $O(|z|)$ at
+zero uniformly in the base point, giving an integrable majorant.
+At the maximum $\nabla f(x)=0$. The differentiated difference in
+direction $e$ is therefore the $z$-derivative in direction $e$ of
+$G(z)=f(x)-f(x-z)$. Integrate by parts on
+$\{\varepsilon<|z|<R\}$. Since $G(z)=O(|z|^2)$ near zero and is bounded
+at infinity, the boundary terms are $O(\varepsilon^{2-\alpha})$ and
+$O(R^{-\alpha})$. Writing $n=z/|z|$ gives
+\[
+ Me=\int_{\mathbb R^2}J\bigl(e-(2+\alpha)(n\cdot e)n\bigr)\,d\mu(z),
+ \qquad
+ d\mu(z)=\frac{G(z)}{\alpha N_\alpha |z|^{2+\alpha}}\,dz .
+\]
+The measure is nonnegative with total mass $Z/\alpha$ by the
+symmetrized fractional Laplacian formula. For $p=n\cdot e$ and
+$q=n\cdot Je$ the two components of the vector integrand in the
+basis $(e,Je)$ are $(2+\alpha)pq$ and $1-(2+\alpha)p^2$.
+Since $p^2+q^2=1$, this pair lies on the circle of radius
+$(2+\alpha)/2$ centered at $(0,-\alpha/2)$. Integrating gives the
+disk inequality, hence the upper norm bound. The lower bound follows
+from $Z=M_{12}-M_{21}$. At a persistent maximum with $Z(t)>0$ near
+the terminal time, the two logarithms differ by a bounded function,
+which proves the last assertion.
+\end{proof}
+
+\begin{corollary}[Sharpness and realization]\label{lm:realise}
+Fix a Euclidean unit vector $e$. Vary $f$ among the nonconstant
+smooth real mean-zero periodic scalars with a global maximum at $0$.
+Then $(\chi/Z,\omega/Z)$ ranges over the entire open disk of
+centre $(0,-1/2)$ and radius $(2+\alpha)/(2\alpha)$. This remains
+true with the requirements of a unique maximum and vanishing of
+every positive-order derivative there. Both constants bounding
+$\|M\|_{2\to 2}/Z$ in Proposition~\ref{lm:disk} are optimal.
+\end{corollary}
+
+\begin{proof}
+The nonnegative density in the proof of Proposition~\ref{lm:disk}
+has positive mass on an open set, so $Z>0$. The integrand divided
+by $\alpha$ moves around the entire indicated circle as $n$ varies.
+It is nonconstant on every open arc. The triangle inequality for
+the average is therefore strict after subtraction of the centre.
+
+Fix $n$ and choose a nonnegative smooth bump of integral one
+supported in the open unit ball. For $0<\lambda<1/4$ dilate the bump
+to radius $\lambda^2$ with unit mass, centre it at $-\lambda n$
+and periodize it. Use its negative as scalar and subtract its mean.
+The local contribution to the mass of $\mu$ is comparable to
+$\lambda^{-2-\alpha}$, while the other lattice translates together
+contribute $O(1)$. On the local support the directions $z/|z|$
+converge uniformly to $n$. The corresponding normalized pairs
+consequently approach the selected point of the circle.
+These scalars are constant near zero. To arrange uniqueness,
+subtract also the fixed smooth function
+$\exp[-1/(2-\cos x_1-\cos x_2)]$, extended by zero at the origin,
+and centre again. This changes the mass and the two unnormalized
+components by $O(1)$ and preserves flatness.
+
+Rescale each datum by its positive $1/Z$. Convex combinations of
+the resulting data preserve all the required properties, and the
+pairs combine linearly. Any point inside the circle lies strictly
+inside a triangle with vertices on the circle. Sufficiently accurate
+approximations to its three vertices still enclose the point.
+This proves exact realization. At the centre of the disk, in the
+oriented basis $(e,Je)$, incompressibility and the curl identity
+give $M=-ZJ/2$. Approaching the point of the circle farthest
+from zero makes $|Me|/Z$ approach $1+1/\alpha$.
+\end{proof}

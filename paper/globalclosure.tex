@@ -1,0 +1,846 @@
+% Jianuo Xu. CC BY 4.0. The frame, stretching and finite fixed point
+% adapt Silvestre, Sections 3--5, and Xu, Section 6,
+% commit 5315524442723829cee65b04dccfa85617ac1f0a.
+\section{Recovery of the physical strips}\label{gc:sec}
+
+We compare transported profiles on the whole torus. The support
+margins control derivatives of the other velocities precisely where
+the comparison requires them.
+
+\subsection{Matrix estimates}
+Use the scales and frame of \cite[Section~6]{Xu}, following
+\cite[Sections~3--5]{Silvestre}. Write
+\[
+ L_j=L_{j-1}^{5/4},\quad Q_j=e^{(\log L_j)^2},\quad
+ H_1=1,\quad H_j=Q_jH_{j-1},\quad T=L_1^{40}.
+\]
+For $j\ge2$, subscript $p$ refers to $j-1$ and unsubscripted
+$l,L,Q,H$ mean $L_{j-1},L_j,Q_j,H_j$. At step $j$ we write
+$S_j$ for the value of $S$ in \eqref{ev:scales} at $L=L_j$
+and use the same indexing for the other wave parameters.
+Write $M_{a,j}=Q_j^{C_M}$, where $C_M$ is fixed below.
+We have $H\le Q^{25/9}$ and $H_p\le Q^{16/9}$ by summing the
+geometric series for the logarithms. Each fixed power of $L$ is
+$o(Q)$, and each fixed power of $Q$ is $o(e^{\eta\sqrt l})$ for
+every fixed $\eta>0$. The lengths $L_j^{41}/H_j$ are summable
+since the consecutive ratio is $L_j^{41/4}/Q_{j+1}$.
+
+For a continuous trace-free matrix $M_i$ write
+$F_i'=M_iF_i$, $F_i(0)=\mathrm{Id}$, $g_i=|F_ie_1|$,
+$R_i=g_i(T)$ and $O_{i+1}=(e_i^*,Je_i^*)$ with
+$e_i^*=F_ie_1/g_i$. Here $e_1$ is the first standard basis vector.
+For $j\ge2$ the frame and scales are
+\[
+ \begin{gathered}
+ M=M_{j-1},\quad O=O_j,\quad
+ w_j=e^{-l^{9/10}},\quad \delta_j=w_j/g_{j-1},\\
+ \nu_j=H_j(g_{j-1}/R_{j-1})^\alpha,\quad
+ \widetilde a_j=H_j(w_j/R_{j-1})^\alpha .
+ \end{gathered}
+\]
+At the first strip take \eqref{st:firstscales}, $O_1=\mathrm{Id}$,
+$M_0=0$, $g_0=\nu_1=1$, $\widetilde a_1=a_1$ and
+$d_1=\mathsf L/8$. Fix $\gamma=1/16$ and $r_i=\gamma\delta_i$.
+Use \eqref{ep:scales} at $j\ge2$, in particular
+$d_j=D_j^{1-q/20}$ with $q=\alpha-1$.
+
+We recall the matrix estimates with the exponent dependence made
+explicit. Use $\tau=\min(1/2,1/(4C_\lambda))$, with
+$0<c_\lambda\le\lambda_f\le C_\lambda$, and let
+$I_j=[T-\tau L_j^{40}/H_j,T]$. These intervals are nested.
+For continuous trace-free matrices $A_j$ satisfying the wave estimates in (S4) and their
+first-strip version, put
+\begin{equation}\label{ot:matrix}
+ \widehat M_j=M_{j-1}+\nu_j O_j A_jO_j^t,\qquad
+ M_j=\widehat M_j+\mathcal R_j .
+\end{equation}
+The trace-free errors $\mathcal R_j$ have entries bounded by
+$\rho_j=\tfrac12e^{-L_j^{1/10}}$ everywhere, Lipschitz with constant
+$\Lambda_j=H_j^2 L_j$ on $I_j$. In (H2) for the next strip take
+\[
+ b_{0,j}=e_j^*\cdot\widehat M_jJe_j^*
+                         +Je_j^*\cdot\widehat M_je_j^* .
+\]
+\begin{lemma}[Stretching]\label{gc:stretch}
+The stretching argument of \cite[Section~6, Stretching]{Xu}
+then yields (H1)--(H2) for the next strip. Both $M_j$ and
+$\widehat M_j$ are Lipschitz on $I_j$, and
+\begin{equation}\label{ot:stretch}
+\begin{gathered}
+ |M_j(T)|\ge c_H H_j,\quad
+ |\widehat M_j'|\le C H_j^2\ \text{a.e.\ on } I_j,\quad
+ g_j(u')\le 2g_j(t)\quad (u'\le t),\\
+ g_j\ge \tfrac12g_{j-1},\qquad
+ e^{-2C_Hl}\le\delta_j\le2e^{-l^{9/10}},\qquad
+ \delta_j/r_{j-1}\le e^{-9l^{9/10}/10} \quad(j\ge2).
+\end{gathered}
+\end{equation}
+In particular, on $I_j$ we have
+\begin{equation}\label{gc:log}
+ c_H H_j L_j^{-39}\le (\log g_j)'\le C_H H_j L_j^{-39}.
+\end{equation}
+For $j\ge2$ and $0\le t\le T-2S_j/H_j$,
+$|g_j(t)/g_{j-1}(t)-1|\le Q_j^{-470}$.
+\end{lemma}
+\begin{proof}
+To check the argument in this range, in the parent frame the vector
+$v=g_{j-1}^{-1}O_j^t F_je_1$ solves
+\[
+ v'=\left[
+ \begin{pmatrix}0&b_*\\0&-2\chi\end{pmatrix}
+       +\nu_j A_j+O_j^t\mathcal R_jO_j
+       \right]v.
+\]
+Here $\chi$ and $b_*$ are formed from $M_{j-1}$ as in (H1).
+The triangular matrix follows from $g_{j-1}'=\chi g_{j-1}$ and
+$O_j'=((O_j^t M_{j-1} O_j)_{21})J O_j$.
+The first strip has only the last two terms and $v=F_1e_1$.
+For $j=1$ set $s_1=t-T$ and use the entire interval $[-T,0]$
+as the wave interval, with no preceding shear interval. The
+rest of this paragraph concerns $j\ge2$.
+If $g_{j-1}(u')\le2g_{j-1}(t)$ for $u'\le t$, then
+$\nu_j\le 4H$. On the last $2S/H$ units of time,
+$1-L^{42}/Q\le\nu_j/H\le1$, since this interval lies in $I_{j-1}$
+and $\nu_j'=\alpha\chi\nu_j$. Thus $[s_e,0]$ lies in the range
+of $s$. Here the earlier part means the entire interval $s\le s_e$,
+which contains $t\le T-2S/H$. On it the triangular propagator obtained by
+replacing $A_j$ by its shear and dropping $\mathcal R_j$ has norm
+at most $2Q^3$. Its diagonal entries are $1$ and
+$(g_{j-1}(u')/g_{j-1}(t))^2$, and its upper right entry has size at
+most $4T(C H_p+4\beta_0 H)$. It fixes $e_1$. The $O(Q^{-500})$
+error in (S4) and variation of constants give
+$|v-e_1|\le Q^{-470}$ on the earlier part for large $L_1$.
+
+On $[-T,0]$ for $j=1$ and $[s_e,0]$ for $j\ge2$, the entries of the
+matrix $\mathcal C$ governing $v$ in $s$ time satisfy
+\[
+ \mathcal C_{12}\asymp1,\quad
+ |\mathcal C_{11}|+|\mathcal C_{22}|\le C r+4L^{-400},\qquad
+ c r-2L^{-400}\le\mathcal C_{21}\le Cr+2L^{-400}.
+\]
+Here $r=L^{-78}e^{hs}$ is the wave size of \eqref{ev:scales},
+distinct from the physical radii $r_i$. The parent and error terms
+after division by $\nu_j$ cost $O(Q^{-1})$. The ratio $z=v_2/v_1$
+satisfies
+\[
+ z_s=\mathcal C_{21}+(\mathcal C_{22}-\mathcal C_{11})z
+                                   -\mathcal C_{12}z^2 .
+\]
+At $z=K(\sqrt r+L^{-150})$ the right hand side is negative for
+fixed large $K$. On $[-L^{-200},0]$ it is bounded below by
+$-CL^{-400}$. Since $S=O(L^{41})$, this gives
+$-L^{-350}\le z\le K(\sqrt r+L^{-150})$.
+For $j\ge2$, on the last $1/h$ units of $s$ the right hand side
+is at least
+$cL^{-78}$ until $z$ reaches a sufficiently small fixed multiple
+of $L^{-39}$. This takes at most $CL^{39}$ time, and $z$ stays
+above that level thereafter. In particular this lower bound holds
+on $I_j$ since there $-s\le \tau L^{40}\le 1/(4h)$.
+For $j=1$ the whole interval has
+length $L_1^{40}$, $r\asymp L_1^{-78}$ and $z$ starts at zero,
+so $z$ reaches $cL_1^{-39}$ in at most $CL_1^{39}<T/2$ units
+of time and stays above it on the final half.
+
+Integrate $(\log v_1)_s=\mathcal C_{11}+\mathcal C_{12}z$.
+The ratio estimates ensure that $v_1$ cannot reach zero.
+The integral of $\sqrt r$ is $O(L)$, the integral of $r$ is
+$O(L^{-38})$, and the final positive lower bound contributes at
+least $cL$. Thus $\log |v(T)|\asymp L$ and
+$|v(u')|\le(1+L^{-10})|v(t)|$ for $u'\le t$. Use
+$g_j=g_{j-1}|v|$ and $\prod_i(1+L_i^{-10})\le2$.
+On $I_j$, $z\asymp L^{-39}$ and $|z_s|\le C L^{-78}$. This gives
+$\chi_j\asymp H_j L_j^{-39}$ by differentiating $\log g_j$.
+Rotating the matrix $A_j$ through the angle $\arctan z$ changes the
+sum of its off-diagonal entries to $A_{j,12}+O(L^{-78})$.
+On $I_j$ the assigned $A_j$ is Lipschitz by the differentiable
+wave construction and (S4), with its first-strip analogue at
+$j=1$. For $j\ge2$ the parent $M_{j-1}$ is Lipschitz there by
+induction since $I_j\subset I_{j-1}$. Thus $\widehat M_j$ and
+$M_j$ are Lipschitz there by \eqref{ot:matrix}. Differentiating
+the rotation formula uses the derivative of the angle, of size
+at most $CH_j L_j^{-78}$, and (S4). The parent terms cost
+$O(H_p^2 l+H_pH)$ by induction, and the derivative of $\nu_j$
+costs $O(H_pH)$. This proves $|b_{0,j}'|\le C H_j^2 L_j^{-78}$
+and $|\widehat M_j'|\le C H_j^2$ on $I_j$. The error changes
+the off-diagonal sum by at most $2\sqrt2\rho_j$. The lower bound
+on $|M_j(T)|$ follows from $A_{j,12}\ge c_A$. As in the cited
+argument, the parent contributions to the latest bounds are smaller
+by a factor tending to zero, so $c_H,C_H$ may first be fixed from
+the wave constants. Finally the width ratio is at most
+$2\gamma^{-1}e^{-l^{9/10}+l^{18/25}}$ for $j\ge3$, while
+$\delta_1^{-1}$ grows polynomially in $L_1$. This proves
+\eqref{ot:stretch}.
+\end{proof}
+
+\subsection{Global stability at the current width}
+
+In physical coordinates put
+\[
+ \|f\|_{m,\delta}^2=
+   \sum_{|\beta|\le m}\delta^{2|\beta|-2}
+                         \|\partial^\beta f\|_{L^2(\mathbb T^2)}^2,
+ \qquad
+ |f|_{m,\delta}=\max_{|\beta|\le m}
+                         \delta^{|\beta|}\|\partial^\beta f\|_\infty .
+\]
+Here we integrate against Lebesgue area. After writing $x=\delta X$
+we obtain the $H^m$ and $C^m$ norms on a torus of period $2\pi/\delta$.
+In particular $\delta^{-2}\int |f(x)|^2\,dx=\int |f(\delta X)|^2\,dX$,
+with no further division by the area of the enlarged cell.
+We use $0<\delta\le1$. In these coordinates Sobolev embedding
+$H^{m+2}\hookrightarrow C^m$ has a uniform constant. For example,
+Fourier Cauchy--Schwarz costs the square root of
+\[
+ (2\pi/\delta)^{-2}\sum_{n\in\mathbb Z^2}
+                              (1+|\delta n|^2)^{-2}\le C
+\]
+by comparison on unit annuli. Rotating the coordinates only changes
+derivative norms by constants depending on the order.
+
+Write $K=K_{\delta d}^O$ as in Section~\ref{os:sec} and scale
+either $\mathcal U$ or $K$ by the factor $\delta^q$ under this
+change of variables. Denote either scaled operator by $D$ in the
+following estimates only. Its odd kernel $k$ satisfies
+\[
+ |k(z)|\le C |z|^{-1-\alpha},\qquad
+ \int |k(z)|\min\{1,|z|\}\,dz\le C
+\]
+on a centred scaled period cell. The second inequality uses
+$1<\alpha<2$ and is uniform in the period, $d$ and the rotation.
+The bounds follow from the kernel estimates of
+Lemma~\ref{os:high} and the cutoff product rule. In particular
+\begin{equation}\label{gc:operator}
+ \|D f\|_{L^2}\le C\|f\|_{H^1},\quad
+ \|D f\|_\infty\le C\|f\|_{C^1},\quad
+ \left|\int f\,a\cdot D f\right|
+     \le C\|a\|_{C^1}\|f\|_{L^2}^2 .
+\end{equation}
+Subtract the constant in the principal value and use translation
+differences bounded by
+$C\min(1,|z|)\|f\|_{W^{1,p}}$ in $L^p$ for $p=2,\infty$.
+For the last estimate replace $a(x)$ by
+$(a(x)-a(x-z))/2$ in the double integral by antisymmetry.
+The difference makes the integral absolutely convergent. There is
+no spatial weight in this estimate.
+
+\begin{lemma}[Stability on a common time interval]\label{gc:energy}
+Let $j\ge2$ and set $\delta=\delta_j$, $a=a_j$ with
+$a\delta^{-\alpha}=\nu=\nu_j$. Let $q_j$ solve
+\[
+ \partial_t q_j+(U_{<j}+a\mathcal U q_j+U_{>j})\cdot\nabla q_j=0,
+ \qquad U_{>j}=\mathcal U\theta_{>j},
+\]
+and let $G$ solve, up to a residual $\mathfrak r$,
+\begin{equation}\label{gc:model}
+ \partial_t G+
+ \big(U_{<j}+a(\mathcal U-K)q_j+aK G+U_{>j}\big)\cdot\nabla G
+ =\mathfrak r .
+\end{equation}
+The two exterior velocities $U_{<j},U_{>j}$ and $q_j$ are
+smooth, and the velocities are divergence free. Assume $G$ is
+piecewise $C^1$ in time into $C^6$ and continuous into $C^8$ on
+each closed piece with one-sided traces. Write $e=q_j-G$. Assume throughout an interval $[0,t_*]$
+that $|G|_{8,\delta}\le Q^B$ for a fixed $B\ge1$, and on
+$\operatorname{supp} e(t)$ that
+\begin{equation}\label{gc:margin}
+ \max_{1\le m\le6}\delta^{m-1}
+ \left(|D^m U_{<j}|+|D^m U_{>j}|\right)\le C H_j .
+\end{equation}
+Here and in \eqref{gc:margin} $D^m$ denotes ordinary derivatives.
+Allow a finite partition with jumps $[G]=G(t+)-G(t-)$ at interior
+division points. Use the right trace at zero and the left trace at
+$t_*$. If a distinct final value is prescribed, include its difference
+from the left trace as a last jump. Suppose
+\begin{equation}\label{gc:budget}
+ \|e(0)\|_{6,\delta(0)}
+ +\sum_{t\le t_*}\|[G](t)\|_{6,\delta(t)}
+ +\int_0^{t_*}\|\mathfrak r(t)\|_{6,\delta(t)}\,dt
+ \le e^{-30M_a}.
+\end{equation}
+If $C_M>B+10$, then $\|e\|_{6,\delta}\le e^{-20M_a}$ on this
+interval, including both traces at each jump.
+\end{lemma}
+
+\begin{proof}
+The true transport and the residual give
+\[
+ \partial_t e+(U_{<j}+a\mathcal U q_j+U_{>j})\cdot\nabla e
+            =-a K e\cdot\nabla G-\mathfrak r.
+\]
+Differentiate in physical space before rescaling each integral.
+The principal transport term vanishes upon integration by parts on
+the torus. There is no cutoff commutator. The time derivatives of
+the norm weights cost at most $C|\delta'/\delta|\|e\|_{6,\delta}^2$
+in the derivative of the squared norm, and
+$|\delta'/\delta|\le C H_p$. We describe the other terms using
+ordinary derivatives in the scaled coordinates at the time in
+question. Set $E=\|e\|_{6,\delta}$.
+
+Each commutator with the exterior velocities has at least one
+derivative on the velocity. The factor against which it is paired
+is a derivative of $e$ and vanishes off $\operatorname{supp}e$.
+Thus \eqref{gc:margin} bounds these terms by $C H_j E^2$.
+All terms using $a\mathcal U$ or $a K$ now carry the common factor
+$\nu=a\delta^{-\alpha}$. For the terms from $K e\cdot\nabla G$
+at order $\beta$, when all the derivatives fall on $e$ apply
+the last estimate in \eqref{gc:operator} with
+$f=\partial^\beta e$ and coefficient $\nabla G$. When at most five
+fall on $e$, use the first estimate there and the $C^7$ bound on
+$G$. The terms from the transport commutator with
+$\mathcal U G$ use the second estimate and at most seven derivatives
+of $G$. Together these contributions cost $C\nu Q^B E^2$.
+
+It remains to bound the transport commutator with $\mathcal U e$.
+With all $|\beta|$ derivatives on the velocity use
+\eqref{gc:operator} with $f=\partial^\beta e$ and coefficient
+$\nabla e$, using $\|e\|_{C^2}\le C E$. With $k$ derivatives on
+the velocity, $1\le k<|\beta|\le6$, use its $L^\infty$ bound
+$C E$ for $k\le3$, since $k+1\le4$. For $4\le k\le5$ use its
+$L^2$ bound $C E$ and put the other factor in $L^\infty$, since
+$|\beta|+1-k\le3$. This gives $C\nu E^3$.
+For $E\le1$ we have proved
+\[
+ E'\le Q^{B+4} E+\|\mathfrak r\|_{6,\delta}.
+\]
+One may first use $(E^2+\epsilon^2)^{1/2}$ and take
+$\epsilon\downarrow0$. The norm at a jump increases by at most
+the corresponding term of \eqref{gc:budget}. Consequently, as
+long as $E\le1$, integration gives
+$E\le\exp(TQ^{B+4}-30M_a)\le e^{-20M_a}$, also just after any
+jump from such an interval. Since $T\le L^{40}$ and $C_M>B+10$,
+continuity between jumps proves the assertion.
+\end{proof}
+
+\subsection{A finite product and causal projections}
+
+Take $c_a=\alpha c_H/2$, $C_a=2\alpha C_H$,
+$c_1=\min(1,c_a/4)$ and $c_0=c_1/16$. Use the fixed Gevrey profile
+and the assignments for the first strip and for the localized
+packet, including the initial smoothing.
+Choose the cutoff constant $C_V$ from the kernel bounds and
+$\gamma$, as checked below. We use a fixed power $Q^B$ for the
+order-eight bound on the global comparison in
+Section~\ref{gb:sec}. Increase $B\ge1$ to include the low-order
+bounds on the local profile and the initial profiles if necessary.
+This exponent is independent of $C_M$. Choose
+\[
+ C_*=B+3,\qquad C_M>B+10 ,
+\]
+and finally $L_1$ sufficiently large for the finite list of
+bounds used below. All constants in the estimates through recovery
+are independent of the number of strips.
+
+For each $N\ge1$ let $\mathcal X_N$ consist of the initial
+profiles $q_i^0$, $1\le i\le N$, and the amplitudes
+\begin{equation}\label{gc:amplitudes}
+ e^{-C_a L_{i-1}}\le a_i\le e^{-c_a L_{i-1}}\qquad (2\le i\le N).
+\end{equation}
+The profiles are real, even and smooth with values in $[0,1]$.
+Impose only $q_i^0(0)=1$ and the following derivative bounds
+in addition to these conditions. Put $w_1=\delta_1$ and require
+\[
+ w_i^m\|D^m q_i^0\|_\infty\le K_m\qquad (m\ge0).
+\]
+Here $K_m\ge1$ is chosen independently of $i,N$, after the
+first scale has been fixed, to include all the initial profiles
+output by Theorem~\ref{st:S1} and Lemma~\ref{ep:glue}. Indeed,
+for fixed $m$, the latter lemma gives a common bound once
+$L_{i-1}\ge l(m)$ and uniform bounds at each of the finitely many
+earlier levels. The profiles $q_i^0\equiv1$ show nonemptiness.
+Each constraint is closed and convex. The bounds at all orders at
+every fixed index give compactness in the smooth topology by
+Arzel\`a--Ascoli and a diagonal argument. Thus $\mathcal X_N$ is
+a compact convex metrizable subset of a locally convex space.
+For all $i\le N$,
+\begin{equation}\label{gc:small}
+ \bar a_i=\sum_{i<m\le N}a_m
+       \le 2e^{-c_aL_i},\qquad \bar a_i/a_i\le e^{-2c_1 L_i}.
+\end{equation}
+Indeed the first amplitude is only polynomially small in $L_1$,
+and $C_a L_{i-1}=o(L_i)$ for $i\ge2$.
+
+For each $x\in\mathcal X_N$ suppose we are given a path of
+odd area-preserving smooth diffeomorphisms $\Phi_t$ on $[0,T]$,
+starting at the identity, with $t\mapsto\Phi_t^{\pm1}$ continuous
+in the smooth spatial topology. Suppose the inverse maps depend
+continuously on the data, uniformly in time in the smooth spatial
+topology. Set
+\[
+ q_i(t)=q_i^0\circ\Phi_t^{-1},\quad
+ \theta=\sum_{i\le N}a_i q_i,\quad
+ \theta_{>j}=\sum_{j<i\le N}a_i q_i,\quad
+ P_j=\sum_{i\le j}a_i(q_i-1).
+\]
+The image of the origin is fixed by reflection and therefore
+belongs to a finite set. By continuity it remains the origin.
+All profiles remain even.
+The assignment is defined for arbitrary relative positions of
+the supports.
+With $\mathcal U=J\nabla\Lambda^{\alpha-2}$, write
+$U_i=a_i\mathcal U q_i$ and use the same summation convention for
+velocities. A \emph{physical prefix} is an interval $[0,T']$ on
+which $\Phi$ is the flow of $u=\mathcal U\theta$.
+On such an interval all $q_i$ solve the classical transport
+equation with this velocity. In particular, they are smooth also
+in time, by successive differentiation of the equation and
+continuity of $\mathcal U$ in the smooth spatial topology.
+The data map below is defined even if the path is physical on
+no positive time interval.
+
+At each step observe directly the true spatial derivative of the
+trial velocity at the centre,
+\begin{equation}\label{gc:observed}
+ M_j^\circ(t)=D\mathcal U P_j(t,0)=DU_{\le j}(t,0).
+\end{equation}
+This is trace-free, and it depends continuously on the trial by
+continuity of the multiplier in the smooth spatial topology.
+To retract a continuous scalar entry, first clip
+it to $[-\rho_j,\rho_j]$ to obtain $f$. On $I_j=[a,T]$ put
+\[
+ f_-(t)=\inf_{a\le s\le t}\big(f(s)+\Lambda_j(t-s)\big),\qquad
+ f_+(t)=\sup_{a\le s\le t}\big(f_-(s)-\Lambda_j(t-s)\big).
+\]
+Use $f_+$ there and $f$ before $a$. The pieces agree at $a$.
+Both envelopes preserve the range and are nonexpansive for the
+uniform norm. The running infimum gives
+$f_-(t)-f_-(s)\le\Lambda_j(t-s)$ for $s\le t$. Therefore later
+points added in the supremum defining $f_+(t)$ contribute at most
+$f_+(s)+\Lambda_j(t-s)$, while the earlier ones give precisely
+$f_+(s)-\Lambda_j(t-s)$ as their supremum. This proves the
+two-sided Lipschitz bound. Both envelopes agree with $f$ throughout
+any initial segment of $I_j$ on which $f$ is already
+$\Lambda_j$-Lipschitz. Use this operation for three independent
+entries and restore the trace constraint. The resulting projection
+$\Pi_j$ fixes every prefix on which the original size and Lipschitz
+bounds hold, irrespective of the later values.
+
+For the first strip, apply Theorem~\ref{st:S1} with
+$\vartheta=\theta_{>1}1_{\{|x_2|\le2\gamma\delta_1\}}$ on the
+central cell. Denote the physical profile in that theorem by
+$W_1^{\rm ph}$ and its scaled version by $W_1(t,Z)=W_1^{\rm ph}(t,\delta_1 Z)$.
+Use $\widetilde q_1^0=W_1^{\rm ph}(0)$ and $A_1$ from that theorem,
+and define the first matrices by \eqref{ot:matrix} with
+$\mathcal R_1=\Pi_1(M_1^\circ-\widehat M_1)$.
+
+At step $j\ge2$ use the parent frame and $\widetilde a_j$ already
+specified. Write $\delta=\delta_j$, $O=O_j$, $K=K_{\delta d}^O$,
+$M=M_{j-1}$ and $z=\delta O Z$. On $\mathsf B=[-2R_b,2R_b]^2$ take
+\begin{equation}\label{gc:exterior}
+ V_0^\circ(t,Z)=\delta^{-1}O^t\big[
+ U_{<j}(t,z)+(\mathcal U-K)(a_jq_j+\theta_{>j})(t,z)-Mz\big] .
+\end{equation}
+These trial fields are smooth in space because all the profiles in
+this finite construction are smooth. They are odd and divergence
+free. At each time project the field to the nearest point in spatial
+$L^2(\mathsf B)$ among odd divergence-free fields satisfying the
+bounds in (H3). This set is nonempty and convex and is compact
+in $C^\infty$ by the all-order bounds. Its two topologies coincide
+by compactness. The Hilbert projection is continuous and fixes
+every admissible input. Use the projected field $V_0$ and take
+\begin{equation}\label{gc:younger}
+ \vartheta(t,Z)=\delta^{-\alpha}\theta_{>j}(t,\delta O Z)
+          1_{\{|X|\le Q,\ |Y|\le L^{-30}\}} .
+\end{equation}
+By \eqref{gc:small} and $|\log\delta|\le C l$,
+$\|\vartheta\|_1\le4 Q L^{-30}\delta^{-\alpha}\bar a_j
+\le Q^2e^{-c_1L}$. Since $L^{-30}\le l^{-30}$ this meets (H4)
+in Section~\ref{ep:data} with $C_p=2$.
+The box in \eqref{gc:younger} has physical image inside the central
+cell. Use Corollary~\ref{ep:inner} for $W_j,A_j$. Take
+$\widetilde q_j^0$ to be the periodic extension of the $w=w_j$
+output of Lemma~\ref{ep:glue} from the central cell. The support
+is strictly inside the cell since $w_j R_{b,j}=o(1)$.
+Apply \eqref{ot:matrix} with
+$\mathcal R_j=\Pi_j(M_j^\circ-\widehat M_j)$.
+Lemma~\ref{gc:stretch} allows the next step.
+
+The assignment $x\mapsto(\widetilde q_1^0,
+(\widetilde a_j,\widetilde q_j^0)_{2\le j\le N})$ takes
+$\mathcal X_N$ to itself, since
+$e^{-C_al}\le H_j(w_j/R_{j-1})^\alpha\le e^{-c_a l}$ for
+large $L_1$. It is continuous. At each fixed step the frames and
+radii depend continuously on the preceding matrices and have
+positive lower width bounds. The operator $\mathcal U$ acts
+continuously on smooth fields by its symbol, and the truncated
+operator depends continuously on its positive scale and rotation
+in the smooth topology by moving derivatives onto the input.
+Formula \eqref{gc:younger} is continuous into $C([0,T];L^1)$ by
+uniform convergence on the fixed box. The corresponding fact on
+the first strip is immediate. Continuity follows inductively
+using the two projections and the continuity of the strip
+assignments.
+
+For clarity, one can apply the Schauder--Tychonoff argument here
+using just finite-dimensional Brouwer. Denote the assignment by
+$\mathfrak F$. For $m\ge1$, cover the compact set $\mathcal X_N$
+by finitely many balls of radius $1/m$ in the product $C^m$ norm,
+including the amplitudes, with centres in $\mathcal X_N$.
+Use a continuous partition of unity on $\mathcal X_N$ subordinate
+to these balls to form the convex average $P_m$ of their centres.
+Then $P_m\mathfrak F$ has a fixed point $x_m$ on the convex hull
+of the centres by Brouwer, and
+$\|x_m-\mathfrak F(x_m)\|_{C^m}\le1/m$. A convergent subsequence
+in the smooth topology yields a fixed point. At any such point
+\begin{equation}\label{gc:fix}
+ q_i^0=\widetilde q_i^0,\qquad a_i\delta_i^{-\alpha}=\nu_i .
+\end{equation}
+
+At a fixed point the output conditions now hold. The first
+profile has the initial support and plateau of Theorem~\ref{st:S1}.
+For $i\ge2$ the initial profile is one on
+$|x_1|\le R_{b,i}w_i/2$, $|x_2|\le3w_i/4$ and is supported in
+$|x_1|\le R_{b,i}w_i$, $|x_2|\le5w_i/4$ in the central cell, by
+(S3). Every younger support lies in the unit plateau of every
+older profile by the initial inclusions and common transport.
+
+\subsection{Recovery on a physical prefix}
+
+\begin{theorem}[Finite recovery]\label{gc:finite}
+For every $N$ the preceding construction has a fixed point.
+At each fixed point, throughout every physical prefix $[0,T']$,
+the following bounds and identities hold for $1\le i\le N$.
+With $Z_i=(X_i,Y_i)$ and $\bar q_i$ as in Section~\ref{os:sec},
+\begin{gather}
+ M_i=DU_{\le i}(t,0),\qquad
+                    |q_i|_{4,\delta_i}\le Q_i^{C_*},\label{gc:recover}\\
+ \bar q_i=1
+     \quad (|X_i|\le\sqrt{d_i},\ |Y_i|\le1/2),\qquad
+ \|\bar q_i-W_i\|_{L^2(|Z_i|_\infty\le\sqrt{d_i})}
+                   \le e^{-M_{a,i}},\label{gc:local}\\
+ \operatorname{supp}\theta_{>i}
+   \subset\{|X_i|\le Q_i,\ |Y_i|\le L_i^{-30}\}.
+ \label{gc:supp}
+\end{gather}
+The first strip in \eqref{gc:local} and \eqref{gc:supp} uses the
+whole horizontal period. The matrices satisfy
+\eqref{ot:stretch} and \eqref{gc:log} on their full stated
+intervals. For each $i$ and $t\le T'$,
+\begin{equation}\label{gc:gap}
+ \left|\{ |X_i|\le 1,\ 3/2\le Y_i\le2,\ \bar q_i\le 1/2\}\right|
+       \ge 1/2
+\end{equation}
+in scaled area. None of the constants depend on $N$, $T'$ or the
+choice of the supplied flows.
+\end{theorem}
+
+\begin{proof}
+On a prefix $[0,t_*]\subset[0,T']$ assume the profile bound
+in \eqref{gc:recover}, \eqref{gc:local} and \eqref{gc:supp}.
+The matrix equality is not assumed. At time zero the profile
+bound holds strictly by \eqref{gc:fix}, Theorem~\ref{st:S1}
+and Lemma~\ref{ep:glue} with the fixed derivative order four.
+The support and plateau inclusions hold with room to spare by
+the initial conditions, since
+$R_{b,i+1}w_{i+1}/\delta_i(0)\le e^{-(4/5)L_i^{9/10}}$.
+All later supports are nested inside the next support.
+The first local error is zero, and the others are at most
+$C\sqrt{d_i} e^{-2M_{a,i}}$ by (S3). These estimates persist
+on a short prefix by continuity, using the transport of the
+closed supports of $q_i$ and $1-q_i$ and the agreement of
+the two spatial traces of $W_i$ at the joining time. We prove
+strict improvements on any such prefix.
+
+\paragraph{Uniform bounds for the younger velocities.}
+By \eqref{gc:operator} and \eqref{gc:fix} we have
+$\|U_i\|_\infty\le C \nu_i\delta_i Q_i^{C_*}$. Hence
+\begin{equation}\label{gc:youngspeed}
+ \sum_{k\ge i}\|U_k\|_\infty\le \delta_i Q_i^{C_*+4},
+ \qquad
+ \sum_{k>i}\|U_k\|_\infty\le \delta_i e^{-(7/10)L_i^{9/10}}.
+\end{equation}
+Indeed $\nu_i\le4 Q_i^{25/9}$ and successive terms
+$\delta_k Q_k^{C_*+3}$ decrease by factors at most
+$e^{-(4/5)L_k^{9/10}}$ by \eqref{os:separation}. Here and below
+all sums end at $N$.
+
+\paragraph{The first strip.}
+The support condition removes the cutoff of $\theta_{>1}$ in
+the first input. Thus $e=q_1-W_1^{\rm ph}$ starts from zero
+and solves
+\[
+ \partial_t e+u\cdot\nabla e=-a_1\mathcal U e\cdot\nabla W_1^{\rm ph}.
+\]
+In this equation the true younger velocity can be used everywhere
+since it multiplies the gradient of the profile on the transition
+bands and multiplies zero elsewhere. The $L^2$ energy inequality
+from \eqref{gc:operator} gives $e=0$. This proves the strict
+improvements of the profile bounds at $i=1$.
+
+\paragraph{Time control of the measured matrices.}
+We claim that on the bootstrap prefix
+\begin{equation}\label{gc:observedtime}
+ |(M_i^\circ)'|\le C H_i^2 .
+\end{equation}
+First, in the flat torus distance to the origin,
+\begin{equation}\label{gc:radial}
+ |U_k(t,z)|\le C\nu_k(t)|z|.
+\end{equation}
+For $|z|\le\delta_k/4$, the plateau and oddness give this by
+differentiating the kernel against $q_k-1$, supported outside
+the ball of radius $\delta_k/2$. Indeed the integral of the
+absolute differentiated kernel at distances at least $\delta_k/4$
+is at most $C\delta_k^{-\alpha}$. For $k=1$ elsewhere, the
+first-strip equality and \eqref{gc:operator} give
+$\|U_1\|_\infty\le C\nu_1\delta_1$.
+
+For $k\ge2$ abbreviate $\delta=\delta_k$ and $d=d_k$. On
+$\delta/4\le |z|\le\delta\sqrt d/2$ estimate $U_k/(\nu_k\delta)$
+in scaled coordinates, with kernel bounded by $C|y|^{-1-\alpha}$.
+For $|y|\le h=\exp(-M_{a,k}/4)$ subtract the central value in
+the convolution. This costs $C Q_k^{C_*}h^{2-\alpha}\le1$ by
+the assumed derivative bound. For $h\le |y|\le1$ replace the
+input by $W_k$. The cost of the replacement is at most
+$C h^{-\alpha}e^{-M_{a,k}}$ by Cauchy--Schwarz and
+\eqref{gc:local}, since the translated annulus lies inside
+the comparison box.
+The contribution of $W_k$ there is bounded by a
+constant by oddness and the uniform $C^1$ bound in
+Corollary~\ref{ep:inner}. Outside the unit ball the scaled
+kernel has bounded absolute mass. Finally, for $|z|\ge
+\delta\sqrt d/2$ use the crude bound
+$C\nu_k\delta Q_k^{C_*}$ and $Q_k^{C_*}=o(\sqrt d)$.
+This proves \eqref{gc:radial} without using equality of the
+measured and prescribed matrices.
+
+In particular $|U_{\le i}(t,z)|\le C H_i|z|$ by
+\eqref{os:separation}. On $|z|\ge\delta_k/2$ for $k\le i$,
+\eqref{gc:youngspeed} gives $|U_{>i}|\le C\delta_i\le C|z|$.
+Differentiate \eqref{gc:observed}, using
+$\partial_t P_i=-\operatorname{div}(uP_i)$. The integration
+by parts is away from the origin since each summand of $P_i$
+vanishes near zero, locally uniformly in time. The bound
+$|D^2 k_{\mathbb T}(z)|\le C|z|^{-3-\alpha}$ on the periodic
+velocity kernel follows by differentiating the periodization
+off zero as in Lemma~\ref{os:high}. We obtain
+\[
+ |(M_i^\circ)'|
+ \le C\sum_{k\le i}a_k
+      \int_{|z|\ge\delta_k/2}|z|^{-3-\alpha}|u(t,z)|\,dz
+ \le C H_i\sum_{k\le i}a_k\delta_k^{-\alpha}
+ \le C H_i^2 .
+\]
+
+\paragraph{The projections on the prefix.}
+We prove $M_i=M_i^\circ$ by induction in $i$. At $i=1$ we have
+$M_1^\circ=\widehat M_1$ by the first-strip equality. At step
+$i\ge2$ use $M_{i-1}=M_{i-1}^\circ$ and the scaled formula
+$A_i=D(K_{d_i}W_i)(t,0)$. The physical kernel difference
+$\mathcal U-K_{\delta_i d_i}^{O_i}$ applied to $a_iq_i$ costs
+at most $C\nu_i d_i^{-\alpha}$ in its derivative, by
+Lemma~\ref{os:high}. For the truncated kernel the two scaled
+profiles agree in the ball of radius $1/2$. In
+$|Z_i|_\infty\le\sqrt{d_i}$ their difference costs at most
+$C e^{-M_{a,i}}$ after applying the differentiated kernel at
+zero by Cauchy--Schwarz off that ball. Outside the box the
+absolute differentiated kernel integral costs at most
+$C d_i^{-\alpha/2}$. Hence on the whole prefix
+\[
+ |M_i^\circ-\widehat M_i|
+     \le C\nu_i(e^{-M_{a,i}}+d_i^{-\alpha/2})<\rho_i .
+\]
+On the part in $I_i$ the Lipschitz constant of this difference
+is at most $C H_i^2<\Lambda_i$ by \eqref{gc:observedtime} and
+\eqref{ot:stretch}. Causality of $\Pi_i$ gives the induction
+claim, even when the prefix ends inside $I_i$.
+
+For every $j\ge2$ we now have \eqref{os:plateau} with
+$DU_{\le p}(t,0)=M_p(t)$ exactly. Since
+$0\le a_j q_j+\theta_{>j}\le 2a_j$ by \eqref{gc:small},
+Corollary~\ref{os:H3} gives (H3) for \eqref{gc:exterior} on
+the full box. The projection therefore fixes $V_0^\circ$.
+Condition \eqref{gc:supp} also makes the cutoff in
+\eqref{gc:younger} inactive, when the source is extended by
+zero from the central period cell. All these conclusions concern
+only the prefix. The strip assignments may still depend on
+the rest of the input paths.
+
+\paragraph{Improving the support bound.}
+For $j\ge2$ and $p=j-1$, each point of
+$\operatorname{supp}\theta_{>p}$ is on a true trajectory issuing
+from a point of norm at most $2R_b w_j$, by nesting of the
+initial supports. Apply Proposition~\ref{os:trajectories}
+with $F=U_{\ge j}$ evaluated on that trajectory. The left
+side of \eqref{os:budget} is at most
+\[
+  2R_b+T Q^{C_*+4}<\exp(l^{17/20})
+\]
+by \eqref{gc:youngspeed}. We conclude
+$|X_p|\le l^6$ and $|Y_p|\le l^{-37}$ throughout the prefix,
+with the choice of lifts of \eqref{os:support}. This improves
+\eqref{gc:supp} strictly. At the last index the younger support
+is empty.
+
+\paragraph{Global comparison.}
+Fix $j\ge2$ and suppress the index on its scales. Apply
+Proposition~\ref{gb:glue} on $[0,t_*]$ with the true histories
+and the assigned profiles. The exterior identities just proved
+and the definition \eqref{os:ext} show that \eqref{gb:gres}
+is exactly \eqref{gc:model} up to its stated residual. Indeed
+the younger term is
+$(\mathcal U-K)\theta_{>j}+K\theta_{>j}=U_{>j}$.
+By \eqref{gc:fix} the true initial profile is
+$q_j(0)=q_j^0=\widetilde q_j^0$. The initial comparison error
+$\|G_j(0)-q_j^0\|_{6,w_j}$ is at most $e^{-40M_a}$.
+The bound on $G_j$ and \eqref{gc:budget}
+follow from \eqref{gb:gnorm}--\eqref{gb:gres} since
+$(1+T)e^{-40M_a}\le e^{-30M_a}$. These profiles have no
+jumps. Their construction may depend on $t_*$.
+
+We check \eqref{gc:margin}. The support of
+$e=q_j-G_j$ is contained in the union of their supports.
+For every $i<j$ this union has distance at least $\delta_i/10$
+from the complement of the $i$-th plateau rectangle.
+For $G_j$ this is part of Proposition~\ref{gb:glue}, and for
+$q_j$ it follows from \eqref{gc:supp} applied to $i$, since
+$Q_i=o(\sqrt{d_i})$ at $i\ge2$ and the first rectangle uses
+the entire period. Thus the same subtracted kernel integral
+as in Lemma~\ref{os:high} gives, for $1\le m\le6$,
+\[
+ \delta^{m-1}|D^m U_{<j}|
+     \le C_m \sum_{i<j}\nu_i(\delta/\delta_i)^{m-1}
+     \le C_m H_p
+          \qquad\text{on }\operatorname{supp} e .
+\]
+Both profiles equal one on the $j$-th plateau rectangle by
+\eqref{gc:local} and \eqref{gb:gcenter}. Its interior is
+therefore disjoint from $\operatorname{supp}e$. By
+\eqref{gc:supp} the distance from this support to
+$\operatorname{supp}\theta_{>j}$ is at least $\delta/4$.
+Consequently, on the same support,
+\[
+ \delta^{m-1}|D^m U_{>j}|
+   \le C_m\bar a_j\delta^{-\alpha}\le C_m\nu_j .
+\]
+This estimate uses only the distance to the scalar support
+and the amplitude bound \eqref{gc:small}.
+
+Lemma~\ref{gc:energy} gives
+$\|q_j-G_j\|_{6,\delta}\le e^{-20M_a}$. In particular
+$|q_j|_{4,\delta}\le Q^B+C e^{-20M_a}<\frac12 Q^{C_*}$, and
+\eqref{gb:gcenter} gives
+\begin{equation}\label{gc:accurate}
+ \|\bar q_j-W_j\|_{C^4(|Z|_\infty\le2D)}\le e^{-19M_a}.
+\end{equation}
+The local $L^2$ error is then less than
+$\frac12e^{-M_a}$, because $\log d=o(M_a)$.
+
+\paragraph{Exact enlargement of the plateau.}
+Smallness of the error alone does not give the desired plateau.
+For $j\ge2$ follow a true trajectory backwards from time
+$t\le t_*$ and $|X(t)|\le2\sqrt d$, $|Y(t)|\le .55$.
+As long as $|X|\le d^{3/4}$, $|Y|\le .65$, the scaled equations
+are
+\[
+ \dot X=2\chi X+b_*Y+\mathcal V_1,\qquad
+ \dot Y=\mathcal V_2,\qquad
+ \mathcal V=V_0+\nu K_d\bar q_j+
+         \delta^{-1}O^t(K\theta_{>j})(t,\delta O Z).
+\]
+Indeed differentiating the moving frame produces the triangular
+affine drift, and the remainder uses the recovered exterior
+identity \eqref{gc:exterior}. On this box
+\[
+ |\mathcal V-\nu K_d W_j|
+     \le C_V D^{-q/2} + C\nu e^{-19 M_a}
+                   + e^{-(7/10)L^{9/10}}+C\nu d^{-q}.
+\]
+The first term is (H3). The second uses \eqref{gc:accurate}
+and the constant subtraction in \eqref{gc:operator}, since
+the entire integration region for $K_d$ lies within the
+comparison box. For the last two terms use \eqref{gc:youngspeed}
+and Lemma~\ref{os:high} for
+$(\mathcal U-K)\theta_{>j}$. The right side is $o(Q^{-m})$
+for every fixed $m$.
+
+By \eqref{ep:drift} the time integral of the supremum of
+$|\mathcal V_2|$ on this box is less than $.01$, and
+$\sup|\mathcal V|\le Q^4$ by Corollary~\ref{ep:inner}.
+Thus $|Y|\le .56$. Since $\chi=(\log g_p)'$ and
+$g_p(u)\le2g_p(v)$ when $u\le v$, backward integration of
+the first equation gives
+\[
+ |X(u)|\le4 |X(t)|+4T(C H_p+Q^4)<d^{3/4}/2 .
+\]
+These bounds preclude a backward exit, so the starting point
+at time zero lies in the prescribed initial plateau. This
+proves exact equality to one on the enlarged rectangle. At
+$i=1$ we already have the larger plateau from Theorem~\ref{st:S1}.
+
+\paragraph{Completion of the argument.}
+The assumed bounds pass to the supremal prefix by continuity.
+For support inclusions one can follow each point of the initial
+closed support. For exact equality one can use the continuous
+scaled profiles on the indicated closed rectangles. At that
+prefix all the strict improvements have just been proved,
+including a positive distance to the transported support of
+$1-q_i$ for each original plateau rectangle. Since $N$ is
+finite, the prefix extends unless its endpoint is $T'$.
+This proves \eqref{gc:recover}--\eqref{gc:supp}. For
+\eqref{gc:gap} the rectangle has scaled area one, and $W_i$
+vanishes there. The assertion follows from \eqref{gc:local}
+by Chebyshev's inequality. The matrix bounds are those of
+Lemma~\ref{gc:stretch}.
+\end{proof}
+
+\begin{corollary}[A common direction]\label{gc:direction}
+There are constants $c,c'>0$ independent of the truncation such
+that, under Theorem~\ref{gc:finite}, on each physical prefix
+\[
+ \partial_2 (U_i)_1(t,z)\ge c\nu_i(t)
+          \qquad (|z|\le c'\delta_i(t),\ 1\le i\le N).
+\]
+In particular $\partial_2 u_1(t,0)\ge c\sum_{i\le N}\nu_i(t)$.
+\end{corollary}
+\begin{proof}
+The angle from $O_i$ to $O_{i+1}$ is bounded in absolute value
+by $C L_i^{-39}$ by the slope bounds and the estimate before the
+wave interval in the proof of Lemma~\ref{gc:stretch}.
+Thus $\|O_i-\mathrm{Id}\|\le C\sum_{k\ge1}L_k^{-39}=o(1)$
+as $L_1\to\infty$. By (S4) and its first-strip version
+$(O_iA_iO_i^t)_{12}$ stays bounded below by a fixed positive
+constant. In the recovery proof the bound on
+$M_i^\circ-\widehat M_i$ was $o(\nu_i)$ uniformly, and zero
+for $i=1$. This gives the assertion at zero. On
+$|z|\le\delta_i/4$ subtract one from $q_i$ in the kernel
+integral to obtain $|D^2 U_i|\le C\nu_i/\delta_i$. Taking $c'$
+sufficiently small proves the result.
+\end{proof}
+
+\begin{corollary}[Compactness and a contradiction argument]\label{gc:compact}
+The set of scalars
+$\sum_{i=1}^N a_i q_i^0$ with arbitrary $N$ and data in
+$\mathcal X_N$ is precompact in $C^\infty$. After subtracting
+the mean, at least one point of its closure has a finite maximal
+smooth lifetime at most $T$.
+\end{corollary}
+\begin{proof}
+For any fixed $m$ the initial $C^m$ tails are uniformly summable.
+Indeed for $i\ge2$ the $i$-th summand is bounded
+by
+\[
+ C_m K'_m \exp\big(-c_a L_{i-1}+m L_{i-1}^{9/10}\big)
+\]
+in this norm, where $K'_m=\max_{j\le m}K_j$.
+Precompactness follows by
+Arzel\`a--Ascoli and diagonal extraction. Subtracting the mean
+is continuous and leaves the velocity unchanged.
+
+In applying the local theory take each datum with its mean
+subtracted. If one of the finite initial scalars fails to have a
+smooth solution through $T$, the assertion follows directly from
+Theorem~\ref{lt:local}. Otherwise take the true flows of all the
+finite data in the construction of Theorem~\ref{gc:finite}.
+These flows are odd by uniqueness and preserve area. They depend
+continuously with all spatial derivatives on the closed time
+interval by Theorem~\ref{lt:local} and the integral equations
+for the flow and its inverse. Choose a fixed point at each
+level $N$. Every prefix through $T$ is physical, so
+\[
+ |D u_N(T,0)|=|M_N(T)|\ge c_H H_N\longrightarrow\infty .
+\]
+Take a convergent subsequence of the initial scalars. If its
+limit generated a smooth solution through $T$, continuous
+dependence there would force the displayed derivatives to stay
+bounded. This gives a single datum in the closure. In this
+argument the limit need not satisfy any fixed point equation.
+\end{proof}

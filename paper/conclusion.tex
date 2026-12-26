@@ -1,0 +1,230 @@
+% Jianuo Xu. CC BY 4.0.
+\section{Conclusion of the construction}\label{co:sec}
+
+\begin{proof}[Proof of Theorem~\ref{in:main}]
+Fix $1<\alpha<2$. Choose the strip profile, the constants and
+then $L_1$ as above. By Proposition~\ref{lm:realize} and
+Theorem~\ref{lm:pass} one smooth datum, centered by its spatial
+mean, gives a solution of lifespan $T=L_1^{40}$. The strict maximum
+and vanishing jets persist at every $t<T$. Indeed the odd velocity
+fixes the origin, and the scalar is the composition of the initial
+datum with the smooth inverse flow. Apply the chain rule and
+bijectivity. Theorem~\ref{lt:local} gives uniqueness, joint
+smoothness and the integral divergence. Proposition~\ref{lt:conserve}
+gives the conservation statements. Corollary~\ref{lm:kinetic}
+and Theorem~\ref{oc:regularity} give the remaining trace and
+integrability conclusions. The quantity $Z$ is a physical derivative
+of the velocity. Its divergence precludes a smooth extension even
+without referring to any of the moving coordinates. Moreover,
+a smooth extension of the scalar alone is excluded by the
+failure of $C^{1,\alpha-1}$ at zero.
+
+The scalar and its gradient are continuous up to the terminal
+face. Since $-u\cdot\nabla\theta$ has the same continuity, integration
+of the equation gives the one-sided time derivative there. The
+Fourier law passes to the limit coefficient by coefficient.
+Remark~\ref{lt:casimir} now extends both the scalar distribution
+and the Hamiltonian identity to the terminal face.
+The comparison following \eqref{lt:difference} identifies every
+classical competitor on each shorter interval and hence, by
+continuity, on the closed common interval. Nondifferentiability
+of the terminal velocity follows from
+Corollary~\ref{co:pointwise} below, whose proof uses only the
+preceding strip and trace estimates.
+
+For prescribed $S>0$ let $\lambda=T/S$ and take
+$\theta^\lambda(t,x)=\lambda\theta(\lambda t,x)$,
+$u^\lambda(t,x)=\lambda u(\lambda t,x)$. The velocity relation is
+linear and each term of the equation is multiplied by $\lambda^2$.
+The inverse transformation would carry any extension through $S$ to
+one through $T$. All trace conclusions persist, and
+$(S-t)Z^\lambda(t)=(T-\lambda t)Z(\lambda t)$. Adding fixed constants
+to the logarithms leaves both orders unchanged.
+\end{proof}
+
+\begin{corollary}\label{co:rates}
+For the constructed trajectory and $p>0$,
+\[
+ \int_0^S Z(t)^p\,dt<\infty\quad\Longleftrightarrow\quad p<16/25,
+ \qquad
+ \liminf_{\tau\downarrow0}
+ \frac{\log(\tau Z(S-\tau))}{\sqrt{\log(1/\tau)}}=\frac{117}{5}.
+\]
+\end{corollary}
+\begin{proof}
+Use the original $T$ and the notation of
+Theorem~\ref{lm:pass}. One has
+$\log H_j=(25/9)(\log L_j)^2+O_{L_1}(1)$ exactly up to an additive
+constant independent of $j$. For $b_j<\tau\le b_{j-1}$ use
+$\tau Z(T-\tau)\ge c L_j^{39}$ and
+$\log(1/\tau)\le\log H_j-39\log L_j$. Conversely choose
+$\tau_j=A b_j\log Q_{j+1}$ with $A$ large and fixed. For large $j$
+this is smaller than $c_j$. By \eqref{lm:scale},
+$\nu_{j+1}(T-\tau_j)\le H_{j+1} Q_{j+1}^{-c A}\le H_j$.
+The remaining sum is $O(H_j)$ by \eqref{lm:windows}. Thus
+$\log(\tau_j Z)\le39\log L_j+O(\log\log L_j)$ and
+$\log(1/\tau_j)\sim(25/9)(\log L_j)^2$, proving the second assertion.
+
+On each $[b_j/2,b_j]$ in the $\tau$ variable,
+$Z(T-\tau)\ge cH_{j+1}$ by \eqref{lm:windows} and
+\eqref{lm:curl}. These intervals are eventually disjoint and
+$H_{j+1}/H_j^{25/16}$ is a fixed positive constant.
+Thus the sum of their contributions diverges for $p\ge16/25$,
+including the borderline where $b_jH_{j+1}^p\asymp L_j^{39}$.
+For $0<p<16/25$ apply subadditivity at each finite level.
+For the $(j+1)$-st term, \eqref{lm:scale} gives exponential decay
+$H_{j+1}e^{-c\tau/b_j}$ on $[0,c_j]$. By \eqref{lm:windows}
+the full integral of its $p$-th power is at most
+$C_p H_{j+1}^p(b_j+Te^{-cpL_j})$. The sum converges.
+Use Fatou's lemma at fixed true times and finally rescale.
+\end{proof}
+
+\input{envelopes}
+
+\subsection{The scale of the scalar variation}
+
+\begin{corollary}\label{co:zoom}
+For the solution of Theorem~\ref{in:main} define
+\[
+ D(t,r)=r^{-\alpha}
+ \max_{|x|\le r}\big(\theta(t,0)-\theta(t,x)\big),\qquad
+ \ell(r)=\log\log(1/r),\qquad 0<r<e^{-1}.
+\]
+At the terminal time,
+\begin{equation}\label{co:osc}
+ \liminf_{r\downarrow0}D(S,r)=0,\qquad
+ \limsup_{r\downarrow0}\frac{\log(1+D(S,r))}{\ell(r)^2}
+  =\left(\frac{25}{12}\right)^2.
+\end{equation}
+The same two identities hold with $\sup_{0\le t\le S}D(t,r)$
+in place of $D(S,r)$.
+
+Let $\tau=S-t$ and let $r=r(t)\to0$. If
+\begin{equation}\label{co:threshold}
+ \limsup_{t\uparrow S}\frac{\ell(r(t))}{\sqrt{\log(1/\tau)}}
+       <\frac{12}{25},
+\end{equation}
+then
+\[
+ \frac{\tau}{r^\alpha}
+ \big(\theta(t,ry)-\theta(t,0)\big)\longrightarrow 0
+ \quad\text{locally uniformly in }y\in\mathbb R^2 .
+\]
+The threshold is sharp. There exist $t_i\uparrow S$ and $r_i\to0$
+with the ratio in \eqref{co:threshold} converging to $12/25$ and
+$(S-t_i)D(t_i,r_i)\to\infty$.
+\end{corollary}
+
+\begin{proof}
+By scaling we can work at the original time $T$. Put
+$x_i=\log L_{i-1}$ for $i\ge2$, and $A=(25/12)^2$. Then
+$\log H_i=A x_i^2+O(1)$. Denote by $c_0$ the inner ball
+constant of Theorem~\ref{lm:pass}. For all sufficiently large $i$
+and all $N\ge i$,
+\[
+ e^{-C e^{x_i}}\le\delta_{i,N}^*
+       \le e^{-c e^{x_i}},\qquad
+ a_i=H_i(\delta_{i,N}^*)^\alpha,\qquad
+ \delta_i(t)\ge\tfrac12\delta_{i,N}^* .
+\]
+The $i$-th strip is constant on $B(0,r)$ if
+$r<c_0\delta_{i,N}^*/2$. Otherwise its contribution to $D$ is
+at most $(2/c_0)^\alpha H_i$. Write $s=\log(1/r)$.
+For $e^{x_i}\le 2s/c$ the sum of these bounds is at most
+$C\exp(A(\log s)^2+C\log s)$ by the geometric growth of $x_i$.
+For $e^{x_i}>2s/c$ bound the contribution by
+$H_i\exp(-c\alpha e^{x_i}/2)$. The latter bounds have finite sum.
+Finitely many initial strips are constant on a common neighborhood
+of zero. Passing to the limit uniformly gives the desired upper
+bound for all $t$. For the lower limit take
+$r=\exp(-2C L_{i-1})$. All strips through $i$ are then constant
+on the ball for large $i$, and the sum starting at $i+1$ is bounded
+by a tail of the convergent series just used, since
+$L_i/L_{i-1}\to\infty$.
+
+For the opposite bound in the upper limit take $r_i=C_1\delta_i^*$
+using the diagonal limits from the proof of Theorem~\ref{lm:pass}.
+For fixed $i$ and large $N$, $\delta_{i,N}^*$ is within a factor
+two of $\delta_i^*$. At $t=T$ and also at $t_i=T-b_i$ the current
+$i$-th width is comparable to $\delta_{i,N}^*$, by
+\eqref{lm:windows} and $b_i\le b_{i-1}$. Thus for $C_1$ sufficiently
+large the ball contains a point of deficit at least $a_i/2$ in
+this strip. All other strips have nonnegative deficits.
+Passing first to the limit in $N$ gives $D(T,r_i),D(t_i,r_i)
+\ge c H_i$. Now $\ell(r_i)=x_i+O(1)$, $b_iH_i=L_i^{39}$ and
+$\log(1/b_i)\sim A x_i^2$. This proves \eqref{co:osc}
+and the sequence assertion. Finally, on $|y|\le R$, $R\ge1$
+fixed, the absolute value of the rescaled difference is bounded
+by $R^\alpha\tau D(t,Rr)$. The uniform upper estimate and
+$\ell(Rr)=\ell(r)+o(1)$ show that this tends to zero under
+\eqref{co:threshold}.
+\end{proof}
+
+In particular every power scale $r=\tau^{1/(1+a)}$, $a>-1$,
+satisfies \eqref{co:threshold}. The ansatz in \cite[(1.6)]{BGM},
+with $a$ their similarity parameter, would read in local coordinates
+\[
+ \theta(t,ry)=c(t)+\frac{r^\alpha}{\tau}\Theta(y),
+\]
+where we have even allowed a spatially constant offset. The limit
+forces $\Theta(y)=\Theta(0)$ for all $y$, which is incompatible
+with the strict spatial maximum. This argument uses only the local
+rescaling and the estimates for the periodic solution.
+
+\input{peakvelocity}
+\input{zoomprofile}
+
+\subsection{Authorship, sources and verification}\label{co:credit}
+
+\paragraph{Sources.}
+The formal development uses Lean~4.37.1 and Mathlib at
+\href{https://github.com/leanprover-community/mathlib4/tree/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf}
+{revision \texttt{58f6e1abecd1}}.
+It adapts parts of the periodic development in \cite{Xu}, including
+the smooth solution framework, the flow and the stretching estimates.
+We use the fixed first-version source revision listed in \cite{Xu}.
+The expanded manuscript \cite{XuNew} is cited for comparison.
+The project records the sources of these adaptations. The proof of Brouwer's
+theorem uses five modules adapted from \cite{Harfe}, with the
+original license retained. The references to \cite{Silvestre} and
+\cite{Xu} follow the bylines of the cited preprints. Both preprints
+describe their use of AI.
+
+\paragraph{Contributions.}
+Jianuo Xu specified the problem, the research directions and the
+mathematical and formal references. OpenAI Codex (GPT-6), including
+parallel agents, developed the proofs, drafted this text,
+wrote the new Lean code, adapted portions of the earlier development
+and carried out the computational checks. Separate agent reviews
+targeted the selection, localization, geometry and finite-level
+argument. No independent human verification of the new proof
+is recorded.
+
+\paragraph{Scope of the formal proof.}
+In the namespace \texttt{GsqgSingular}, \texttt{main} proves existence
+for every exponent in the open interval. The statement
+\texttt{witnesses} gives the initial datum and a unique maximal pair
+at any prescribed positive lifespan, with conservation laws, a
+uniform velocity bound and the divergence criterion.
+In \texttt{quantitative\_breakdown}, one solution satisfies the
+full conclusion of Theorem~\ref{in:main}, including uniqueness
+up to the last face and conservation there. The assertion includes
+the four envelope bounds of Corollary~\ref{co:envelopes}
+and the orders of the one-point velocity increments.
+Its proof includes the finite strip construction, the recovery
+of exact solutions and the passage to the limit.
+These declarations were checked locally in Lean.
+The weighted moment test in Corollary~\ref{co:envelopes},
+Corollary~\ref{co:moments} and the classification of rescaled
+profiles in Theorem~\ref{zp:class} are additional arguments in
+the text. The formalization uses periodic lifts and, in
+some estimates, different intermediate constants from those
+in the text. The companion statement index details the correspondence.
+The kernel checks the formal statements and proofs. The alignment of
+the definitions with this paper and the additional arguments in the
+text require separate assessment.
+
+Original material is licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+Third-party sources retain their own licenses.
+

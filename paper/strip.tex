@@ -1,0 +1,580 @@
+% Jianuo Xu, CC BY 4.0. Strip framework adapted from Xu, Sec. 5,
+% 5315524442723829cee65b04dccfa85617ac1f0a.
+\section{Local strip estimates and the first periodic strip}\label{st:sec}
+
+We give the estimates used by the moving frames in the finite
+construction. The geometry follows Silvestre \cite{Silvestre} and
+Xu \cite[Sections~5--6]{Xu}. For each moving strip we need a
+localized profile with a small residual and matching spatial
+traces at the change of clock. The first strip is periodic in both
+directions. Its graph equation will be solved exactly.
+
+\subsection{Parameters and data}\label{st:data}
+Fix $1<\alpha<2$ and $q=\alpha-1$. Take the profile from
+Section~\ref{fs:sec} with $\varepsilon\le 1/10$. Choose the
+profile bump and cutoff of Gevrey class two as in
+Section~\ref{gb:sec}. Use $G$, $G_d$ and
+$K_d=J\nabla G_d*$ from Section~\ref{nl:sec}. Here $d$ always denotes
+the cutoff scale, distinct from the constant $d_\alpha$ in
+\eqref{fs:kernels}. Let
+\[
+ L=l^{5/4},\qquad H=QH_p,\qquad 1\le H_p\le H\le Q^3,
+ \qquad 0<T\le L^{40}.
+\]
+Use \eqref{ev:scales} and set
+\begin{equation}\label{st:scales}
+\begin{gathered}
+ D=e^{(\alpha/100)\sqrt l},\qquad R_b=DQ^{1000},\qquad
+ M_a=Q^{C_M},\\
+ d=D^{1-q/20},\qquad
+ \varepsilon_*=e^{-L^{1/15}},\qquad \rho_0=\lambda_f/16 .
+\end{gathered}
+\end{equation}
+All estimates are for $l$ sufficiently large. Fix
+$0<c_H\le1\le C_H$, $0<\tau\le1$, $0<\gamma\le1/16$,
+$C_V\ge1$, $0<c_1\le1$, $0<c_0\le c_1/16$, $C_M,C_p\ge1$.
+Take $\tau l^{40}/H_p\le T$. Constants in bounds below may depend
+on these fixed numbers and on $\alpha$, the profile and the fixed
+cutoffs, never on the input paths. Constants with derivative indices
+may depend on the indices. For every fixed $a,b>0$,
+\[
+ L^a=o(Q^b),\qquad Q^a\varepsilon_*^b=o(1),\qquad
+ Q^a(D^{-b}+d^{-b}+e^{-l^{1/10}})=o(\varepsilon_*^b),
+ \qquad Q^ae^{al}=o(e^{bL}).
+\]
+The datum consists of the following four paths.
+\begin{itemize}
+\item[(H1)] $M(t)$ is continuous and trace free on $[0,T]$,
+$|M|\le C_H H_p$ in the entrywise maximum norm. For $F'=MF$,
+$F(0)=\mathrm{Id}$, put
+\[
+ g=|Fe_1|,\quad R=g(T),\quad e=Fe_1/g,\quad
+ \chi=e\cdot Me,\quad b_*=e\cdot MJe+Je\cdot Me .
+\]
+Require $e^{c_Hl}\le R\le e^{C_Hl}$ and
+$g(u)\le l g(t)$ for $0\le u\le t\le T$.
+\item[(H2)] On $[T-\tau l^{40}/H_p,T]$ require
+$c_HH_p l^{-39}\le\chi\le C_HH_p l^{-39}$,
+$c_HH_p\le b_*\le C_HH_p$. On that interval $b_0$ is Lipschitz,
+$|b_*-b_0|\le2e^{-l^{1/10}}$ and
+$|b_0'|\le C_HH_p^2 l^{-78}$ almost everywhere.
+\item[(H3)] On $\mathsf B=[-2R_b,2R_b]^2$ the odd divergence-free
+field $V_0$ is continuous in time into $C^\infty(\mathsf B)$ and
+\[
+ |\partial^\beta V_0|\le C_V^{n+1}(n!)^2d^{-n}D^{-q/2},
+ \qquad n=|\beta| .
+\]
+\item[(H4)] $\vartheta\in C([0,T];L^1(\mathbb R^2))$ is real
+and even, with
+\[
+ \operatorname{supp}\vartheta(t)\subset
+   \{|X|\le Q^{C_p},\ |Y|\le l^{-30}\},\qquad
+ \|\vartheta(t)\|_1\le Q^{C_p} e^{-c_1L}.
+\]
+Support here is up to null sets at each time. Use $V_1=K_d\vartheta$
+only on the separated bands $1/2\le|Y|\le3/2$.
+\end{itemize}
+
+Since $g'=\chi g$ and $l^{-1}\le g\le lR$, Lemma~\ref{ev:clock}
+applies with $A_1=2010/\alpha$. Write
+\[
+ \lambda=\lambda_f R^2/g^2,\quad \nu=H(g/R)^\alpha,\quad
+ s(t)=-\int_t^T\nu(u)\,du,\quad
+ \mathcal A=\partial_t+(2\chi X+b_*Y)\partial_X .
+\]
+Let $t_0$ be the time given there, so $\lambda(t_0)=Q^{A_1}$,
+and use $I,J$ as in \eqref{ev:scales}. The topology on the datum
+is the product of uniform convergence of $M,b_0$ and uniform-in-time
+convergence in the indicated spaces for $V_0,\vartheta$.
+
+Here $M(t)$ is a matrix, distinct from the integer order $M$ in
+the graph estimates. The scalar $A_1$ in the choice of clock
+is also distinct from the periodic velocity gradient $A_1(t)$
+below.
+
+\begin{theorem}[One moving strip]\label{st:S}
+For sufficiently large $l$ and each $w>0$ the data in (H1)--(H4)
+admit an assignment $(M,b_0,V_0,\vartheta)\mapsto (W,q^0,A)$
+with the following properties.
+\begin{itemize}
+\item[(S1)] $W$ is even in space, $0\le W\le1$, equal to one
+for $|Y|\le.85$ and zero for $|Y|\ge1.15$. Its spatial derivatives
+through order eight are jointly continuous on
+$[0,T]\times\mathbb R^2$ and bounded by a constant independent
+of $C_M$. Its time derivative through spatial order six is continuous
+on each of $[0,t_0]$ and $[t_0,T]$, with separate one-sided values
+at $t_0$. On each interval,
+\begin{equation}\label{st:residual}
+ \|\mathcal AW+(\nu K_dW+V_0+V_1)\cdot\nabla W\|_
+              {C_b^8(\{|X|\le R_b\})}\le e^{-250M_a}.
+\end{equation}
+The products with the exterior fields are evaluated on the
+separated bands and extended by zero.
+\item[(S2)] The vertical drift satisfies
+\[
+ \int_0^T\sup_{X\in\mathbb R,\,|Y|\le.65}
+             |\nu(K_dW)_2|\,dt\le L^{-37}\le\gamma/8 .
+\]
+\item[(S3)] $q^0\in C_c^\infty(\mathbb R^2)$ is even, between $0$
+and $1$, supported in $|z_1|\le R_bw$, $|z_2|\le 5w/4$, and equal
+to $1$ when $|z_1|\le R_bw/2$, $|z_2|\le3w/4$. It satisfies
+\[
+ |q^0(z)-W(0,z/w)|\le e^{-2M_a}\quad (|z_1|\le R_bw/2).
+\]
+For every integer $m\ge0$ there is $l(m)$ such that $w^i\|D^iq^0\|_\infty\le C_i$
+for $i\le m$ and $l\ge l(m)$. At fixed scales all orders are bounded by
+$w^i\|D^iq^0\|_\infty\le C_{i,L}$. Here $C_i$ may be taken independent
+of all exterior constants, and $C_{i,L}$ depends only on $i,L,C_M$
+and the fixed cutoffs.
+\item[(S4)] $A(t)=D(K_dW)(t,0)$ is continuous and trace free. With
+$\beta_0$ from \eqref{fs:shear}, for every $n$ and $s(t)\le s_e$,
+\[
+ \left|A(t)-\begin{pmatrix}0&\beta_0\\0&0\end{pmatrix}\right|
+      \le C_n Q^{-n}.
+\]
+For $s=s(t)\in J$,
+\begin{equation}\label{st:matrix}
+\begin{gathered}
+ c_A\le A_{12}\le C_A,\qquad |A_{11}|\le C_A r(s)+L^{-400},\\
+ c_A r(s)-L^{-400}\le A_{21}\le C_A r(s)+L^{-400},\qquad
+ |\partial_s A|\le C_A L^{-78}.
+\end{gathered}
+\end{equation}
+The positive constants $c_A,C_A$ depend only on $\alpha$ and
+the profile with the fixed cutoff, before the exterior constants
+are chosen.
+\item[(S5)] At fixed scales the assignment to $(q^0,A)$ is continuous
+in $C^\infty(\mathbb R^2)\times C([0,T];\mathbb R^{2\times 2})$.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+The construction and the estimates are proved below. Specifically,
+Lemma~\ref{ep:field} prepares the two potentials, and
+Corollary~\ref{ep:slow} gives a slow profile $W_b$ with $W_b(0)=b$.
+The slow equation \eqref{ep:sloweq} uses all horizontal harmonics
+on the lattice in \eqref{ep:lattice}. Theorem~\ref{pk:late}
+localizes the perturbation of this profile and supplies the
+trace for Theorem~\ref{ep:tail}. Corollary~\ref{ep:inner} then
+gives (S1), (S2), (S4) and the matrix continuity in (S5).
+In particular the equality at the joining time is an equality of
+spatial traces. The estimates on each side suffice for
+\eqref{st:residual}. Lemma~\ref{ep:glue} gives (S3) and the
+continuity of $q^0$ in (S5), since the function $G^0$ there is
+$W(0)$ for $|X|\le R_b/2$. The support statement
+\eqref{ep:compact} and the stronger initial estimate
+\eqref{ep:match} will also be used in the global comparison.
+\end{proof}
+
+\subsection{Two kernel calculations}
+
+The function $J\nabla G_d$ need not be integrable even on a fixed
+ball. We use two estimates uniform in $d\ge8$. For $f\in H^1(\mathbb R^2)$,
+\begin{equation}\label{st:pv}
+ \|K_df\|_2\le C\|f\|_2^{1-q}\|\nabla f\|_2^q,\qquad
+ \left|\int f\,a\cdot K_df\right|
+ \le C(\|a\|_\infty+\|\nabla a\|_\infty)\|f\|_2^2
+\end{equation}
+in the second of which $a$ is bounded Lipschitz and $f$ is real.
+Indeed, $k_d=J\nabla G_d$ off zero is odd and
+$|k_d(z)|\le C|z|^{-2-q}$. The integral over $|z|\le h$ uses
+$f(\cdot-z)-f$ and has $L^2$ norm bounded by
+$Ch^{1-q}\|\nabla f\|_2$. The outer integral is bounded by
+$Ch^{-q}\|f\|_2$. Optimize in $h$ with zero cases by limits.
+This also proves convergence of the symmetric truncations to $K_df$
+by the integration by parts in Lemma~\ref{nl:level} and density.
+For the second bound, on a symmetric truncation twice the integral
+is the double integral with integrand
+\[
+ f(x)f(y)\big(a(x)-a(y)\big)\cdot k_d(x-y).
+\]
+Use the integrable majorant for the coefficient
+$C\min(|x-y|,1)|x-y|^{-2-q}$ times the two indicated norms of
+$a$. The same splitting at $h=1$ gives
+$\|K_df\|_{C_b^i}\le C_i\|f\|_{C_b^{i+1}}$. These bounds distinguish
+the two inequalities $q<1$ at zero and $q>0$ at infinity.
+The $C_b^i$ estimate can also be used locally by taking the input
+norm on the closed $d$-neighborhood in the maximum norm.
+
+We give the second calculation also for observations translated
+along the strip. It will determine the coefficient of the velocity
+gradient in the comparison of trajectories.
+
+\begin{lemma}[Gradient on the central line]\label{st:centerlemma}
+Suppose $0\le W\le1$ on the plane is measurable, one on $|Y|\le.85$
+and zero on $|Y|\ge1.15$. For $d\ge8$,
+\begin{equation}\label{st:center}
+ D(K_dW)(X,0)=D(K_db)(0)+\int_{\mathbb R^2}
+    Dk_d(r',-Y')\big(W(X-r',Y')-b(Y')\big)\,dr'dY' .
+\end{equation}
+Only the upper right entry of $D(K_db)(0)$ can be nonzero,
+and this entry is $\beta_0+O(d^{-1-\alpha})$. Also,
+\[
+ \sup_{|Y|\le.65}|(K_d W)_2(X,Y)|
+       \le C\sup_{|X'-X|\le d,\,Y'}|W(X',Y')-b(Y')| .
+\]
+Assume further that $W$ is given for $|X'-X|\le d$ by
+\eqref{nl:profile} with displacement $Z$ satisfying the hypotheses
+of Lemma~\ref{nl:level} at a fixed time. Write $\|\cdot\|_{\rm loc}$
+for the supremum over $(\lambda X',y)$ in this region, $y\in E$. Then
+\begin{equation}\label{st:centralexp}
+\begin{aligned}
+ D(K_dW)(X,0)-D(K_db)(0)
+    &=\int_{\mathbb R}\!\int_E p(y)Dk_d(r',-y)
+                    Z(\lambda(X-r'),y)\,dy\,dr'\\
+    &\quad+O(\|Z\|_{\rm loc}^2).
+\end{aligned}
+\end{equation}
+In particular for $Z=rZ_1+Z_{\rm err}$ the lower left entry is
+\begin{equation}\label{st:centralmode}
+\begin{aligned}
+ \partial_X(K_dW)_2(X,0)
+    &=\beta_1(\lambda,d)r\cos(\lambda X)
+                   +O(\|Z_{\rm err}\|_{\rm loc}+\|Z\|_{\rm loc}^2),\\
+ \beta_1(\lambda,d)&=2\lambda^2\int_E
+                p(y)G_{\lambda,d}(y)\operatorname{Re}e_+(y)\,dy,\\
+ G_{\lambda,d}(y)&=\int_{\mathbb R}e^{-i\lambda r'}G_d(r',y)\,dr'.
+\end{aligned}
+\end{equation}
+These identities apply with $d=\infty$ as well, with omitted
+kernel errors zero. For $\lambda$ in a fixed compact subinterval
+of $(0,\infty)$ containing $\lambda_f$,
+\[
+ \beta_1(\lambda,d)=2\lambda_f^2(G_{\lambda_f}*(p e_+))(0)
+                    +O(d^{-q}+|\lambda-\lambda_f|).
+\]
+The leading term is real and bounded above and below by fixed
+positive constants.
+\end{lemma}
+
+\begin{proof}
+The base velocity is $(U_d(Y),0)$ with
+$U_d(Y)=\int_{\mathbb R}\int_E G_d(r',Y-y)p(y)\,dy\,dr'$.
+On $E$ the vertical cutoff is identically one. The error in
+$U_d'(0)$ relative to \eqref{fs:shear} is bounded by the integral
+of $C|r'|^{-2-\alpha}$ over $|r'|\ge d/2$. For the difference
+$W-b$ subtract the velocities on the central plateau. Its support
+is separated by at least $.20$ from $|Y|\le.65$, and the kernel
+and its derivatives are uniformly integrable on this separated
+set. This proves \eqref{st:center} and the vertical velocity
+estimate, with all integrals interpreted as ordinary integrals.
+
+For \eqref{st:centralexp} the difference of the two indicators
+in \eqref{nl:profile} integrates $Dk_d(r',-Y')$ from $y$ to
+$y+Z(\lambda(X-r'),y)$. The horizontal integral of the supremum
+of $|D^2k_d|$ over all these vertical segments is bounded by
+a fixed constant. The first-order expansion follows. In the
+lower left entry integrate $\partial_{r'}^2 G_d$ by parts twice.
+The resulting factor $-\lambda^2$ cancels the minus sign of
+$Z_1$ in Section~\ref{nl:sec}. The imaginary part of $e_+$ is
+even and $p$ is odd, so the sine coefficient vanishes. This
+gives \eqref{st:centralmode}, also for the uncut kernel by decay.
+For the last assertion the omitted tail in $G_{\lambda,d}$
+is bounded by $Cd^{-q}$ on $E$ by absolute integration.
+The heat formula \eqref{fs:kernels} gives a bounded
+$\lambda$ derivative of $G_\lambda$ on this frequency and
+distance range. Apply \eqref{fs:sign}.
+\end{proof}
+
+\subsection{The first strip on the torus}
+Here $\lambda_f$ is the full-line root of \eqref{fs:lambda} and
+$\rho_0=\lambda_f/16$. The order of the graph estimate in the
+physical construction will be $M=5$.
+We retain the full period correction in the graph equation to
+admit all the fractional harmonics of the exterior data. Put
+\begin{equation}\label{st:firstscales}
+\begin{gathered}
+ L=L_1,\qquad T=L^{40},\qquad s=t-T,\qquad
+ d_0=\lceil4+2/(2-\alpha)\rceil,\qquad
+ B_0=10(40d_0(5+1)+100),\\
+ N_1=\lceil L^{(3B_0+500)/q}\rceil,\qquad
+ \delta_1=\lambda_f/N_1,\qquad a_1=\delta_1^\alpha,\qquad
+ \mathsf L=2\pi/\delta_1 .
+\end{gathered}
+\end{equation}
+In particular $N_1\le L^{1+(3B_0+500)/q}$ and $r(s)\asymp r_0$.
+
+For the next lemma only, one may more generally take
+\eqref{nl:period} at \emph{any} fixed integer $M\ge2$, with
+$B_0=10(40d_0(M+1)+100)$. Use its values of $N_1,\delta_1$
+and $\mathsf L$, including in the support condition below.
+Take $D_\pm=\{Y\in\mathbb C: |Y\mp1|\le1/4\}$ and let
+$\mathcal D_{\rm ext}$ be their union with the real intervals
+$1/2\le |Y|\le3/2$. Take a smooth even cutoff $\zeta(Y)$ supported
+inside these real bands and equal to one on $.7\le|Y|\le1.3$.
+Allow any real even $\vartheta\in C([0,T];L^1(\mathbb T^2))$ bounded by
+$e^{-c_1L}$ in absolute value and supported in $|z_2|\le2\gamma\delta_1$
+in the central period cell, up to null sets at each time.
+
+\begin{lemma}[Periodic potential estimates]\label{st:periodic}
+Let $G_{\mathbb T^2}$ be the zero-average Green function for
+$\Lambda^{\alpha-2}$ with area convolution. Set
+$G^{\rm per}(z)=\delta_1^\alpha G_{\mathbb T^2}(\delta_1z)$,
+$d=\mathsf L/8$. For $|r|\le\mathsf L/2$, $|v|\le4$ and $\mathsf L$
+sufficiently large,
+\begin{equation}\label{st:perdiff}
+ |\partial_r^i\partial_v^j(G^{\rm per}-G_d)(r,v)|
+       \le C_i C^j j!\,\mathsf L^{-\alpha-i-j}.
+\end{equation}
+At the origin the difference is given its smooth extension.
+The kernel bound applies to every sufficiently large period.
+For the exterior estimate take any fixed $M\ge2$ and
+the corresponding period of \eqref{nl:period}. Use period-$\mathsf L$
+convolution to form
+\[
+ \Psi_1=\delta_1^{-\alpha}G^{\rm per}*
+                 [\vartheta(t,\delta_1\,\cdot)] .
+\]
+Write its horizontal Fourier coefficients with basis
+$e^{i\lambda_f kX}$, $k\in N_1^{-1}\mathbb Z$. They extend
+holomorphically to a neighborhood of $\mathcal D_{\rm ext}$ in the vertical
+variable. For every fixed $m$ and sufficiently large $L$,
+\begin{equation}\label{st:perfield}
+ \sum_{k\in N_1^{-1}\mathbb Z}(1+|k|)^m e^{\rho_0|k|}
+ \sup_{\substack{t\in[0,T]\\Y\in\mathcal D_{\rm ext}}}\big(|\widehat\Psi_1(t,k,Y)|
+             +|\partial_Y\widehat\Psi_1(t,k,Y)|\big)
+ \le e^{-c_1L/2}.
+\end{equation}
+The transform depends continuously on $\vartheta$ in these norms
+at fixed scales.
+\end{lemma}
+\begin{proof}
+For clarity, on a torus of unit period the kernel is given by
+\[
+ \frac1{\Gamma(1-\alpha/2)}
+ \int_0^\infty t^{-\alpha/2}\bigl(H_t(z)-1\bigr)\,dt ,
+ \qquad
+ H_t(z)=\sum_{n\in\mathbb Z^2}(4\pi t)^{-1}
+                     e^{-|z+n|^2/(4t)} .
+\]
+Indeed the small-time integral converges in $L^1$ and the large-time
+part converges smoothly by the Fourier expansion of $H_t$ with
+frequencies $2\pi n$ and coefficients $e^{-4\pi^2t|n|^2}$.
+Taking Fourier coefficients gives the claimed multiplier. The
+term $n=0$ integrated for all times is $G$. Near zero the
+difference from $G$ is analytic, since the noncentral images at
+$t\le1$ converge normally with exponential decay in $1/t$ on a fixed
+complex ball, and the large-time heat difference and the removed
+Gaussian tail converge normally there. Off the lattice, the same
+argument gives analyticity without subtracting $G$. Complex squares
+in these continuations are sums of squares without conjugation.
+
+Scaling to period $\mathsf L$ multiplies by $\mathsf L^{-\alpha}$
+and replaces the argument by $z/\mathsf L$. In the central cell
+the difference from $G$ has a uniformly bounded holomorphic
+extension in the scaled variables to a fixed neighborhood, by
+the preceding compactness argument. For the cutoff difference
+the vertical cutoff is identically one on the required real
+interval, and the remaining horizontal cutoff changes only away
+from the singularity. Consequently the unit-scale difference from
+the cutoff kernel has a common vertical complex neighborhood,
+with bounded horizontal derivatives of each fixed order there.
+Cauchy's formula now gives \eqref{st:perdiff}.
+
+For $|Y'|\le2\gamma$, $Y$ near $\mathcal D_{\rm ext}$ and
+$|\operatorname{Im}X|\le1/8$, the real part of
+$(X-X')^2+(Y-Y')^2$ is bounded below by a fixed positive number
+for real $X'$. Choosing a central real horizontal difference in
+a period, the bound on the difference from $G$ above shows that
+$G^{\rm per}(X-X',Y-Y')$ is holomorphic there with bound $C$.
+At the seam the extensions agree by periodicity. The source in the
+scaled cell has $L^1$ norm at most $4\gamma\mathsf L e^{-c_1L}$.
+Shifting the horizontal contour by
+$-i\operatorname{sgn}(k)/8$ and using Cauchy's estimate in $Y$
+bounds each summand before its weight by
+$C\delta_1^{-\alpha}\mathsf L e^{-c_1L}e^{-\lambda_f|k|/8}$.
+The zero mode obeys the same estimate without a shift.
+After weighting, summation costs $O_m(N_1)$ by comparison
+with the integral of $(1+u)^m e^{-cu}$ on $u\ge0$, since
+$\lambda_f$ stays bounded below by a positive constant.
+The net prefactor is
+$O_m(\delta_1^{-\alpha}\mathsf L N_1)=O_m(N_1^{2+\alpha})$.
+For every fixed $M$ the exponent $(3B_0+500)/q$ in the definition
+of $N_1$ is fixed independently of $L$. Thus this prefactor is
+at most $e^{c_1 L/2}$ for sufficiently large $L$, with a threshold
+allowed to depend on $M,m,\alpha,c_1$. This proves
+\eqref{st:perfield} for each of the asserted periods.
+For a difference replace the source bound
+by $\delta_1^{-2}\sup_t\|\vartheta(t)-\vartheta'(t)\|_1$.
+This gives the continuity assertion, including time continuity.
+\end{proof}
+
+\begin{theorem}[First strip]\label{st:S1}
+For the scales in \eqref{st:firstscales} and the preceding
+exterior data at $M=5$, every sufficiently large $L$ admits
+an assignment $\vartheta\mapsto W_1$ as follows.
+It is $C^1$ in space and time and smooth in space, even, between
+zero and one, equal to one on $|z_2|\le.85\delta_1$ and zero for
+$1.15\delta_1\le |z_2|\le\pi$. With
+$\mathcal U=J\nabla\Lambda^{\alpha-2}$,
+\[
+ \partial_t W_1+(a_1\mathcal U W_1+\mathcal U\vartheta)
+                      \cdot\nabla W_1=0 .
+\]
+Here the product with $\mathcal U\vartheta$ is evaluated on the
+transition bands and extended by zero. Moreover
+\[
+ \int_0^T\sup_{|z_2|\le.65\delta_1}|(a_1\mathcal UW_1)_2|\,dt
+ \le\gamma\delta_1/8,\qquad
+ \delta_1^i\|D^iW_1\|_\infty\le C\quad(0\le i\le 5).
+\]
+For every $i$, $\|D^i W_1(0)\|_\infty\le C_{i,L}$ independently of
+the input. The matrix $A_1=a_1D(\mathcal U W_1)(t,0)$ is trace
+free and satisfies \eqref{st:matrix} throughout $[-T,0]$ with
+the additive errors removed. The assignment to $(W_1(0),A_1)$
+is continuous in $C^\infty(\mathbb T^2)\times C([0,T];\mathbb R^{2\times2})$.
+\end{theorem}
+
+\begin{proof}
+Write $z=\delta_1(X,Y)$, $W(t,X,Y)=W_1(t,z)$.
+The equation in these coordinates is transport by
+$K^{\rm per}W+J\nabla\Psi_1$, where
+$K^{\rm per}=J\nabla G^{\rm per}*$. Indeed changing variables in
+the area convolution gives
+\[
+ a_1\mathcal U W_1(\delta_1\,\cdot)=\delta_1 K^{\rm per}W,
+ \qquad
+ \mathcal U\vartheta(\delta_1\,\cdot)=\delta_1 J\nabla\Psi_1
+\]
+on the transition bands. Apply Theorem~\ref{nl:first} with total
+order $5$ and the estimates of Lemma~\ref{st:periodic}. Here
+$\lambda_f\mathsf L=2\pi N_1$, so the graph is periodic in $X$
+with period $\mathsf L$. In the correction to $Z^\circ$ the omitted potential
+$E^\circ$ enters with a plus sign by \eqref{nl:truncated}. Projection
+onto nonzero frequencies is applied after evaluation of the full
+potentials on the graphs. It has no effect on their horizontal
+derivative. Every nonzero frequency participates, so
+\eqref{nl:pergraph} and the periodic form of Lemma~\ref{nl:level}
+with $\chi=b_*=0$ and $\nu=1$ give the stated scalar equation
+without a residual. We obtain a $C^1$ profile bounded in $C_b^5$
+in scaled space. Its graph satisfies
+\[
+ \|Z(t-T,\lambda_f X,y)-r(t-T)Z_1(\lambda_f X,y)\|_{C_b^2(X,y)}
+      \le C L^{-75} r_0 .
+\]
+In particular the range, symmetry, plateau, support and all five
+derivative bounds hold, since the graph displacement has size
+at most $1/32$ and the transition intervals have half-width
+$\varepsilon\le1/10$.
+
+At $s=-T$ the polynomial $Z^\circ$ is bounded in every fixed
+$C^m$ by $C_m r_0$ by \eqref{nl:carriertrace}. For the selected
+correction, written here as $z_{\rm c}$, Theorem~\ref{ev:linear}
+gives for all integers $a,m\ge0$,
+\[
+ \sum_k (1+|k|)^a\|\widehat z_{\rm c}(-T,k)\|_{C^m(E)}
+       \le C_{a,m}r_0L^5\|z_{\rm c}\|_{\mathcal Z}
+       \le C_{a,m}r_0L^{5-B_0}.
+\]
+The initial support lies in $|k|\le7/2$, and the energy weight
+is at least $L^{-5}$. No factor depending on the lattice spacing
+is needed. The same bounds on differences give continuity at
+every order by Lemma~\ref{ev:cont} and the contraction of
+Theorem~\ref{nl:first}. Lemma~\ref{nl:level} and
+\eqref{nl:profilediff} transfer these bounds and continuity
+to the initial profile. Each physical derivative costs $\delta_1^{-1}$.
+
+We justify persistence of spatial smoothness, since the exterior
+datum was only assumed to be continuous in $L^1$. In the scaled
+cell take $\mathcal E=J\nabla(\zeta\Psi_1)$ with the fixed
+cutoff above, extending $\zeta\Psi_1$ by zero off the bands and
+then periodically. This divergence-free field is smooth in space
+with time-continuous derivatives of every order by the separated
+kernel estimates in Lemma~\ref{st:periodic}. It agrees with the
+prescribed exterior velocity on $\operatorname{supp}\nabla W$.
+For this paragraph all constants may depend on the fixed period
+and interval. Let $P_n$ be the orthogonal Fourier cutoff to
+frequencies of length $\le n$, $n\ge1$, and solve
+\[
+ \partial_t w_n+P_n\big((K^{\rm per}w_n+\mathcal E)\cdot\nabla w_n\big)=0,
+ \qquad w_n(0)=P_n W(0).
+\]
+These finite systems exist throughout $[0,T]$ by conservation of
+their $L^2$ norms. Put $v_n=P_n W$. Its error in the projected
+equation is
+\[
+ -P_n\big((K^{\rm per}W+\mathcal E)\cdot\nabla(W-v_n)
+                   +K^{\rm per}(W-v_n)\cdot\nabla v_n\big).
+\]
+This is $O(n^{-4})$ in $L^2$, because
+$\|(1-P_n)W\|_{H^1}\le C n^{-4}\|W\|_{H^5}$,
+$K^{\rm per}:H^1\to L^2$ is bounded and the known first derivatives
+and velocities are uniformly bounded. For $e_n=w_n-v_n$ the
+transport term with velocity $K^{\rm per}w_n+\mathcal E$ is skew
+in the energy integral, since $P_n e_n=e_n$. The remaining term
+has the form $\int e_n\nabla v_n\cdot K^{\rm per}e_n$ and uses
+the second inequality of \eqref{st:pv} with $a=\nabla v_n$.
+Its periodic version follows by adding the smooth kernel away
+from the central singularity, using \eqref{st:perdiff} locally.
+The $C^2$ bound on $P_nW$ follows from its $H^4$ bound. Gronwall gives
+$\|w_n-P_nW\|_2\le C n^{-4}$, hence $\|w_n\|_{H^4}\le C$ by
+the Fourier support.
+
+For any integer $m\ge5$, differentiation and the same top-order
+commutator estimate give
+\[
+ \frac{d}{dt}\|w_n\|_{H^m}^2
+ \le C_m(1+\|w_n\|_{H^4})\|w_n\|_{H^m}^2
+\]
+using the equivalent sum of squared derivative norms.
+Indeed when $1\le i\le m-1$ derivatives hit $K^{\rm per}w_n$
+in an order-$m$ product, the Fourier factors for the two inputs
+at $a,b$ obey
+\[
+ |a|^{i+q}|b|^{m-i+1}
+ \le C\big(\langle a\rangle^2\langle b\rangle^m
+       +\langle a\rangle^m\langle b\rangle^2\big)
+\]
+by splitting at $|a|=|b|$, with
+$\langle a\rangle=(1+|a|^2)^{1/2}$.
+The same bound covers all lower orders with intermediate splits.
+Young's inequality and
+$\sum_a\langle a\rangle^2|\widehat w_n(a)|
+ \le C\|w_n\|_{H^4}$ prove the estimate.
+Terms from $\mathcal E$ have bounded coefficients at each fixed order.
+Thus all orders are bounded uniformly in $n$ by the smooth initial
+trace. Passing to the $L^2$ limit and interpolating proves continuity
+in every spatial Sobolev norm for $W$.
+
+For the velocity and matrix estimates extend $W$ periodically in
+$X$ and by zero off the central cell in $Y$ when evaluating the
+plane kernel. Replacing $G^{\rm per}$ by $G_d$ for $|Y|\le1.15$
+costs $O(\mathsf L^{-\alpha})$ in the velocity and its first
+derivatives by \eqref{st:perdiff}. Indeed the integration range
+has horizontal length $\mathsf L$ and bounded vertical height.
+This error is $o(L^{-75}r_0)$ by \eqref{st:firstscales}.
+Apply Lemma~\ref{st:centerlemma} with $\lambda=\lambda_f$.
+We obtain
+\[
+ \begin{gathered}
+ (K^{\rm per}W)_2=O(r_0)\quad(|Y|\le.65),\qquad
+ (A_1)_{12}=\beta_0+O(r_0),\qquad \\
+ (A_1)_{11}=O(r_0),\qquad
+ (A_1)_{21}=\beta_1(\lambda_f,d)r+O(L^{-75}r_0+r_0^2).
+ \end{gathered}
+\]
+Here the derivative at the origin is unchanged by the rescaling.
+Also $(A_1)_{22}=-(A_1)_{11}$ by the divergence identity.
+Since $r\asymp r_0$, \eqref{fs:sign} gives the asserted positive
+lower bound on $(A_1)_{21}/r$. Using $Tr_0=L^{-38}$ and the
+factor $\delta_1$ in the physical velocity proves the integral
+bound. The graph bounds imply
+$|\partial_X W|\le C r_0$, $|\partial_YW|\le C$ and
+$\|W-b\|_{C_b^1}\le C r_0$ on the central cell.
+Indeed use \eqref{nl:profilediff} with the zero graph.
+The $C_b^1$ to $C_b^0$ bound for $K_d$ following \eqref{st:pv},
+\eqref{st:perfield} and the smooth periodic correction bound
+the vertical velocity by $Cr_0$ on the support of the gradient,
+while the horizontal velocity is bounded. Thus
+$|\partial_t W|\le C r_0$. At the origin the derivative kernel is
+integrable off the plateau with uniformly bounded integral, and
+differentiation there gives $|\partial_t A_1|\le C r_0$.
+Take common $c_A,C_A$ by decreasing the lower and increasing the
+upper constant in the two theorems.
+
+Graph continuity gives uniform convergence of profiles at fixed
+scales and smooth convergence of their initial values as shown
+above. The derivative of the kernel on the complement of the
+plateau gives uniform matrix convergence by \eqref{st:center}
+and the smooth periodic correction.
+\end{proof}

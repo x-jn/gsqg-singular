@@ -1,0 +1,549 @@
+% Jianuo Xu. CC BY 4.0. The central path calculation uses the frame
+% in Xu, Section 6 (5315524442723829cee65b04dccfa85617ac1f0a).
+\section{Motion and derivatives inside the preceding plateau}\label{os:sec}
+
+We work in physical variables $x\in\mathbb T^2$ and write
+$\mathcal U=J\nabla\Lambda^{\alpha-2}$. We give estimates for the
+whole support of a new strip. Its horizontal coordinate in the
+preceding frame is allowed to travel through many wavelengths. This
+requires comparing the growth along arbitrary paths with the actual
+growth at the origin, including its leading coefficient in the
+exponent.
+
+\subsection{Inputs and notation}
+
+Fix $1<\alpha<2$. Use the sequence of matrices and estimates in
+\eqref{ot:matrix} and \eqref{ot:stretch}, with the following widths for
+$i\ge2$ and cutoff radii in the scaled planes,
+\begin{equation}\label{os:widths}
+ \begin{gathered}
+ w_i=\exp(-L_{i-1}^{9/10}),\qquad
+ D_i=\exp((\alpha/100)\sqrt{L_{i-1}}),\qquad
+ d_i=D_i^{1-q/20},\qquad q=\alpha-1,\\
+ \delta_i=w_i/g_{i-1},\qquad
+ a_i=H_i(w_i/R_{i-1})^\alpha,\qquad
+ \nu_i=a_i/\delta_i^\alpha=H_i(g_{i-1}/R_{i-1})^\alpha .
+ \end{gathered}
+\end{equation}
+These amplitudes agree with the assigned $\widetilde a_i$ in the
+finite construction. The normalized rates $\nu_i$ and the stretching
+calculation are independent of the widths. At $i=1$ use
+\eqref{st:firstscales}, $O_1=\mathrm{Id}$, $\lambda_1=\lambda_f$,
+$\nu_1=g_0=1$, $M_0=0$ and $d_1=\mathsf L/8$.
+For the local coordinates write
+$Z_i=(X_i,Y_i)=\delta_i^{-1}O_i^t x$. When $i=1$ take the horizontal
+coordinate modulo $\mathsf L$. Write $U_i=a_i\mathcal U q_i$,
+$U_{\le i}=\sum_{n\le i}U_n$ and $U_{<1}=0$.
+
+Fix $j\ge2$ and put $p=j-1$, $l=L_p$, $L=L_j=l^{5/4}$,
+$Q=Q_j$. Write $s_i(t)$ for the scaled time on strip $i$. The
+physical wave intervals are $J_1=[0,T]$ and
+$J_i=\{t:s_{e,i}\le s_i(t)\le0\}$ for $i\ge2$. In integrals
+with respect to $ds_i$ we use their images under $s_i$.
+Fix $0<T'\le T$.
+Except for the prescribed frames and strip profiles, all inputs and
+conclusions in this section may be restricted to $[0,T']$. We assume
+$L_1$ sufficiently large depending on the fixed parameters. The
+exponents in the bounds by powers of $Q$ below, and the constant $c$
+in the exponential gains for higher derivatives, are independent of
+$C_M$ in $M_{a,i}=Q_i^{C_M}$, though the lower threshold for $L_1$
+may depend on $C_M$.
+
+For $i\le p$ assume $q_i$ is continuous in time into $L^1$,
+even, $0\le q_i\le1$, and set
+$\bar q_i(t,Z)=q_i(t,\delta_i O_i Z)$. In these coordinates $W_i$
+denotes the corresponding local profile of Section~\ref{st:sec},
+using the localized version of Corollary~\ref{ep:inner} at $i\ge2$
+and the rescaling of Theorem~\ref{st:S1} at $i=1$.
+Our local assumptions are
+\begin{equation}\label{os:plateau}
+ \begin{gathered}
+ \bar q_i=1\quad (|X_i|\le\sqrt{d_i},\ |Y_i|\le1/2),\\
+ \|\bar q_i-W_i\|_{L^2(\{|Z_i|_\infty\le\sqrt{d_i}\})}
+       \le e^{-M_{a,i}},\qquad
+ |DU_{\le i}(t,0)-M_i(t)|\le 2e^{-L_i^{1/10}} .
+ \end{gathered}
+\end{equation}
+At $i=1$ the first two conditions use the entire horizontal period.
+It is enough here that $M_{a,i}\ge Q_i$. Only the profile expansions
+used in Lemma~\ref{st:centerlemma} and its proof are needed. More explicitly,
+on the indicated square the profile is $b(Y_i)+O_N(Q_i^{-N})$
+before $J_i$ for every fixed $N$. On $J_i$ it is given by
+\eqref{nl:profile} with
+\[
+ Z(s_i,\lambda_i X_i,y)
+   = r_i^{\rm w} Z_{1,i}(\lambda_i X_i,y)
+      +O(L_i^{-75}r_i^{\rm w})+O_N(Q_i^{-N}),\qquad
+ r_i^{\rm w}=L_i^{-78} e^{h_i s_i}.
+\]
+Here $s_1=t-T$ and $s_i=s_i(t)$ for $i\ge2$. The mode $Z_{1,i}$ uses the sign in Proposition~\ref{ev:wave}.
+At $i=1$, $r_1^{\rm w}\asymp L_1^{-78}$ and the corresponding
+first-strip expansion suffices. For $i\ge2$ the expansion on $J_i$
+follows from \eqref{pk:graph} because $\sqrt{d_i}\le R_-$ in
+the notation of \eqref{pk:scales}. For $i\ge2$ and
+$s_i(t_{0,i})\le s_i(t)\le s_{e,i}$ use the first estimate of
+\eqref{pk:graph}. For $0\le t\le t_{0,i}$ use
+\eqref{ep:small} at order two,
+$H^2(\mathbb R^2)\subset C_b^0(\mathbb R^2)$ and
+$\|W_b-b\|_\infty\le C\varepsilon_*^2$ from \eqref{ep:sloweq}.
+Both $\varepsilon_*^2$ and $e^{-c_0 L_i/2}$ are smaller
+than every fixed inverse power of $Q_i$. The velocities of bounded
+profiles can be interpreted distributionally. All pointwise
+statements about $U_i$ below are in open constant regions of $q_i$,
+where the subtracted kernel is smooth.
+
+For $0<a<1$ write $K_a^O$ for convolution on the torus by $J\nabla$
+of the following periodic potential. In the central cell use
+\[
+ G(x)\varrho((O^t x)_1/a)\varrho((O^t x)_2/a)
+\]
+with $G$ as in Section~\ref{nl:sec}. This is the rotated cutoff
+formula of that section at a physical radius.
+Use a cutoff $\varrho$ with
+$\|\varrho^{(m)}\|_\infty\le C^{m+1}(m!)^2$. Such a cutoff is obtained
+by integrating and normalizing a translated product of two copies of
+$\mathbf1_{x>0}\exp(-1/x)$, one reflected. The derivative bound for
+the latter function follows from Cauchy's estimate on the complex
+circle of radius $x/2$ and
+$x^{-m}\exp(-c/x)\le C^m m!$.
+For an even scalar $\theta_{\ge j}$, continuous in time into $L^1$
+and bounded by $2a_j$, let
+\begin{equation}\label{os:ext}
+ V_{\rm ext}=U_{\le p}+V_{\rm f},\qquad
+ V_{\rm f}=(\mathcal U-K_{\delta_j d_j}^{O_j})\theta_{\ge j}.
+\end{equation}
+This includes $V_{\rm f}=0$. No derivative of $\theta_{\ge j}$
+will enter these estimates. Bounds are uniform over the times on
+which the inputs hold. Put
+\[
+ {\cal P}_p(t)=\{|X_p|\le Q_p^{C_{\rm P}},\
+                           |Y_p|\le l^{-30}\}
+\]
+with any fixed $C_{\rm P}\ge1$. For $p=1$ allow the whole horizontal
+period. We use lifts to the plane for segments and trajectories
+in this set.
+
+\subsection{Spatial derivative bounds}
+
+From the frame estimates $g_i\ge g_{i-1}/2$, $g_i\ge1/2$
+and $g_i(t)\le 2R_i$ we have
+\begin{equation}\label{os:separation}
+ \nu_i\le4H_i,\qquad
+ \delta_i/\delta_{i-1}\le e^{-(9/10)L_{i-1}^{9/10}}
+       \quad(i\ge2),\qquad
+ \sum_{n\le i}H_n\le 2H_i .
+\end{equation}
+The ratio estimate follows by inserting $w_i/w_{i-1}$
+and using $L_{i-2}=L_{i-1}^{4/5}$, with the polynomial first
+scale treated separately. In particular for $p\ge2$ the
+$2\delta_p$-neighbourhood of $\mathcal P_p$ is well inside
+all earlier plateaux in \eqref{os:plateau}.
+
+\begin{lemma}\label{os:high}
+On $\mathcal P_p$ we have $\|DV_{\rm ext}\|\le C H_p$, and, for
+$m\ge2$,
+\begin{equation}\label{os:gevrey}
+ \delta_j^{m-1}\|D^m V_{\rm ext}\|
+ \le C^{m+1}(m!)^2
+    \left[H_p(\delta_j/\delta_p)^{m-1}
+                  +\nu_j d_j^{-q-m}\right]
+ \le Q^{Cm}(m!)^2 e^{-c\sqrt l(m-1)} .
+\end{equation}
+In the whole torus, for $m\ge0$,
+\[
+ \delta_j^{m-1}\|D^m V_{\rm f}\|_\infty
+    \le C^{m+1}(m!)^2\nu_j d_j^{-q-m}.
+\]
+\end{lemma}
+
+\begin{proof}
+The periodic velocity kernel is the periodization of $J\nabla G$.
+Indeed its heat integral differentiates away the constant mode.
+Off the lattice the absolute heat integral of a single differentiated
+Gaussian with the fractional weight is bounded by
+$C|x|^{-1-\alpha}$, which is summable over the distant translates
+because $\alpha>1$. At zero subtract the constant test value by
+oddness and use $\alpha<2$. This proves the identity with the
+principal value interpretation. For $x\ne0$, Cauchy's estimate on
+a complex polydisc of radius $c|x|$ gives
+\[
+ |D^m J\nabla G(x)|\le C^{m+1}m!|x|^{-1-\alpha-m}.
+\]
+In the difference with $K_a^O$, $0<a<1$, the central translate
+cancels for $|x|<a/2$. On the cutoff annulus its derivatives
+satisfy the same bound with $m!$ replaced by $(m!)^2$ by the
+product rule, since all derivatives of the cutoff are supported
+where $|x|\asymp a$. Integrating over the annulus and the complement
+and summing the translates gives the $L^1$ bound
+$C^{m+1}(m!)^2a^{-q-m}$ for the differentiated difference kernel.
+Multiplication by $2a_j$ proves the estimate for $V_{\rm f}$.
+
+For $i\le p$ and any point of $\mathcal P_p$, $q_i$ equals one
+in a ball of radius $\delta_i/4$ about the point. Subtract one
+on the whole torus. Then differentiation under the integral gives
+\[
+ \|D^m U_i\|\le C^{m+1} m! a_i\delta_i^{-q-m}
+       =C^{m+1} m!\nu_i\delta_i^{1-m}.
+\]
+Summing for $m\ge1$ gives the remaining assertions by
+\eqref{os:separation}. The $V_{\rm f}$ derivative with $m=1$
+is smaller than every fixed inverse power of $Q$.
+\end{proof}
+
+\subsection{The wave over the plateau}
+
+For this subsection abbreviate $Z=Z_p=(X,Y)$, $\nu=\nu_p$,
+$O=O_p$, $\delta=\delta_p$, $\lambda=\lambda_p$ and
+$r=r_p^{\rm w}$. Write $g_-=g_{p-1}$ and
+$M_-=M_{p-1}$. Let $U=G_0*p_{\rm b}$ be the horizontal shear
+from Section~\ref{fs:sec}, where $p_{\rm b}=-b'$.
+Define $\beta_1$ by taking $\lambda_f$ and the uncut kernel in
+the coefficient in \eqref{st:centralmode},
+\[
+ \beta_1=2\lambda_f^2\int_E p_{\rm b}(y)
+                G_{\lambda_f}(y)\operatorname{Re}e_+(y)\,dy .
+\]
+Here $\lambda_f$ and $e_+$ belong to the $p$-th strip.
+The coefficient stays between two fixed positive constants.
+Use the small error $\mathfrak e=Q_p^{-500}$ for $p\ge2$
+and $\mathfrak e=l^{-500}$ for $p=1$.
+
+\begin{lemma}[Velocity at arbitrary horizontal positions]\label{os:plateauder}
+On $\mathcal P_p$ define
+\[
+ B(t,Z)=\delta^{-1}O^t\big(V_{\rm ext}(t,\delta O Z)
+                                     - M_-\delta O Z\big).
+\]
+It is odd. Before $J_p$,
+\[
+ \|D_Z(B-\nu(U(Y),0))\|\le C\mathfrak e .
+\]
+On $J_p$ we have
+\begin{equation}\label{os:expanded}
+\begin{aligned}
+ \nu^{-1} B &= (U(Y),0)+O(r+\mathfrak e),\\
+ \nu^{-1}D_Z B
+ &=\begin{pmatrix}
+ O(r+\mathfrak e) & \beta_0+O(l^{-30})\\
+ \beta_1 r\cos(\lambda X)+O(l^{-30}r+\mathfrak e)
+                      & O(r+\mathfrak e)
+ \end{pmatrix}.
+\end{aligned}
+\end{equation}
+The same matrix expansion at $Z=0$ holds with
+$O^t(M_p-M_-)O/\nu$ on the left. The last assertion follows
+also from the strip wave expansion and \eqref{ot:matrix}.
+\end{lemma}
+
+\begin{proof}
+For $p\ge2$, the proof of Lemma~\ref{os:high} gives
+$\|D^2U_{<p}\|\le C H_{p-1}/\delta_{p-1}$ on $\mathcal P_p$.
+By \eqref{os:plateau}, \eqref{os:separation} and the mean value theorem,
+\[
+ \|D U_{<p}-M_-\|
+ \le 2e^{-L_{p-1}^{1/10}}
+   +C H_{p-1} Q_p^{C_{\rm P}}\delta_p/\delta_{p-1}.
+\]
+Both terms are smaller than any fixed power of $Q_p^{-1}$.
+For $p=1$ this difference vanishes. The far field has the same
+smallness in derivative by Lemma~\ref{os:high}. These odd field
+errors in $B$ itself cost at most an extra factor $|Z|$, bounded by
+a fixed power of $Q_p$, also on a centred first period. On $J_p$
+we may divide by $\nu$ as $\nu\ge H_p/2$.
+
+For the $p$-th contribution change variables to its scaled period.
+The scaled field $\delta^{-1}O^t U_p$ carries a factor $\nu$.
+The comparison with the uncut plane field of $W_p$ on $\mathcal P_p$
+costs, in the scaled field and its first derivatives, at most
+\[
+ C\nu\big(e^{-M_{a,p}}+d_p^{-q/2}\big).
+\]
+Indeed both profiles are one near each observation point.
+On the ball of radius $\sqrt{d_p}/4$ subtract the two profiles and
+use Cauchy--Schwarz with the kernel off a ball of radius $1/4$.
+Outside the larger ball the absolute kernel integrals are
+$O(d_p^{-q/2})$, also for the periodic copies. At $p=1$ extend
+$W_p$ periodically in $X$ and by zero in the vertical direction
+off the central period. This argument is local on the horizontal
+circle. By \eqref{st:firstscales}, $d_1^{-q/2}=o(l^{-500})$.
+Before $J_p$ use the same splitting for the stated approximation
+by the shear, choosing $N$ sufficiently large to cover the factor
+$\nu\le4H_p$.
+
+For the late estimate use the graph expansion in \eqref{nl:profile}.
+We may take the whole leading periodic wave in this calculation,
+since a change outside the comparison square costs only the same
+tail estimate. For the field and its first derivatives the error
+after linearization is $O(l^{-75}r+r^2+\mathfrak e)$ after
+division by $\nu$. This follows by integrating the kernel over the
+vertical segments from each $y$ to $y+Z(t,\lambda X',y)$ in graph
+notation. The integrals of two kernel derivatives in the horizontal
+variable are uniformly bounded for the vertical separations involved.
+Here $Z(t,\cdot,\cdot)$ denotes the graph displacement, as distinct
+from the pair of spatial coordinates. The linear contribution to
+the bottom left entry at $Y=0$ is
+\[
+ 2r\lambda^2\operatorname{Re}
+   \left(e^{i\lambda X}\int_E p_{\rm b}(y)G_\lambda(y)e_+(y)\,dy\right).
+\]
+This is \eqref{st:centralmode} with the full kernel.
+The integral is real because $\operatorname{Im}e_+$ is even.
+Changing $Y$ from zero costs $O(r|Y|)$, and changing $\lambda$
+in the coefficient to $\lambda_f$ costs $O(r|\lambda-\lambda_f|)$
+by the heat formula on a compact range away from zero. On $J_p$
+the latter cost is $O(l^{-30}r)$ by \eqref{ev:lambda}, with
+no change at $p=1$. The other linear terms cost $O(r)$,
+and $U'(Y)=\beta_0+O(|Y|)$. This proves \eqref{os:expanded}.
+At zero the difference between $DV_{\rm ext}$ and $M_p$ is
+bounded by \eqref{os:plateau} and Lemma~\ref{os:high}, which proves
+the central assertion.
+\end{proof}
+
+\subsection{A common bound for all paths}
+
+Let $\mathsf D(t)$ be any bounded measurable selection from the
+closed convex hull of
+\[
+  \{DV_{\rm ext}(t,x),\,DU_{\le p}(t,x):x\in\mathcal P_p(t)\}.
+\]
+This choice permits an independent position on each
+piece of a trajectory and the averaged derivative on a segment
+joining two trajectories.
+
+\begin{proposition}[Comparison with central stretching]\label{os:prop}
+Let $P(t,u)$ denote the fundamental matrix for $\dot v=\mathsf D v$.
+For every $0\le u\le t\le T'$,
+\begin{equation}\label{os:propbound}
+  \|P(t,u)\|=\|P(u,t)\|
+          \le Q^5\,g_p(t)/g_p(u)
+\end{equation}
+in the Euclidean operator norm. In particular the constant in this
+estimate is independent of the number of pieces in the path.
+\end{proposition}
+
+\begin{proof}
+The trace is zero, so $P$ has determinant one and the singular
+values are reciprocal. It suffices to estimate the forward propagator.
+Put $w=g_-^{-1}O^tv$, $\chi_-=(\log g_-)'$,
+$b_-=(O^t M_- O)_{12}+(O^t M_- O)_{21}$. Then
+\[
+  w'=\left[\begin{pmatrix}0&b_-\\0&-2\chi_-\end{pmatrix}
+                   + O^t(\mathsf D-M_-)O\right]w.
+\]
+The centre vector $v_c=g_-^{-1}O^t F_p e_1$ has the analogous
+equation with $M_p$ replacing $\mathsf D$. Recall from the proof
+of \eqref{ot:stretch} that before $J_p$,
+$|v_c-e_1|\le Q_p^{-470}$, and on $J_p$,
+\begin{equation}\label{os:central}
+ v_{c,1}>0,\qquad z=v_{c,2}/v_{c,1}\ge-l^{-350},\qquad
+ |v_c|=g_p/g_- .
+\end{equation}
+For clarity the lower slope bound follows directly since on
+$[-l^{-200},0]$ the right side of the slope equation is at least
+$-Cl^{-400}$, the initial slope is at least $-2Q_p^{-470}$
+(or zero at $p=1$), and $J_p$ has $s_p$-length $O(l^{41})$.
+The upper bound by $C(\sqrt r+l^{-150})$ from that equation keeps
+the first component positive.
+
+Before $J_p$ use the triangular part of the equation for $w$,
+including the full upper right entry of
+$O^t(\mathsf D-M_-)O$. This additional entry is bounded by $C H_p$
+by Lemma~\ref{os:high}. Its diagonal propagator entries are $1$ and
+$(g_-(u)/g_-(t))^2\le4$, while the upper right is at most
+$C H_p T\le Q_p^3$ for large $l$ since $H_p\le Q_p^{25/9}$.
+The remaining entries are $O(Q_p^{-500})$ by
+Lemma~\ref{os:plateauder}. Duhamel's formula gives a bound $2Q_p^3$
+for the propagator in $w$ over this interval, by absorbing a term
+bounded by $C Q_p^3 T Q_p^{-500}$ times its supremum.
+
+On $J_p$ use $s=s_p$ and write $w_s=Cw$, $v_{c,s}=C_c v_c$.
+The triangular contribution after division by $\nu$ is
+$O(H_{p-1}/H_p)=O(Q_p^{-1})$ or zero in the first strip. Thus
+\[
+ \begin{gathered}
+ |C_{11}|+|C_{22}|\le C'(r+l^{-400}),\qquad
+ |C_{12}-\beta_0|\le C'l^{-30},\\
+ |C_{21}|\le \beta_1 r+C'(l^{-30}r+l^{-400}),\qquad
+ |(C_c)_{21}-\beta_1 r|\le C'(l^{-30}r+l^{-400}).
+ \end{gathered}
+\]
+The first two inequalities apply to $C_c$ as well. Importantly,
+the coefficient $\beta_1$ is the same in the two estimates for
+the lower left entries.
+
+Set
+\[
+ \eta=\sqrt{(\beta_1r+l^{-200})/\beta_0},\qquad
+ d_*=l^{-30}\eta+r+l^{-100},\qquad N=(\eta^2 w_1^2+w_2^2)^{1/2}.
+\]
+Then $\eta$ is nondecreasing,
+$c l^{-100}\le\eta\le C'l^{-39}$, and
+$\int_{J_p}d_*\,ds=O(l^{-29})$ since
+$\int\sqrt r\,ds\le C'l$ and $\int r\,ds\le C'l^{-38}$.
+For nonzero solutions,
+\[
+ (\log N)_s
+  \le \eta_s/\eta+\max(|C_{11}|,|C_{22}|)
+        +\tfrac12|\eta C_{12}+\eta^{-1}C_{21}|
+  \le \eta_s/\eta+\beta_0\eta+C'd_*.
+\]
+For the central solution take $m_c=\eta v_{c,1}+v_{c,2}$.
+By \eqref{os:central} it is positive and comparable to
+$\eta v_{c,1}+|v_{c,2}|$. Subtracting $\beta_0\eta m_c$ from
+its derivative gives
+\[
+ \big(\eta_s+\eta(C_c)_{11}+(C_c)_{21}-\beta_0\eta^2\big)v_{c,1}
+ +\big(\eta((C_c)_{12}-\beta_0)+(C_c)_{22}\big)v_{c,2}.
+\]
+The first parenthesis is at least $-C'd_*\eta$, since
+$l^{-200}\le C'l^{-100}\eta$. The second has size at most
+$C'd_*$. Hence $(\log m_c)_s\ge\beta_0\eta-C'd_*$.
+
+Integrating on any subinterval of $J_p$ cancels
+$\int\beta_0\eta\,ds$ between the two inequalities. Converting $N$
+and $m_c$ to Euclidean norms and using the endpoint ratio of $\eta$
+costs only a power of $l$. Thus for $u\le t$ there,
+\[
+ |w(t)|\le l^{C'} |w(u)|\,|v_c(t)|/|v_c(u)|.
+\]
+Together with the earlier interval and \eqref{os:central}, the loss
+is at most $C'Q_p^3 l^{C'}\le Q^5$. Restoring $g_-$ proves
+\eqref{os:propbound}.
+\end{proof}
+
+\subsection{Confinement of supports and inverse images}
+
+\begin{proposition}[Perturbed paths]\label{os:trajectories}
+Consider a path in the torus on $[0,t]$, $t\le T'$, absolutely
+continuous on each of finitely many pieces, with jumps at the
+division times. Suppose that on the open pieces
+$\dot x=U_{\le p}(u,x)+F(u)$, and
+\begin{equation}\label{os:budget}
+ \frac{|x(0)|}{\delta_j(0)}
+  +\int_0^t\frac{|F(u)|}{\delta_j(u)}\,du
+  +\sum_{0<u\le t}\frac{|x(u+)-x(u-)|}{\delta_j(u)}
+     \le \exp(l^{17/20}).
+\end{equation}
+At a terminal jump the outgoing value is the endpoint. A jump at
+zero is incorporated into $x(0)$ by taking its outgoing value.
+One may charge instead the sum of the incoming distance to zero and
+the initial jump size, by the triangle inequality. Use the
+shortest lifts for the initial position and jumps. Then throughout,
+including both sides of jumps,
+\begin{equation}\label{os:support}
+ \begin{array}{ll}
+ |X_p|+|Y_p|\le e^{-(7/10)l^{9/10}}
+       &\text{before }J_p,\\
+ |X_p|\le l^6,\quad |Y_p|\le l^{-37}
+       &\text{on }J_p .
+ \end{array}
+\end{equation}
+This applies to paths of $V_{\rm ext}$ with additional forces and
+jumps within half the budget in \eqref{os:budget}. It applies to
+the true flow provided its velocity beyond $U_{\le p}$ obeys
+$|F|\le Q^C\delta_j$ on the path and the initial position is
+within half that budget.
+\end{proposition}
+
+\begin{proof}
+We work up to a possible first exit from $\mathcal P_p$ and use
+continuous lifts on the open pieces. In the $p$-th frame,
+\[
+ Z'=\begin{pmatrix}2\chi_-&b_-\\0&0\end{pmatrix} Z
+                +B(t,Z)+\delta^{-1}O^t F
+\]
+where $B$ uses the zero choice for $V_{\rm f}$. The sum of the
+initial size, integrated forcing and jump sizes in this frame is
+at most
+\[
+ e^{-(9/10)l^{9/10}+l^{17/20}}
+       \le e^{-(8/10)l^{9/10}}
+\]
+by \eqref{os:separation}. Before $J_p$, include
+$\nu U(Y)/Y$ in the upper right entry, taking $\nu U'(0)$ at zero.
+The remaining term from $B$ is bounded by
+$C Q_p^{-500}|Z|$ by oddness and Lemma~\ref{os:plateauder}.
+For $Z/g_-^2$ the triangular part therefore has diagonal
+$0,-2\chi_-$ and upper right bounded by $C H_p$. Its propagator
+is bounded by $2Q_p^3$ just as in Proposition~\ref{os:prop}.
+Including the linear error along the path costs at most another
+factor two. Since $g_-\ge1/2$, variation of constants, including
+the jumps, gives
+\[
+ |Z|\le C Q_p^3 g_-^2 e^{-(8/10)l^{9/10}} .
+\]
+Here $g_-\le2e^{C_H l^{4/5}}$. This proves the first estimate with
+room to spare, also at the beginning of the late interval.
+For $p=1$ that interval begins at time zero.
+
+On $J_p$, the second component of \eqref{os:expanded} and
+$\nu\,dt=ds_p$ give
+\[
+ |Y|\le 2e^{-(7/10)l^{9/10}}
+           +C\int_{J_p}(r+\mathfrak e)\,ds_p\le l^{-37}.
+\]
+Also $\nu^{-1}(|\chi_-|+|b_-|)\le C/Q_p$ on the late interval,
+with zero left side at $p=1$. By $|U(Y)|\le C|Y|$ and
+$|J_p|_{s_p}\le C l^{41}$, integration of the horizontal equation
+gives $\sup|X|\le C(1+l^{41}l^{-37})\le l^6$.
+The bounds persist through an exit jump since its entire size is
+included. They preclude an exit, including a wrap in the first
+period because $l^6\ll\mathsf L$. The two applications follow from
+Lemma~\ref{os:high} and $T Q^C=o(\exp(l^{17/20}))$.
+\end{proof}
+
+\subsection{Admissibility of the smooth exterior field}
+
+\begin{corollary}\label{os:H3}
+Suppose additionally that $DU_{\le p}(t,0)=M_p(t)$ on the prefix.
+Put $R_b=D_jQ^{1000}$ and define
+\[
+ V_0^\circ(t,Z)=
+  \delta_j^{-1}O_j^t\big(
+ V_{\rm ext}(t,\delta_j O_j Z)-M_p(t)\delta_j O_j Z\big)
+       \qquad (|Z|_\infty\le 2R_b).
+\]
+This field satisfies (H3) with $D=D_j$, $d=d_j$ and a constant
+$C_V$ depending only on the kernel, the fixed cutoff and the fixed
+plateau margin $\gamma=1/16$. The lower threshold on $l$ may depend
+on the other fixed constants.
+\end{corollary}
+
+\begin{proof}
+The whole box lies in $\mathcal P_p$ by \eqref{os:separation}.
+The field is odd and divergence free by symmetry and zero trace.
+Continuity in time with all spatial derivatives on the box follows
+by the subtracted integral in Lemma~\ref{os:high}, separating off
+the common plateau at each time. Indeed for a fixed strip the
+minimum plateau radius in physical space on the time interval is
+positive. The kernel can be smoothly cut off inside that radius
+when acting on $q_i-1$. The far part is a smooth kernel depending
+continuously on the frame and the positive cutoff radius.
+
+At derivative order $m\ge0$ put $a=\max(2,m)$ for this proof.
+Taylor's formula at zero and the exact equality for the first
+derivative give the following bound on the contribution of
+$U_{\le p}-M_p x$,
+\[
+ C^{m+1}(m!)^2 H_p R_b^{a-m}
+                   (\delta_j/\delta_p)^{a-1}.
+\]
+For $m\ge2$ this is the older part of \eqref{os:gevrey}.
+The use of the exact derivative is relevant because the side of
+the box increases with $l$. By \eqref{os:separation},
+\[
+ H_p R_b^{a-m} d_j^m D_j^{q/2}
+                  (\delta_j/\delta_p)^{a-1}\le 1
+\]
+for all $m\ge0$ once $l$ is sufficiently large. Indeed the
+logarithm is bounded above by $C'a\sqrt l-(9/10)(a-1)l^{9/10}$.
+For the far contribution use Lemma~\ref{os:high} and
+$\nu_j d_j^{-q}\le 4Q^3 D_j^{-q(1-q/20)}\le D_j^{-q/2}$.
+Thus
+\[
+ \|D_Z^m V_0^\circ\|_\infty\le
+       C_V^{m+1}(m!)^2d_j^{-m}D_j^{-q/2}.
+\]
+Only the kernel and cutoff derivative bounds and the fixed
+separation from the older gradients enter the base $C_V$.
+\end{proof}

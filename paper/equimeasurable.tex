@@ -1,0 +1,237 @@
+% Jianuo Xu. CC BY 4.0.
+\section{Kinetic energy and the scalar invariants}\label{ki:sec}
+
+Write $s=2-\alpha$, $q=\alpha-1=1-s$ and assume $0<s<1$.
+We use normalized spatial means $\langle\cdot\rangle$ and the
+corresponding $L^2$ norm. For a smooth real mean-zero scalar $f$ put
+\begin{equation}\label{ki:energies}
+ \mathcal H(f)=\tfrac12\langle f\Lambda^{-s}f\rangle
+             =\tfrac12\|\Lambda^{-s/2}f\|_2^2,\qquad
+ \mathcal K(f)=\langle|J\nabla\Lambda^{-s}f|^2\rangle
+             =\|\Lambda^q f\|_2^2 .
+\end{equation}
+Thus $\mathcal K$ is twice the kinetic energy per unit area.
+The identities follow by Parseval, with the multiplier set to zero at
+frequency zero. Along a smooth solution the flow preserves area, hence
+the entire value distribution of the scalar. With $\psi=\Lambda^{-s}\theta$,
+self-adjointness and integration by parts give
+\[
+ \frac{d}{dt}\mathcal H(\theta)
+ =-\langle \psi\,u\cdot\nabla\theta\rangle
+ =\langle\theta\,u\cdot\nabla\psi\rangle=0,\qquad u=J\nabla\psi .
+\]
+We first compute a strict kinetic gain along a single solution. We then
+ask whether the conserved quantities give any finite upper bound for
+$\mathcal K$ across a class of solutions.
+
+\subsection{A quadratic gain from the first two Fourier shells}
+
+Set $d=s/2$ and introduce the constants and function
+\begin{equation}\label{ki:gap}
+ c=\frac{2^{1-d}-1}{2^d-1},\qquad
+ G(x)=x^q-c-(1-c)x^{-d}\quad(x>0),\qquad
+ D=\frac{1-2^{-d}}4 .
+\end{equation}
+\begin{proposition}\label{ki:gain}
+For the initial scalar $f(x,y)=\cos x+\cos(x+y)$, the unique maximal
+smooth solution satisfies $\mathcal K(\theta(t))\ge\mathcal K(f)$
+throughout its lifespan. Moreover,
+\begin{equation}\label{ki:asymptotic}
+ \lim_{t\downarrow0}
+ \frac{\mathcal K(\theta(t))-\mathcal K(f)}{t^2}
+      =2G(5)D^2>0 .
+\end{equation}
+In particular, on some nonempty interval $0<t<\varepsilon$ strictly
+inside the lifespan, the gain is greater than $G(5)(D/2)^2t^2$.
+\end{proposition}
+
+\begin{proof}
+Theorem~\ref{lt:local} gives the solution on a positive time interval.
+For $z=x^d$ the relation $q=1-2d$ yields
+\[
+ x^dG(x)=z^{(1-d)/d}-1-c(z-1).
+\]
+The last two terms subtract the secant line of the power function
+through $z=1$ and $z=2^d$. The exponent exceeds one. Thus $G(1)=G(2)=0$
+and $G(x)>0$ for $x>2$. Every nonzero lattice frequency has squared
+length either $1$, $2$ or greater than $2$. By Parseval and the
+conservation of $\|\theta\|_2^2$ and $\mathcal H(\theta)$,
+\begin{align}
+ \mathcal K(\theta(t))-\mathcal K(f)
+ &=\mathcal K(\theta(t))-c\|\theta(t)\|_2^2
+                      -2(1-c)\mathcal H(\theta(t))\nonumber\\
+ &=\sum_{k\ne0}G(|k|^2)|\widehat\theta(t,k)|^2\ge0 .
+ \label{ki:gainseries}
+\end{align}
+The first equality uses the Fourier support of $f$.
+
+Write $p=(1,0)$, $v=(1,1)$ and $r=p+v$. The nonzero coefficients of
+$f$ are $1/2$ at $\pm p,\pm v$. With
+$a\wedge b=a_1b_2-a_2b_1$, the equation at time zero gives
+\[
+ \partial_t\widehat\theta(0,k)=
+ \sum_{\substack{a+b=k\\a\ne0}}
+       (a\wedge b)|a|^{-s}\widehat f(a)\widehat f(b).
+\]
+The two ordered pairs producing $r$ contribute $1/4$ and $-2^{-d}/4$,
+giving $D$. The same holds at $-r$. Collinear pairs have zero wedge
+and the remaining outputs $\pm(p-v)$ have squared length one.
+
+In \eqref{ki:gainseries} every nonzero weight multiplies a mode with
+zero initial coefficient. After division by $t^2$ we may thus use the
+squared modulus of the difference quotient at every mode. On a closed
+smooth interval $[0,S]$ the quotient is bounded by
+$\sup_{0\le u\le S}|\partial_t\widehat\theta(u,k)|$, which decays faster
+than every power of $|k|$ by spatial integration by parts. The weights
+grow at most quadratically. Dominated convergence now gives
+\eqref{ki:asymptotic}, including the factor two from the conjugate pair.
+\end{proof}
+
+\subsection{Steady shears with two prescribed invariants}
+
+Every smooth periodic mean-zero scalar depending only on $x$ gives a
+global steady solution. Its potential also depends only on $x$, so
+its velocity is vertical.
+\begin{proposition}\label{ki:two}
+For each $1<\alpha<2$ there is a sequence of smooth mean-zero steady
+solutions with $\|f\|_2^2=1$, $\mathcal H(f)=1/4$ and
+$\mathcal K(f)\to\infty$.
+\end{proposition}
+\begin{proof}
+For positive integers $n$ so large that $\sigma=n^{-s}<1/2$ put
+\[
+ f=A\cos x+B\cos(nx),\qquad
+ A=\sqrt{\frac{1-2\sigma}{1-\sigma}},\qquad
+ B=\sqrt{\frac1{1-\sigma}} .
+\]
+Orthogonality gives
+\[
+ \|f\|_2^2=\frac{A^2+B^2}2=1,\qquad
+ \mathcal H(f)=\frac{A^2+\sigma B^2}4=\frac14 ,
+\]
+and
+\[
+ \mathcal K(f)=\frac{A^2+n^{2q}B^2}2\ge\tfrac12 n^{2q}.
+\]
+\end{proof}
+
+\subsection{Fixing the full value distribution}
+
+One can keep all scalar Casimirs fixed by varying the lengths of
+intervals that carry compressed copies of the same function. The length
+of a single long interval will set the Hamiltonian.
+
+\begin{theorem}\label{ki:law}
+For each $0<\rho<1$ there exist a compactly supported nonatomic
+probability measure $\mu_\rho$ on $\mathbb R$ and constants
+$c_\rho,C_\rho>0$ with the following property. For every $1<\alpha<2$
+and every integer $n\ge \exp(C_\rho/(2-\alpha))$ there is a smooth
+real mean-zero steady shear $f=f_{\alpha,n}$ on the torus satisfying
+\begin{equation}\label{ki:all}
+ \langle F(f)\rangle=\int_{\mathbb R}F\,d\mu_\rho
+       \quad\text{for every bounded Borel function }F
+\end{equation}
+and
+\begin{equation}\label{ki:kinetic}
+ \|f\|_2^2=1,\qquad \mathcal H(f)=\rho/2,\qquad
+ c_\rho n^{2q}\le\mathcal K(f)\le C_\rho n^{2q} .
+\end{equation}
+The same distribution works for all the exponents in this range.
+\end{theorem}
+
+\begin{proof}
+We work on the $x$ circle with normalized measure $dx/(2\pi)$, which
+gives the same norms as on the torus for these shears. Let $\Pi_1$
+project onto the modes $\pm1$. Choose a smooth real function $h$ on
+$[0,2\pi]$ with all jets zero at both endpoints and
+\begin{equation}\label{ki:pulse}
+ \langle h\rangle=0,\qquad \|h\|_2=1,\qquad \|\Pi_1 h\|_2^2>\rho .
+\end{equation}
+For instance, normalize the function
+$\sin x\,\exp(-\delta/(1-\cos x))$ on the open interval and extend it
+by zero at the endpoints. Reflection gives zero mean. This function tends to
+$\sqrt2\sin x$ in $L^2$ as $\delta\downarrow0$, so a sufficiently small
+$\delta$ works. Its value distribution $\mu_\rho$ is compactly supported
+and has no atoms, since the function is real analytic and nonconstant
+on the open interval.
+
+For $0<\lambda<1$, place one copy $g_\lambda(x)=h(x/\lambda)$ on
+$[0,2\pi\lambda]$, extended by zero. Set $\tau=(1-\lambda)/n$.
+On each of the $n$ consecutive intervals
+$[a_j,a_j+2\pi\tau]$, $a_j=2\pi(\lambda+j\tau)$, $0\le j<n$,
+set $w(x)=h((x-a_j)/\tau)$. Extend $w=w_{\lambda,n}$ by zero on
+the first interval $[0,2\pi\lambda]$. Flatness makes both pieces
+smooth on the circle. Put $f=g_\lambda+w$. Each copy has integral
+zero. A change of variables on each interval gives
+\[
+ \langle F(f)\rangle=(\lambda+n\tau)\langle F(h)\rangle
+                     =\int_{\mathbb R}F\,d\mu_\rho .
+\]
+This proves \eqref{ki:all} and $\|f\|_2^2=1$ for every choice of
+$\lambda$. For fixed $n$ the map $\lambda\mapsto f$ is continuous
+in $L^2$ by bounded convergence.
+
+Choose $0<a<\rho$ and then $a<b<1$ so close to one that
+$\|\Pi_1 g_b\|_2^2>\rho$. This is possible by \eqref{ki:pulse} and
+$g_b\to h$ in $L^2$. We restrict $\lambda$ to $[a,b]$.
+Let $P(x)=\int_0^x h(y)\,dy$ and form a periodic primitive $W$ of $w$
+using $\tau P((x-a_j)/\tau)$ on each small interval and zero elsewhere.
+The mean-zero condition on $h$ gives $P(2\pi)=0$. Thus
+\[
+ \|w\|_2^2=1-\lambda,\qquad
+ \|\Lambda^{-1}w\|_2^2
+ =\|W-\langle W\rangle\|_2^2
+ \le n\tau^3\|P\|_2^2\le n^{-2}\|P\|_2^2 .
+\]
+By H\"older's inequality on the Fourier coefficients, for
+$0\le\gamma\le1$,
+\begin{equation}\label{ki:primitive}
+ \|\Lambda^{-\gamma}w\|_2
+ \le \|\Lambda^{-1}w\|_2^\gamma\|w\|_2^{1-\gamma}
+ \le M n^{-\gamma},\qquad M=\max(1,\|P\|_2).
+\end{equation}
+
+At $\lambda=a$ the norm $\|\Lambda^{-s/2}g_a\|_2$ is at most
+$\sqrt a$, since the multiplier is bounded by one. At $\lambda=b$
+it is at least $\|\Pi_1 g_b\|_2$, since the multiplier equals one on
+the first shell. Increase $C_\rho$ so that
+\[
+ M\exp(-C_\rho/2)
+ <\min\{\sqrt\rho-\sqrt a,\ \|\Pi_1 g_b\|_2-\sqrt\rho\}.
+\]
+For the stated $n$, \eqref{ki:primitive} with $\gamma=s/2$ shows that
+$\|\Lambda^{-s/2}f\|_2$ is strictly below $\sqrt\rho$ at $a$ and
+strictly above it at $b$. This norm is continuous in $\lambda$.
+An intermediate value therefore gives $\mathcal H(f)=\rho/2$ exactly.
+
+The kinetic bounds are uniform on the whole interval $[a,b]$.
+Disjoint interiors of the supports and Fourier duality give
+\[
+ 1-b\le 1-\lambda=\langle f w\rangle
+ =\langle\Lambda^q f\,\Lambda^{-q}w\rangle
+ \le \mathcal K(f)^{1/2} M n^{-q}
+\]
+by \eqref{ki:primitive}. In the other direction,
+\[
+ \|\partial_x f\|_2^2=
+ \left(\lambda^{-1}+\frac{n^2}{1-\lambda}\right)\|h'\|_2^2 .
+\]
+The interpolation bound
+$\|\Lambda^q f\|_2\le\|f\|_2^{1-q}\|\partial_x f\|_2^q$
+gives the required upper bound after enlarging $C_\rho$.
+\end{proof}
+
+The restriction $0<\rho<1$ is sharp at unit scalar square mean.
+Positivity excludes $\rho=0$, and equality at $\rho=1$ forces
+Fourier support on the first shell, hence $\mathcal K=1$.
+For any fixed $0<\rho<1$, interpolation between orders $-s/2$ and
+$q$ also gives $\mathcal K\ge\rho^{-2q/s}$. In particular a family
+with that energy ratio must pay an increasing kinetic cost as
+$\alpha\uparrow2$.
+
+Theorem~\ref{ki:law} rules out a finite upper bound depending only
+on the value distribution and Hamiltonian, even at a single fixed
+exponent. The shears are distinct steady solutions. Equality of the
+value distributions does not assert that a smooth area-preserving flow
+connects them. These examples leave open a uniform-in-time kinetic
+bound along an individual solution up to a finite maximal smooth time.
